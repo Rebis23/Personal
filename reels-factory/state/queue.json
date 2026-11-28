@@ -391,21 +391,7 @@
       ]
     }
   ],
-  "queue": [
-    {
-      "clip_id": "rRZqc3bGFm0-2",
-      "video_id": "rRZqc3bGFm0",
-      "video_title": "Come smettere PER SEMPRE con le CATTIVE ABITUDINI (tiktok, p*rno, etc)",
-      "hook": "Ho scritto cosa mi fa lo scrolling",
-      "r2_key": "reels/rRZqc3bGFm0/rRZqc3bGFm0-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/rRZqc3bGFm0/rRZqc3bGFm0-2.mp4",
-      "caption": "Ho scritto nero su bianco cosa mi fa lo scrolling. Poi l'ho riletto ogni volta che prendevo il telefono.\nDare la tua mente a un algoritmo che prospera sulla tua distrazione non è gratis: lo paghi in tempo che non torna.\n\n#abitudini #socialdetox #dopamina #focus #crescitapersonale #consapevolezza\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-11-28T00:31:09Z",
-      "testo": "Finisco per odiarmi per aver sprecato tempo che non tornerà mai. Ogni volta che cado nello scrolling su YouTube, sto dando la mia mente ad un algoritmo che prospera sulla mia distrazione e sulla mia disperazione. Mi trascina in un mondo progettato per manipolarmi, suscitare invidia, alimentare desideri e schiacciare la mia pace interiore. Ne esco confuso, irritato, come se mi fossi tradito. Riprogramma il mio cervello a desiderare stimolazione costante e mi lascia insensibile alla bellezza della vita reale. Uccide il momentum, drena la mia energia e sostituisce qualsiasi azione significativa con una dipendenza dove sono passivo. Finisco per odiarmi per aver sprecato tempo che non tornerà mai. È cibo spazzatura per la mia mente.",
-      "inizio": 556.8,
-      "fine": 591.8
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1295,6 +1281,14 @@
       "ig_media_id": "17977069497180179",
       "permalink": "https://www.instagram.com/reel/DgSc21uyh_u/",
       "published_at": "2026-11-28T14:18:23Z"
+    },
+    {
+      "clip_id": "rRZqc3bGFm0-2",
+      "video_id": "rRZqc3bGFm0",
+      "hook": "Ho scritto cosa mi fa lo scrolling",
+      "ig_media_id": "18039490559909493",
+      "permalink": "https://www.instagram.com/reel/DgS4P9TsBqQ/",
+      "published_at": "2026-11-28T18:17:46Z"
     }
   ],
   "archive_done": [
