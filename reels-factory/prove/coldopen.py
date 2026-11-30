@@ -102,6 +102,30 @@ VIRGOLA += parla("e poi di nuovo, la mia, mente è cibo spazzatura!", da=10.0)
 va, _ = T.cold_open_valido(VIRGOLA, (0.0, 2.9), 0.0, 30.0, 50.0)
 check("e una virgola in mezzo non nasconde il doppione", not va)
 
+print("\n— si apre sulle proprie gambe —")
+# I due casi veri del 29/11, dal video «I asked a FRIEND how to be more
+# ATTRACTIVE». Al primo basta togliere il «Cioè» ed e una frase intera; il
+# secondo parte in mezzo a una spiegazione e non si capisce di cosa parli.
+REGALO = parla("Cioè, un regalo materiale non è niente.")
+va, perche = T.cold_open_valido(REGALO, (0.0, REGALO[-1]["end"]),
+                                0.0, 31.0, 50.0)
+check(f"«Cioè, un regalo...» non passa ({perche[:28]})", not va)
+check("e il motivo nomina la parola", "«Cioè,»" in perche)
+ASSET = parla("cioè un asset che si apprezza nel tempo, nel senso che i "
+              "soldi continuano a crescere")
+va, _ = T.cold_open_valido(ASSET, (0.0, ASSET[-1]["end"]), 0.0, 40.0, 50.0)
+check("«cioè un asset...» non passa", not va)
+SENZA = parla("un regalo materiale non è niente.")
+va, _ = T.cold_open_valido(SENZA, (0.0, SENZA[-1]["end"]), 0.0, 31.0, 50.0)
+check("togliendo «Cioè» passa", va)
+# La lista e corta per scelta: non si boccia ogni prima parola sospetta.
+for apre in ("Nel 2008 ho perso tutto e ho ricominciato da zero.",
+             "Tipo, nessuno te lo dice mai in faccia davvero.",
+             "Ecco perché i tuoi regali non funzionano mai."):
+    P = parla(apre)
+    va, perche = T.cold_open_valido(P, (0.0, P[-1]["end"]), 0.0, 25.0, 50.0)
+    check(f"«{apre.split()[0]} …» passa", va)
+
 print("\n— un cold open buono passa, e torna il suo testo —")
 BUONO = parla("Le tue cattive abitudini non sono il problema vero.", da=0.0)
 BUONO += parla("adesso ti spiego come funziona la faccenda nel dettaglio", da=12.0)

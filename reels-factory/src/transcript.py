@@ -337,6 +337,9 @@ def cold_open_valido(words: list[dict], punch: tuple[float, float],
       28/11  «Finisco per odiarmi per aver sprecato tempo che non tornera
              mai. E» — un troncone che si ferma su «E», e la stessa frase
              si risente dentro la clip trenta secondi dopo.
+      29/11  due cold open su due aprono con «cioe»: «Cioe, un regalo
+             materiale non e niente.» e «cioe un asset che si apprezza nel
+             tempo...». Il secondo e il 20/11 ripetuto: quale asset?
 
     Il commento sopra al cold open in main.py diceva gia «deve stare
     almeno 6s dopo l'inizio, altrimenti si sentirebbe due volte di fila»:
@@ -393,5 +396,33 @@ def cold_open_valido(words: list[dict], punch: tuple[float, float],
             if corpo[i:i + n] == chiave:
                 return False, ("quelle parole si risentono dentro la clip: "
                                "uscirebbe due volte")
+
+    # 4. SI APRE SULLE PROPRIE GAMBE. Il 29/11 i due cold open usciti dal
+    #    video «I asked a FRIEND how to be more ATTRACTIVE» aprivano
+    #    entrambi con «cioe»:
+    #
+    #      «Cioe, un regalo materiale non e niente.»
+    #      «cioe un asset che si apprezza nel tempo, nel senso che i soldi
+    #       continuano a crescere, la tua bellezza invece decresce.»
+    #
+    #    Il secondo e il difetto del 20/11 tale e quale: quale asset? Chi
+    #    apre il Reel non ha sentito la frase di prima, e «cioe» gli dice
+    #    che ce n'era una. Per il corpo della clip questo controllo esiste
+    #    da settembre — la riga d'apertura la si sceglie dentro il parlato e
+    #    la si verifica — e il cold open, montato dopo, lo scavalcava come
+    #    ha scavalcato gli altri tre.
+    #
+    #    Lista corta e solo di parole che rimandano indietro per forza. Non
+    #    ci sono dentro ne «nel» («Nel 2008 ho perso tutto» apre benissimo)
+    #    ne «tipo» o «ecco», che reggono da soli.
+    CONTINUA = {
+        "cioe", "cioè", "quindi", "perche", "perché", "allora", "infatti",
+        "insomma", "appunto", "comunque", "dunque", "pero", "però",
+        "invece", "anzi", "oppure", "poi", "inoltre", "ma", "e",
+    }
+    prima = nude([dentro[0]["word"]])[0]
+    if prima in CONTINUA:
+        return False, (f"apre con «{dentro[0]['word']}», che rimanda a una "
+                       f"frase che chi guarda non ha sentito")
 
     return True, testo
