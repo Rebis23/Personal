@@ -403,21 +403,7 @@
       ]
     }
   ],
-  "queue": [
-    {
-      "clip_id": "xhiQSaTsjE8-3",
-      "video_id": "xhiQSaTsjE8",
-      "video_title": "I asked a FRIEND how to be more ATTRACTIVE",
-      "hook": "Conquistare una donna con Google Calendar",
-      "r2_key": "reels/xhiQSaTsjE8/xhiQSaTsjE8-3.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/xhiQSaTsjE8/xhiQSaTsjE8-3.mp4",
-      "caption": "Il regalo più costoso vale meno di una cosa che ti sei ricordato.\nSe vuoi una donna per la vita, allena l'attenzione. Anche con Google Calendar, se serve.\n\n#relazioni #coppia #attenzione #crescitapersonale #abitudini #amore\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-11-29T23:50:03Z",
-      "testo": "Cioè, un regalo materiale non è niente. voi non sapete quanto fate felice una donna se siete attenti e vi ricordate le cose. Cioè, voi non potete immaginarlo. Cioè, un regalo materiale non è niente. Anche il regalo più costoso non è niente in confronto all'attenzione. Quella, come dicevi tu, non esplicitata, capito? No. Quella che noti con le piccole cose. Cioè, se volete una donna per la vita, allenate questa virtù. Virtù. Questo è il valore. Questa è la virtù.",
-      "inizio": 1862.0,
-      "fine": 1892.7
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1323,6 +1309,14 @@
       "ig_media_id": "18115696193178193",
       "permalink": "https://www.instagram.com/reel/DgX5StLT4FH/",
       "published_at": "2026-11-30T17:03:00Z"
+    },
+    {
+      "clip_id": "xhiQSaTsjE8-3",
+      "video_id": "xhiQSaTsjE8",
+      "hook": "Conquistare una donna con Google Calendar",
+      "ig_media_id": "17869915389678116",
+      "permalink": "https://www.instagram.com/reel/DgYJpJuhpLO/",
+      "published_at": "2026-11-30T19:25:57Z"
     }
   ],
   "archive_done": [
