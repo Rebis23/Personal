@@ -417,19 +417,6 @@
   ],
   "queue": [
     {
-      "clip_id": "6eEzlKma1mg-1",
-      "video_id": "6eEzlKma1mg",
-      "video_title": "Come Rallentare il Tempo (e fare ció che vuoi)",
-      "hook": "Perché percepisci il ritorno più breve dell'andata",
-      "r2_key": "reels/6eEzlKma1mg/6eEzlKma1mg-1.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/6eEzlKma1mg/6eEzlKma1mg-1.mp4",
-      "caption": "Il ritorno sembra sempre più breve dell'andata. Non è una sensazione: è l'impronta mnemonica.\nLa prima volta il cervello registra tutto. La seconda va col pilota automatico e smette di immagazzinare.\nLo stesso identico meccanismo decide quanto ti sembrano lunghe le tue giornate.\n\n#percezionedeltempo #memoria #neuroscienze #crescitapersonale #consapevolezza #psicologia\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-01T07:09:20Z",
-      "testo": "Ti sei mai chiesto perché il ritorno in un qualsiasi tragitto sembra sempre più breve dell'andata? A brevissimo ti rispondo a questa domanda, ma proprio questa risposta è quella su cui si basa tutto il nostro video. E su cui si basa tutta la percezione. La percezione soggettiva che ogni essere umano ha del tempo. Devi sapere che la nostra percezione del tempo stesso, non quindi l'orologio, ma come noi lo percepiamo, quindi il kairos, si basa su un concetto che è l'impronta mnemonica, ovvero l'impatto, la quantità di ricordi, di informazioni ammagazzinate relative ad uno specifico momento. E quindi qui torno alla risposta che volevo darti. Quando noi stiamo facendo una strada per la prima volta, ci sono tantissimi nuovi elementi, cose che magari attirano la nostra attenzione e quindi il nostro cervello non solo è molto più presente, ma immagazzina molte più informazioni.",
-      "inizio": 79.7,
-      "fine": 121.5
-    },
-    {
       "clip_id": "6eEzlKma1mg-2",
       "video_id": "6eEzlKma1mg",
       "video_title": "Come Rallentare il Tempo (e fare ció che vuoi)",
@@ -1382,6 +1369,14 @@
       "ig_media_id": "17869915389678116",
       "permalink": "https://www.instagram.com/reel/DgYJpJuhpLO/",
       "published_at": "2026-11-30T19:25:57Z"
+    },
+    {
+      "clip_id": "6eEzlKma1mg-1",
+      "video_id": "6eEzlKma1mg",
+      "hook": "Perché percepisci il ritorno più breve dell'andata",
+      "ig_media_id": "18121756637006683",
+      "permalink": "https://www.instagram.com/reel/DgZebeOs6-f/",
+      "published_at": "2026-12-01T07:46:50Z"
     }
   ],
   "archive_done": [
