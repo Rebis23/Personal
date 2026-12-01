@@ -119,6 +119,57 @@ check("la diagnosi non puo far cadere la rete: e dentro un try",
 check("e quello che spende lo segna sul conto",
       "conto.segna('scelta clip (diagnosi)'" in diag)
 
+print("\n— e dice DOVE e finito il budget, non solo che e finito —")
+
+
+class RispostaGonfia:
+    """Il caso del 1/12: tetto esaurito, testo corto, il resto altrove.
+
+    Il messaggio diceva «stop_reason=max_tokens · 291 caratteri · 16000
+    token in uscita su 16000» e si contraddiceva da solo: 16000 token non
+    stanno in 291 caratteri. Il budget era finito in un blocco che la riga
+    non nominava, quindi la riga non serviva a niente.
+    """
+
+    def __init__(self):
+        self.stop_reason = "max_tokens"
+        self.usage = types.SimpleNamespace(
+            input_tokens=22463, output_tokens=16000,
+            model_dump=lambda: {"input_tokens": 22463,
+                                "output_tokens": 16000,
+                                "token_di_ragionamento": 15709,
+                                "cache_read_input_tokens": 0})
+        self.content = [
+            types.SimpleNamespace(type="thinking", thinking="x" * 48000),
+            types.SimpleNamespace(type="text", text="y" * 291),
+        ]
+
+
+class ClienteGonfio:
+    def __init__(self):
+        self.messages = self
+
+    def create(self, **_kw):
+        return RispostaGonfia()
+
+
+msg = B._perche_si_e_fermata(ClienteGonfio(), model="m", system="s", user="u")
+check("nomina il tipo di ogni blocco con la sua misura",
+      "thinking:48000c" in msg and "text:291c" in msg)
+check("riporta i conteggi di usage, anche quelli che non conoscevo",
+      "15709" in msg)
+check("e il testo e misurato come testo, non come tutta la risposta",
+      "291 caratteri di testo" in msg)
+check("stop_reason resta la prima cosa che si legge",
+      msg.startswith("stop_reason=max_tokens"))
+# I valori a zero non si stampano: una riga piena di zeri si smette di
+# leggere, ed e lo stesso modo di nascondere le cose.
+check("e gli zeri non riempiono la riga", "cache_read_input_tokens" not in msg)
+# Se usage non ha model_dump, si ricade sul numero che c'e sempre.
+msg2 = B._perche_si_e_fermata(ClienteFinto(cadute=0), model="m",
+                              system="s", user="u")
+check("senza model_dump non esplode", "stop_reason=end_turn" in msg2)
+
 print("\n— il tetto NON e stato alzato —")
 # Nelle corse riuscite la scelta clip esce a 9.776, 10.294, 11.390, 11.589
 # e 13.149 token su 16.000. Il taglio del 17/11 e arrivato a 3.052

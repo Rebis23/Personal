@@ -396,6 +396,18 @@ def _perche_si_e_fermata(client, model: str, system: str, user: str) -> str:
     token sono usciti. E' una chiamata in piu e si paga, ma costa meno di 45
     minuti buttati senza sapere perche — e lo paghiamo solo quando qualcosa
     e gia andato storto.
+
+    IL 1/12 QUESTO MESSAGGIO SI E' CONTRADDETTO DA SOLO:
+
+        stop_reason=max_tokens · 291 caratteri · 16000 token in uscita su 16000
+
+    Sedicimila token non stanno in 291 caratteri: a quattro caratteri per
+    token sarebbero sessantaquattromila. Quindi ~15.900 di quei token NON
+    erano nei blocchi di testo che questa riga misura, e il tetto se l'e
+    mangiato qualcosa che il messaggio non nominava. Nella stessa run la
+    chiamata vera, quella con lo schema, si era troncata a 4056 caratteri di
+    JSON — un decimo del budget, esattamente il rapporto che avevo misurato
+    il 12/11 e spiegato male.
     """
     try:
         r = client.messages.create(
@@ -406,10 +418,29 @@ def _perche_si_e_fermata(client, model: str, system: str, user: str) -> str:
         )
         conto.segna('scelta clip (diagnosi)', r.usage)
         testo = "".join(getattr(b, "text", "") for b in r.content)
+        # Cosa c'e davvero dentro la risposta, blocco per blocco, col suo
+        # tipo: se il budget finisce in un blocco che non e la risposta, qui
+        # si legge il suo nome invece di dover indovinare. Stessa lezione di
+        # frase[:46] in aggancio.py: un messaggio che nasconde la cosa su
+        # cui si indaga non e un messaggio, e un indizio falso.
+        def _quanto(b) -> int:
+            for campo in ("text", "thinking", "data", "content"):
+                v = getattr(b, campo, None)
+                if isinstance(v, str):
+                    return len(v)
+            return 0
+
+        blocchi = ", ".join(f"{getattr(b, 'type', '?')}:{_quanto(b)}c"
+                            for b in r.content) or "nessuno"
+        try:
+            uso = {k: v for k, v in r.usage.model_dump().items()
+                   if v not in (None, 0)}
+        except Exception:                                 # noqa: BLE001
+            uso = {"output_tokens": getattr(r.usage, "output_tokens", "?")}
         return (f"stop_reason={r.stop_reason} · "
-                f"{len(testo)} caratteri · "
+                f"{len(testo)} caratteri di testo · "
                 f"{getattr(r.usage, 'output_tokens', '?')} token in uscita "
-                f"su {BUDGET_SCELTA}")
+                f"su {BUDGET_SCELTA} · blocchi [{blocchi}] · usage {uso}")
     except Exception as e:                                # noqa: BLE001
         return f"(non si e potuto leggere stop_reason: {type(e).__name__})"
 
