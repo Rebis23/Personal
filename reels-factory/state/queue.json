@@ -417,19 +417,6 @@
   ],
   "queue": [
     {
-      "clip_id": "6eEzlKma1mg-2",
-      "video_id": "6eEzlKma1mg",
-      "video_title": "Come Rallentare il Tempo (e fare ció che vuoi)",
-      "hook": "Tre ore di scrolling e zero ricordi",
-      "r2_key": "reels/6eEzlKma1mg/6eEzlKma1mg-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/6eEzlKma1mg/6eEzlKma1mg-2.mp4",
-      "caption": "Le ultime tre ore di video brevi non esistono nella tua memoria.\nLo scrolling riempie il tempo di vuoto: niente si deposita, e in retrospettiva la serata è evaporata in uno schiocco di dita.\nNon è il tempo che corre. Sei tu che non stai registrando niente.\n\n#scrolling #abitudini #dopaminadetox #crescitapersonale #consapevolezza #socialmedia #tempo\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-01T07:12:48Z",
-      "testo": "Quando ad esempio stai facendo un qualcosa che è un'abitudine, una routine in un qualche modo, andare a lavoro, andare a scuola ogni giorno, accade un paradosso perché tu percepirai il tempo come molto lento mentre lo vivi. Ma se lo guardi col senno di poco, poi in realtà ti sembra passato uno schiocco di vita. Perché? Perché in realtà la tua mente non ha immagazzinato ricordi. Lo stesso vale ad esempio per una pessima abitudine che io per esempio per fortuna ho eliminato ma che molte persone ancora hanno, che è lo scrolling, cioè continuare a scorrere video brevi che riempiono il tuo tempo con letterale vuoto, facendo in modo di consumare, fare evaporare ore intere, ti stanno causando una sorta di incapacità di immagazzinare ricordi perché tu hai passato le ultime tre ore a guardare video che tanto non ti sono rimasti all'interno della memoria breve e quindi poi a lungo termine e di conseguenza le ultime tre ore sembrano passate con uno schiocco di dita, solo in retrospettiva.",
-      "inizio": 231.8,
-      "fine": 279.4
-    },
-    {
       "clip_id": "6eEzlKma1mg-3",
       "video_id": "6eEzlKma1mg",
       "video_title": "Come Rallentare il Tempo (e fare ció che vuoi)",
@@ -1377,6 +1364,14 @@
       "ig_media_id": "18121756637006683",
       "permalink": "https://www.instagram.com/reel/DgZebeOs6-f/",
       "published_at": "2026-12-01T07:46:50Z"
+    },
+    {
+      "clip_id": "6eEzlKma1mg-2",
+      "video_id": "6eEzlKma1mg",
+      "hook": "Tre ore di scrolling e zero ricordi",
+      "ig_media_id": "17972816223210991",
+      "permalink": "https://www.instagram.com/reel/Dgb-IjXT7DR/",
+      "published_at": "2026-12-02T07:02:36Z"
     }
   ],
   "archive_done": [
