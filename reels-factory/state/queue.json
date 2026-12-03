@@ -425,21 +425,7 @@
       ]
     }
   ],
-  "queue": [
-    {
-      "clip_id": "NKgncOMleVU-2",
-      "video_id": "NKgncOMleVU",
-      "video_title": "Can MACHINES (not) PRAY? with Anastasio",
-      "hook": "Lavori per 3 euro l'ora? Scappa",
-      "r2_key": "reels/NKgncOMleVU/NKgncOMleVU-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/NKgncOMleVU/NKgncOMleVU-2.mp4",
-      "caption": "Amici che si sono fatti sfruttare per anni a 3 euro l'ora.\nLa colpa è dei datori di lavoro che pagano così, certo. Ma è anche di chi lo accetta.\nFrase impopolare, lo so.\n\n#lavoro #stipendi #suditalia #consapevolezza #coraggio #crescitapersonale #scelte\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-02T15:00:39Z",
-      "testo": "Io ho amici che si sono fatti sfruttare per anni a lavorare per 3 euro l'ora a fare i camerieri. Dico io, scappa, fuggi via. C'è sempre... Piuttosto, stilizzati. Non fatti soldi per un volo aereo. Scappa da questo posto infame che ti trattiene in questo stato assurdo di indigenza dove devi lavorare per pagarti la cena di quel giorno. E alla fine della giornata hai fatto lo schiavo per un pezzo di pane.",
-      "inizio": 1024.2,
-      "fine": 1056.6
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1385,6 +1371,14 @@
       "ig_media_id": "18124579069964384",
       "permalink": "https://www.instagram.com/reel/DgenSYauptX/",
       "published_at": "2026-12-03T07:40:27Z"
+    },
+    {
+      "clip_id": "NKgncOMleVU-2",
+      "video_id": "NKgncOMleVU",
+      "hook": "Lavori per 3 euro l'ora? Scappa",
+      "ig_media_id": "17960914065272695",
+      "permalink": "https://www.instagram.com/reel/DgfJx0EJm8-/",
+      "published_at": "2026-12-03T12:41:51Z"
     }
   ],
   "archive_done": [
