@@ -423,9 +423,46 @@
         "NKgncOMleVU-2",
         "NKgncOMleVU-4"
       ]
+    },
+    {
+      "video_id": "6loaCpuAMfA",
+      "title": "I Started a NEW Company at 21 (How I Work Online)",
+      "status": "done",
+      "processed_at": "2026-12-03T18:18:35Z",
+      "clips": [
+        "6loaCpuAMfA-3",
+        "6loaCpuAMfA-6"
+      ]
     }
   ],
-  "queue": [],
+  "queue": [
+    {
+      "clip_id": "6loaCpuAMfA-3",
+      "video_id": "6loaCpuAMfA",
+      "video_title": "I Started a NEW Company at 21 (How I Work Online)",
+      "hook": "Cerco venditori per la mia azienda",
+      "r2_key": "reels/6loaCpuAMfA/6loaCpuAMfA-3.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/6loaCpuAMfA/6loaCpuAMfA-3.mp4",
+      "caption": "Cerco venditori da mesi. Il problema non sono mai le competenze.\nLe competenze si imparano. L'attitudine a prendersi responsabilita e fare un pezzo in piu di quello che ti e stato chiesto, quella no.\nEcco perche il mindset non e una parola vuota.\n\n#mentalita #lavoro #responsabilita #crescitapersonale #disciplina #vendita\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-03T18:16:06Z",
+      "testo": "La seconda competenza che andrei a sviluppare è quella della vendita. Cioè se sei una persona, e questo dipende dal carattere, che è un po'più estroversa, molto più in grado di confrontarsi con le persone, magari a quella vendita piace anche, perché c'è anche questo fattore di interesse nei confronti della vendita, il venditore è una figura ricercatissima. Anche io stesso, per la mia nuova azienda, ne ho cercati diversi ultimamente ed è difficilissimo trovare persone realmente competente e pronte a farsi il culo. E spesso non è neanche una questione di competenze, perché le competenze si imparano, ma è una questione di attitudine.",
+      "inizio": 394.2,
+      "fine": 426.4
+    },
+    {
+      "clip_id": "6loaCpuAMfA-6",
+      "video_id": "6loaCpuAMfA",
+      "video_title": "I Started a NEW Company at 21 (How I Work Online)",
+      "hook": "Clienti online: Instagram, TikTok o YouTube?",
+      "r2_key": "reels/6loaCpuAMfA/6loaCpuAMfA-6.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/6loaCpuAMfA/6loaCpuAMfA-6.mp4",
+      "caption": "È pieno di gente che ti insegna a prendere clienti su Instagram. Peccato che Instagram sia satura e TikTok ancora acerba per il business.\nA meno che tu non voglia diventare una star di internet e giocarti la reputazione professionale.\nAltrimenti non ti conviene.\n\n#instagram #tiktok #acquisizioneclienti #liberiprofessionisti #marketing #business\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-03T18:18:35Z",
+      "testo": "Ad oggi è pieno di persone che ti insegnano come acquisire clienti con Instagram, ma oggi Instagram è una piattaforma estremamente satura, TikTok non ne parliamo, è una piattaforma estremamente acerba ancora per quanto riguarda il business, e quindi almeno che tu non voglia diventare virale e diciamo... diventare praticamente un influencer alla Lorenzo Ruzza, no? Vendo orologi, ma nel mentre sono un po'una star dell'internet, e quindi rovinare anche in un certo senso la tua reputazione o renderla molto più giocosa, in un certo senso, allora secondo me non ti conviene agire su piattaforme come Instagram e come TikTok.",
+      "inizio": 713.5,
+      "fine": 744.0
+    }
+  ],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1408,7 +1445,8 @@
     "rRZqc3bGFm0",
     "xhiQSaTsjE8",
     "6eEzlKma1mg",
-    "NKgncOMleVU"
+    "NKgncOMleVU",
+    "6loaCpuAMfA"
   ],
   "sospese": [
     {
@@ -1636,7 +1674,7 @@
       "motivo": "non e autoconclusiva: finisce mentre introduce un libro e si ferma sul titolo («la teoria della classe disagiata dove paragona gli umani a macchine obsolete») senza dire cosa ci sia dentro. In piu Whisper ha storpiato l'autore — «ci ha scritto un libro da Alberto Ventura», che non e italiano e non e il suo nome (Raffaele Alberto Ventura) — e su questo video non ha messo UN segno di punteggiatura, quindi i sottotitoli escono come un blocco unico. Stesso caso di «Perche non riesci a leggere ogni giorno?» con Dunning-Kruger."
     }
   ],
-  "last_archive_at": "2026-12-02T15:02:54Z",
+  "last_archive_at": "2026-12-03T18:18:35Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
