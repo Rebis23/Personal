@@ -433,24 +433,11 @@
       "hook": "Lavori per 3 euro l'ora? Scappa",
       "r2_key": "reels/NKgncOMleVU/NKgncOMleVU-2.mp4",
       "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/NKgncOMleVU/NKgncOMleVU-2.mp4",
-      "caption": "Amici che si sono fatti sfruttare per anni a 3 euro l'ora.\nLa colpa è dei datori di lavoro che pagano così, certo. Ma è anche di chi lo accetta.\nFrase impopolare, lo so.\n\n#lavoro #stipendi #sudit alia #consapevolezza #coraggio #crescitapersonale #scelte\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "caption": "Amici che si sono fatti sfruttare per anni a 3 euro l'ora.\nLa colpa è dei datori di lavoro che pagano così, certo. Ma è anche di chi lo accetta.\nFrase impopolare, lo so.\n\n#lavoro #stipendi #suditalia #consapevolezza #coraggio #crescitapersonale #scelte\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
       "created_at": "2026-12-02T15:00:39Z",
       "testo": "Io ho amici che si sono fatti sfruttare per anni a lavorare per 3 euro l'ora a fare i camerieri. Dico io, scappa, fuggi via. C'è sempre... Piuttosto, stilizzati. Non fatti soldi per un volo aereo. Scappa da questo posto infame che ti trattiene in questo stato assurdo di indigenza dove devi lavorare per pagarti la cena di quel giorno. E alla fine della giornata hai fatto lo schiavo per un pezzo di pane.",
       "inizio": 1024.2,
       "fine": 1056.6
-    },
-    {
-      "clip_id": "NKgncOMleVU-4",
-      "video_id": "NKgncOMleVU",
-      "video_title": "Can MACHINES (not) PRAY? with Anastasio",
-      "hook": "L'intelligenza artificiale ti sta rendendo obsoleto?",
-      "r2_key": "reels/NKgncOMleVU/NKgncOMleVU-4.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/NKgncOMleVU/NKgncOMleVU-4.mp4",
-      "caption": "L'umano sta diventando obsoleto come macchina produttiva.\nGenerazioni che si sono formate una vita intera per lavori che non esistono più, con una visione del mondo proiettata dai genitori e dalla società. Poi arriva l'AI e ti rimpiazza del tutto.\nIl problema è lì, ed è innegabile.\n\n#lavoro #intelligenzaartificiale #futurodellavoro #formazione #societa #cambiamento #consapevolezza\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-02T15:02:54Z",
-      "testo": "secondo me oggi si pone un vero problema cioè che l'umano sta diventando inutile obsoleto proprio come macchina produttiva ci ha scritto un libro da Alberto Ventura si chiama la teoria della classe disagiata dove paragona gli umani a macchine obsolete",
-      "inizio": 2212.4,
-      "fine": 2233.4
     }
   ],
   "published": [
@@ -1641,6 +1628,18 @@
       "created_at": "2026-11-29T23:53:19Z",
       "sospesa_il": "2026-11-30T08:21:26Z",
       "motivo": "La prima cosa che si sente e il cold open «cioe un asset che si apprezza nel tempo, nel senso che i soldi continuano a crescere, la tua bellezza invece decresce» — quale asset? E' il difetto del 20/11 tale e quale: chi apre il Reel non ha sentito la frase di prima. Il parlato sotto e ottimo e apre da solo («Una donna aveva inviato una lettera al CEO di un investment fund»): basta ri-renderizzarla senza cold open. Da oggi il controllo lo scarta da se."
+    },
+    {
+      "clip_id": "NKgncOMleVU-4",
+      "video_id": "NKgncOMleVU",
+      "video_title": "Can MACHINES (not) PRAY? with Anastasio",
+      "hook": "L'intelligenza artificiale ti sta rendendo obsoleto?",
+      "r2_key": "reels/NKgncOMleVU/NKgncOMleVU-4.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/NKgncOMleVU/NKgncOMleVU-4.mp4",
+      "caption": "L'umano sta diventando obsoleto come macchina produttiva.\nGenerazioni che si sono formate una vita intera per lavori che non esistono più, con una visione del mondo proiettata dai genitori e dalla società. Poi arriva l'AI e ti rimpiazza del tutto.\nIl problema è lì, ed è innegabile.\n\n#lavoro #intelligenzaartificiale #futurodellavoro #formazione #societa #cambiamento #consapevolezza\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-02T15:02:54Z",
+      "sospesa_il": "2026-12-03T08:19:29Z",
+      "motivo": "non e autoconclusiva: finisce mentre introduce un libro e si ferma sul titolo («la teoria della classe disagiata dove paragona gli umani a macchine obsolete») senza dire cosa ci sia dentro. In piu Whisper ha storpiato l'autore — «ci ha scritto un libro da Alberto Ventura», che non e italiano e non e il suo nome (Raffaele Alberto Ventura) — e su questo video non ha messo UN segno di punteggiatura, quindi i sottotitoli escono come un blocco unico. Stesso caso di «Perche non riesci a leggere ogni giorno?» con Dunning-Kruger."
     }
   ],
   "last_archive_at": "2026-12-02T15:02:54Z",

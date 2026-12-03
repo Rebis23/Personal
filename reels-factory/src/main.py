@@ -12,6 +12,7 @@ anche in locale se hai ffmpeg, yt-dlp e le variabili d'ambiente configurate.
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -891,7 +892,18 @@ def _build_caption(pick: brain.ClipPick, cfg: dict, *, con_musica: bool = False)
     raw = list(pick.hashtags) + (ig.get("default_hashtags") or "").split()
     seen, tags = set(), []
     for t in raw:
-        tag = t.strip().lstrip("#")
+        # UN HASHTAG NON HA SPAZI DENTRO. Il 2/12 il modello ha proposto un
+        # tag con uno spazio in mezzo e nella caption e uscito
+        #
+        #     #lavoro #stipendi #sudit alia #consapevolezza ...
+        #
+        # Instagram rompe il tag al primo spazio: su quel Reel sono usciti
+        # un hashtag inesistente (#sudit) e una parola sciolta in mezzo agli
+        # altri. Si tolgono i caratteri che un hashtag non puo contenere —
+        # spazi, punteggiatura, trattini — e restano lettere, numeri e
+        # underscore. Gli accenti \w li tiene: #perche e #perché sono due
+        # tag diversi e vanno entrambi bene.
+        tag = re.sub(r"\W", "", t.strip().lstrip("#"))
         if tag and tag.lower() not in seen:
             seen.add(tag.lower())
             tags.append(f"#{tag}")
