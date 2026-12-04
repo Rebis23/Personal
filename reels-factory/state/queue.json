@@ -437,19 +437,6 @@
   ],
   "queue": [
     {
-      "clip_id": "6loaCpuAMfA-3",
-      "video_id": "6loaCpuAMfA",
-      "video_title": "I Started a NEW Company at 21 (How I Work Online)",
-      "hook": "Cerco venditori per la mia azienda",
-      "r2_key": "reels/6loaCpuAMfA/6loaCpuAMfA-3.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/6loaCpuAMfA/6loaCpuAMfA-3.mp4",
-      "caption": "Cerco venditori da mesi. Il problema non sono mai le competenze.\nLe competenze si imparano. L'attitudine a prendersi responsabilita e fare un pezzo in piu di quello che ti e stato chiesto, quella no.\nEcco perche il mindset non e una parola vuota.\n\n#mentalita #lavoro #responsabilita #crescitapersonale #disciplina #vendita\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-03T18:16:06Z",
-      "testo": "La seconda competenza che andrei a sviluppare è quella della vendita. Cioè se sei una persona, e questo dipende dal carattere, che è un po'più estroversa, molto più in grado di confrontarsi con le persone, magari a quella vendita piace anche, perché c'è anche questo fattore di interesse nei confronti della vendita, il venditore è una figura ricercatissima. Anche io stesso, per la mia nuova azienda, ne ho cercati diversi ultimamente ed è difficilissimo trovare persone realmente competente e pronte a farsi il culo. E spesso non è neanche una questione di competenze, perché le competenze si imparano, ma è una questione di attitudine.",
-      "inizio": 394.2,
-      "fine": 426.4
-    },
-    {
       "clip_id": "6loaCpuAMfA-6",
       "video_id": "6loaCpuAMfA",
       "video_title": "I Started a NEW Company at 21 (How I Work Online)",
@@ -1416,6 +1403,14 @@
       "ig_media_id": "17960914065272695",
       "permalink": "https://www.instagram.com/reel/DgfJx0EJm8-/",
       "published_at": "2026-12-03T12:41:51Z"
+    },
+    {
+      "clip_id": "6loaCpuAMfA-3",
+      "video_id": "6loaCpuAMfA",
+      "hook": "Cerco venditori per la mia azienda",
+      "ig_media_id": "18133884118872635",
+      "permalink": "https://www.instagram.com/reel/DghA30KKq_L/",
+      "published_at": "2026-12-04T06:02:25Z"
     }
   ],
   "archive_done": [
