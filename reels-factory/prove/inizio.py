@@ -197,6 +197,42 @@ check("e il messaggio dice i numeri, se succede ancora",
       "di finestra): non scelgo un inizio"
       in (RADICE / "src" / "aggancio.py").read_text(encoding="utf-8"))
 
+print("\n— e quando scarta dice PERCHE —")
+# Il 3/12, dal video «I Started a NEW Company at 21», sei clip candidate e
+# quattro scartate qui, tutte con la stessa riga muta. Quattro clip pagate
+# e buttate senza poter dire se il filtro avesse ragione. Il prompt diceva
+# «Nient'altro: o la frase, o SCARTA», quindi il motivo non esisteva
+# nemmeno: andava chiesto, non solo stampato.
+check("il prompt chiede il motivo accanto allo SCARTA",
+      "SCARTA:" in A.SCEGLI_INIZIO and "motivo" in A.SCEGLI_INIZIO)
+check("e non dice piu di rispondere SCARTA e nient'altro",
+      "o la frase, o SCARTA." not in A.SCEGLI_INIZIO)
+sorgente = (RADICE / "src" / "aggancio.py").read_text(encoding="utf-8")
+check("il motivo si stacca dalla risposta e si stampa",
+      'testo[len("SCARTA"):]' in sorgente and 'f" — {motivo}"' in sorgente)
+check("e torna anche al chiamante, non solo al log",
+      '"scarta": True, "motivo": motivo' in sorgente)
+check("main.py lo ripete sulla riga del conteggio",
+      'detta.get("motivo")' in principale)
+# La decisione non deve cambiare: si guarda sempre l'inizio della risposta,
+# cosi un motivo in coda non trasforma uno SCARTA in una frase buona.
+check("la decisione resta su startswith, non sul testo intero",
+      'testo.upper().startswith("SCARTA")' in sorgente)
+
+
+def motivo_di(risposta):
+    """La stessa estrazione del codice, sui modi in cui il modello risponde."""
+    return risposta[len("SCARTA"):].lstrip(" :—-–").strip()
+
+
+check("«SCARTA: manca il soggetto» → il motivo pulito",
+      motivo_di("SCARTA: manca il soggetto") == "manca il soggetto")
+check("col trattino lungo", motivo_di("SCARTA — manca il soggetto")
+      == "manca il soggetto")
+check("senza niente in mezzo", motivo_di("SCARTA manca il soggetto")
+      == "manca il soggetto")
+check("e uno SCARTA nudo non inventa un motivo", motivo_di("SCARTA") == "")
+
 print("\n— il fallback senza il file —")
 import builtins
 vero = builtins.open

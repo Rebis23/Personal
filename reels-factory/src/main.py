@@ -519,7 +519,13 @@ def _process_video(v: dict, cfg: dict, st: dict) -> bool:
         # non è autoconclusivo nè sensato da solo» — quella clip non andava
         # montata, non andava spostata. Meglio due Reel buoni che sei pieni.
         if detta and detta.get("scarta"):
-            print(f"   🗑️ Clip {n} scartata: nessun inizio che si regga")
+            # Il motivo arriva da scegli_inizio e si ripete qui, perche e
+            # questa la riga che si legge quando si conta quante clip sono
+            # uscite da un video: «4 scartate» senza un perche accanto non
+            # dice se il filtro ha ragione.
+            perche = detta.get("motivo") or ""
+            print(f"   🗑️ Clip {n} scartata: nessun inizio che si regga"
+                  + (f" — {perche}" if perche else ""))
             continue
         # LA FRASE DA CUI PARTIRE, NON IL BANNER. Il 5/09 avevo fatto
         # scrivere il banner con questa stessa frase pronunciata, e il 6/09

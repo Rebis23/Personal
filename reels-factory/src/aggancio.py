@@ -1073,10 +1073,12 @@ parola dal parlato qui sopra — le prime 4-10 parole bastano, non riscriverle \
 e non correggerle, nemmeno la punteggiatura.
 
 Se in tutto questo tratto non c'e un punto da cui un Reel possa partire e \
-reggersi da solo, rispondi SCARTA: meglio un Reel in meno che uno che comincia \
-a meta di un ragionamento.
+reggersi da solo, rispondi «SCARTA:» seguito dal motivo in una riga — per \
+esempio «SCARTA: si riferisce a una cosa detta prima e manca il soggetto». \
+Meglio un Reel in meno che uno che comincia a meta di un ragionamento, ma il \
+motivo mi serve per capire se sto scartando troppo.
 
-Nient'altro: o la frase, o SCARTA."""
+Nient'altro: o la frase, o SCARTA col suo motivo."""
 
 
 def _regole_inizio() -> str:
@@ -1142,8 +1144,20 @@ def scegli_inizio(words: list[dict], da: float, a: float, *, tema: str,
                     continue
                 return None
             if testo.upper().startswith("SCARTA"):
-                print("      🗑️ Nessun inizio che regga da solo: clip scartata")
-                return {"scarta": True}
+                # IL MOTIVO SI STAMPA. Il 3/12, dal video «I Started a NEW
+                # Company at 21», sei clip candidate e QUATTRO scartate qui,
+                # tutte con la stessa riga muta: «Nessun inizio che regga da
+                # solo». Quattro clip pagate e buttate senza sapere se il
+                # filtro avesse ragione o fosse troppo severo. E' lo stesso
+                # difetto del giro sulle riscritture, riparato il 27/11: due
+                # filtri identici, uno parla e l'altro no.
+                #
+                # La decisione non cambia — si guarda sempre se la risposta
+                # comincia per SCARTA — cambia solo cosa si legge dopo.
+                motivo = testo[len("SCARTA"):].lstrip(" :—-–").strip()
+                print("      🗑️ Nessun inizio che regga da solo: clip "
+                      "scartata" + (f" — {motivo}" if motivo else ""))
+                return {"scarta": True, "motivo": motivo}
             frase = testo.strip().strip('"«»')
             vietata = apertura_vietata(frase)
             if vietata:
