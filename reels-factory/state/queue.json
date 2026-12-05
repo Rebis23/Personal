@@ -448,19 +448,6 @@
   ],
   "queue": [
     {
-      "clip_id": "8PNw_lND8yw-1",
-      "video_id": "8PNw_lND8yw",
-      "video_title": "I TRIED LEONARDO Da VINCI'S ROUTINE (Madness)",
-      "hook": "Sonno polifasico recuperi 20 anni di vita",
-      "r2_key": "reels/8PNw_lND8yw/8PNw_lND8yw-1.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/8PNw_lND8yw/8PNw_lND8yw-1.mp4",
-      "caption": "Leonardo da Vinci dormiva 2 ore a notte. In 6 micro-sonni da 20 minuti.\nSe dormi 8 ore a notte e arrivi a 80 anni, hai passato 25 anni dormendo.\nCon il sonno polifasico ne recuperi 20. Ho provato: ecco cosa succede davvero.\n\n#sonno #produttivita #abitudini #routine #crescitapersonale #gestionedeltempo #disciplina\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-05T00:06:30Z",
-      "testo": "Leonardo dormiva 20 minuti ogni 4 ore, che più o meno equivale ad un totale di 2 ore a notte, dormite, non so se 2 ore per un intero giorno, a distanza di 4 ore l'una dall'altra, 20 minuti, questa cosa non finirà bene. Facendo qualche ricerca, questi sono i benefici principali del sonno polifasico. Il primo, banalmente, è che hai molto più tempo da sveglio, hai molto più tempo per vivere.",
-      "inizio": 79.8,
-      "fine": 104.7
-    },
-    {
       "clip_id": "8PNw_lND8yw-2",
       "video_id": "8PNw_lND8yw",
       "video_title": "I TRIED LEONARDO Da VINCI'S ROUTINE (Madness)",
@@ -1713,6 +1700,18 @@
       "created_at": "2026-12-02T15:02:54Z",
       "sospesa_il": "2026-12-03T08:19:29Z",
       "motivo": "non e autoconclusiva: finisce mentre introduce un libro e si ferma sul titolo («la teoria della classe disagiata dove paragona gli umani a macchine obsolete») senza dire cosa ci sia dentro. In piu Whisper ha storpiato l'autore — «ci ha scritto un libro da Alberto Ventura», che non e italiano e non e il suo nome (Raffaele Alberto Ventura) — e su questo video non ha messo UN segno di punteggiatura, quindi i sottotitoli escono come un blocco unico. Stesso caso di «Perche non riesci a leggere ogni giorno?» con Dunning-Kruger."
+    },
+    {
+      "clip_id": "8PNw_lND8yw-1",
+      "video_id": "8PNw_lND8yw",
+      "video_title": "I TRIED LEONARDO Da VINCI'S ROUTINE (Madness)",
+      "hook": "Sonno polifasico recuperi 20 anni di vita",
+      "r2_key": "reels/8PNw_lND8yw/8PNw_lND8yw-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/8PNw_lND8yw/8PNw_lND8yw-1.mp4",
+      "caption": "Leonardo da Vinci dormiva 2 ore a notte. In 6 micro-sonni da 20 minuti.\nSe dormi 8 ore a notte e arrivi a 80 anni, hai passato 25 anni dormendo.\nCon il sonno polifasico ne recuperi 20. Ho provato: ecco cosa succede davvero.\n\n#sonno #produttivita #abitudini #routine #crescitapersonale #gestionedeltempo #disciplina\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-05T00:06:30Z",
+      "sospesa_il": "2026-12-05T08:20:04Z",
+      "motivo": "il banner promette «20 anni di vita» e nella clip di anni non si parla mai: il 20 che si sente sono i 20 MINUTI di sonno di Leonardo, e la clip chiude su «hai molto piu tempo per vivere», senza una cifra. E' la promessa da guru che il brand combatte, cotta nel banner. In piu la clip non si chiude: annuncia «questi sono i benefici principali del sonno polifasico», ne dice uno e finisce. Da oggi un numero col suo unita di misura deve sentirsi nella clip, altrimenti il banner va a riscrittura."
     }
   ],
   "last_archive_at": "2026-12-05T00:14:14Z",

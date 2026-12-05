@@ -245,6 +245,58 @@ def radicato(hook: str, parlato: str) -> tuple[bool, int, int]:
     return basta, len(dentro), len(piene)
 
 
+# Le unita che trasformano un numero in una PROMESSA. «20 minuti» e un
+# fatto, «20 anni di vita» e una promessa — e se nella clip non si sente, e
+# una promessa che Lorenzo non ha fatto.
+UNITA = {
+    "anni", "anno", "mesi", "mese", "settimane", "settimana", "giorni",
+    "giorno", "ore", "ora", "minuti", "minuto", "secondi", "secondo",
+    "euro", "dollari", "mila", "milioni", "miliardi", "volte", "chili",
+    "chilometri", "km", "clienti", "persone", "iscritti", "follower",
+}
+
+
+def numeri_non_detti(hook: str, parlato: str) -> list[str]:
+    """Le coppie numero+unita del banner che nella clip non si sentono.
+
+    Il 5/12 e uscito il banner «Sonno polifasico recuperi 20 anni di vita»
+    su una clip che dice «Leonardo dormiva 20 minuti ogni 4 ore» e «hai
+    molto piu tempo per vivere». Di anni non si parla mai: il 20 c'era (dei
+    minuti) e la parola «anni» no. Il modello ha preso un numero vero e gli
+    ha cambiato unita, e il risultato e esattamente la promessa da guru che
+    il brand dice di combattere — su un profilo personale, col banner cotto
+    nel video.
+
+    Gli altri due controlli non potevano vederlo: nomina_argomento guarda se
+    il banner nomina l'argomento (il sonno polifasico, e lo nomina), e
+    radicato chiede UNA parola piena in comune col parlato (ce n'erano tre).
+    Misurato sulle sette clip di cui ho il testo, alzare quella soglia non
+    aiuta: il banner buono «Il sonno polifasico funziona davvero? Zero
+    studi» prende 2 su 6 perche parafrasa, piu basso di questo che ne prende
+    3 su 6. Serviva un controllo diverso, non lo stesso piu severo.
+
+    LA REGOLA E' PRUDENTE DI PROPOSITO: non si pretende la coppia esatta, si
+    pretende che l'UNITA si senta da qualche parte nella clip. Whisper
+    scrive i numeri come gli pare — «vent'anni», «venti anni», «20 anni» —
+    quindi inseguire la cifra darebbe falsi allarmi, e un falso allarme qui
+    costa una clip: il banner va a riscrittura e se cade anche quella la
+    clip si butta. Cercare la parola «anni» come pezzo di testo le prende
+    tutte e tre.
+    """
+    if not parlato.strip():
+        return []                      # senza parlato non si sa, e non si accusa
+    detto = parlato.lower()
+    pezzi = parole(hook)
+    fuori = []
+    for n, p in enumerate(pezzi[:-1]):
+        if not p[0].isdigit():
+            continue
+        unita = pezzi[n + 1]
+        if unita in UNITA and unita not in detto:
+            fuori.append(f"{p} {unita}")
+    return fuori
+
+
 def e_contiguo(frammento: str, intero: str) -> bool:
     """Vero se `frammento` e un pezzo consecutivo di `intero`.
 

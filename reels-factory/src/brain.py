@@ -544,6 +544,20 @@ def select_clips(
                              f"una cosa che qui non si dice")
             print(f"   🎯 hook non radicato «{c.hook[:46]}» — {dentro}/{piene} "
                   f"parole piene si sentono nella clip")
+            continue
+        # E I NUMERI NON SI INVENTANO. Il 5/12: «Sonno polifasico recuperi
+        # 20 anni di vita» su una clip che parla di 20 MINUTI ogni 4 ore e
+        # non dice «anni» una volta sola. Il numero era vero, l'unita no —
+        # ed e cosi che nasce la promessa da guru che il brand combatte,
+        # cotta nel banner di un profilo personale.
+        inventati = aggancio.numeri_non_detti(c.hook, finestra)
+        if inventati:
+            quali = ", ".join(f"«{x}»" for x in inventati)
+            fuori_tema[i] = (f"il banner promette {quali}, ma in questa clip "
+                             f"quell'unita di misura non si sente mai: e un "
+                             f"numero che Lorenzo non ha detto")
+            print(f"   🎯 numero inventato «{c.hook[:46]}» — {quali} non si "
+                  f"sente nella clip")
 
     if esiti or fuori_tema:
         bocciati = [(i, c.hook,
