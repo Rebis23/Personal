@@ -433,9 +433,60 @@
         "6loaCpuAMfA-3",
         "6loaCpuAMfA-6"
       ]
+    },
+    {
+      "video_id": "8PNw_lND8yw",
+      "title": "I TRIED LEONARDO Da VINCI'S ROUTINE (Madness)",
+      "status": "done",
+      "processed_at": "2026-12-05T00:14:14Z",
+      "clips": [
+        "8PNw_lND8yw-1",
+        "8PNw_lND8yw-2",
+        "8PNw_lND8yw-3"
+      ]
     }
   ],
-  "queue": [],
+  "queue": [
+    {
+      "clip_id": "8PNw_lND8yw-1",
+      "video_id": "8PNw_lND8yw",
+      "video_title": "I TRIED LEONARDO Da VINCI'S ROUTINE (Madness)",
+      "hook": "Sonno polifasico recuperi 20 anni di vita",
+      "r2_key": "reels/8PNw_lND8yw/8PNw_lND8yw-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/8PNw_lND8yw/8PNw_lND8yw-1.mp4",
+      "caption": "Leonardo da Vinci dormiva 2 ore a notte. In 6 micro-sonni da 20 minuti.\nSe dormi 8 ore a notte e arrivi a 80 anni, hai passato 25 anni dormendo.\nCon il sonno polifasico ne recuperi 20. Ho provato: ecco cosa succede davvero.\n\n#sonno #produttivita #abitudini #routine #crescitapersonale #gestionedeltempo #disciplina\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-05T00:06:30Z",
+      "testo": "Leonardo dormiva 20 minuti ogni 4 ore, che più o meno equivale ad un totale di 2 ore a notte, dormite, non so se 2 ore per un intero giorno, a distanza di 4 ore l'una dall'altra, 20 minuti, questa cosa non finirà bene. Facendo qualche ricerca, questi sono i benefici principali del sonno polifasico. Il primo, banalmente, è che hai molto più tempo da sveglio, hai molto più tempo per vivere.",
+      "inizio": 79.8,
+      "fine": 104.7
+    },
+    {
+      "clip_id": "8PNw_lND8yw-2",
+      "video_id": "8PNw_lND8yw",
+      "video_title": "I TRIED LEONARDO Da VINCI'S ROUTINE (Madness)",
+      "hook": "Il sonno polifasico funziona davvero? Zero studi",
+      "r2_key": "reels/8PNw_lND8yw/8PNw_lND8yw-2.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/8PNw_lND8yw/8PNw_lND8yw-2.mp4",
+      "caption": "Prima di provare il sonno polifasico ho cercato le ricerche. Non ce ne sono.\nZero prove che sia meglio del dormire normale di notte.\nL'ho fatto lo stesso, ma tu non provarlo a casa.\n\n#sonno #salute #abitudini #produttivita #crescitapersonale #benessere\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-05T00:09:58Z",
+      "testo": "in teoria, facendo 6 sonnellini durante la giornata, 20 minuti ogni 4 ore appunto, stai massimizzando la quantità di tempo che tu hai a disposizione in questo strano stato di appunto capacità potenziate, migliorate. Questo in teoria, perché io sono molto curioso di sapere quali saranno gli effetti della privazione del sonno di cui subirò da qui a breve. Fammi essere chiaro, non ho trovato ricerche che dimostrano che il sonno polifasico sia più efficace o migliore del sonno monofasico, cioè dormire banalmente durante la notte come fanno le persone normali oltretutto. Quindi, non provarlo a casa, se lo fai, non è colpa mia, io sono tranquillamente fuori.",
+      "inizio": 141.0,
+      "fine": 179.4
+    },
+    {
+      "clip_id": "8PNw_lND8yw-3",
+      "video_id": "8PNw_lND8yw",
+      "video_title": "I TRIED LEONARDO Da VINCI'S ROUTINE (Madness)",
+      "hook": "Perché Leonardo scriveva gli appunti al contrario",
+      "r2_key": "reels/8PNw_lND8yw/8PNw_lND8yw-3.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/8PNw_lND8yw/8PNw_lND8yw-3.mp4",
+      "caption": "Uno dei taccuini di Leonardo è stato venduto a Bill Gates per 30 milioni di dollari.\nScriveva i suoi appunti personali al contrario: leggibili solo allo specchio.\nHo provato a fare journaling come lui. Risultato imbarazzante.\n\n#journaling #abitudini #creativita #scrittura #crescitapersonale #storia\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-05T00:14:05Z",
+      "testo": "Leonardo da Vinci aveva tante abitudini affascinanti. La prima che io ho scelto, sia perché mi affascina personalmente, sia perché è particolarmente semplice. E'quella del journaling. Lui faceva un journaling un po'particolare. Cioè non solo si annotava tutte le cose sopra quelli che erano i suoi diari. Tanto che uno di questi, ad esempio, è stato venduto a 30 milioni di dollari a Bill Gates. Un codice specifico, una serie di appunti che lui aveva fatto. Ma lui aveva un modo particolare di produrli. Nelle lettere ufficiali, quelle destinate ad altre persone, scriveva come tutti noi comuni mortali. Da sinistra verso destra, dall'alto verso il basso. Ma quando si parlava dei suoi appunti personali, i suoi appunti personali erano speculari. Leggibili solo attraverso uno specchio.",
+      "inizio": 321.4,
+      "fine": 363.1
+    }
+  ],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1435,7 +1486,8 @@
     "xhiQSaTsjE8",
     "6eEzlKma1mg",
     "NKgncOMleVU",
-    "6loaCpuAMfA"
+    "6loaCpuAMfA",
+    "8PNw_lND8yw"
   ],
   "sospese": [
     {
@@ -1663,7 +1715,7 @@
       "motivo": "non e autoconclusiva: finisce mentre introduce un libro e si ferma sul titolo («la teoria della classe disagiata dove paragona gli umani a macchine obsolete») senza dire cosa ci sia dentro. In piu Whisper ha storpiato l'autore — «ci ha scritto un libro da Alberto Ventura», che non e italiano e non e il suo nome (Raffaele Alberto Ventura) — e su questo video non ha messo UN segno di punteggiatura, quindi i sottotitoli escono come un blocco unico. Stesso caso di «Perche non riesci a leggere ogni giorno?» con Dunning-Kruger."
     }
   ],
-  "last_archive_at": "2026-12-03T18:18:35Z",
+  "last_archive_at": "2026-12-05T00:14:14Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
