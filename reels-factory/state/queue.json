@@ -446,21 +446,7 @@
       ]
     }
   ],
-  "queue": [
-    {
-      "clip_id": "8PNw_lND8yw-3",
-      "video_id": "8PNw_lND8yw",
-      "video_title": "I TRIED LEONARDO Da VINCI'S ROUTINE (Madness)",
-      "hook": "Perché Leonardo scriveva gli appunti al contrario",
-      "r2_key": "reels/8PNw_lND8yw/8PNw_lND8yw-3.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/8PNw_lND8yw/8PNw_lND8yw-3.mp4",
-      "caption": "Uno dei taccuini di Leonardo è stato venduto a Bill Gates per 30 milioni di dollari.\nScriveva i suoi appunti personali al contrario: leggibili solo allo specchio.\nHo provato a fare journaling come lui. Risultato imbarazzante.\n\n#journaling #abitudini #creativita #scrittura #crescitapersonale #storia\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-05T00:14:05Z",
-      "testo": "Leonardo da Vinci aveva tante abitudini affascinanti. La prima che io ho scelto, sia perché mi affascina personalmente, sia perché è particolarmente semplice. E'quella del journaling. Lui faceva un journaling un po'particolare. Cioè non solo si annotava tutte le cose sopra quelli che erano i suoi diari. Tanto che uno di questi, ad esempio, è stato venduto a 30 milioni di dollari a Bill Gates. Un codice specifico, una serie di appunti che lui aveva fatto. Ma lui aveva un modo particolare di produrli. Nelle lettere ufficiali, quelle destinate ad altre persone, scriveva come tutti noi comuni mortali. Da sinistra verso destra, dall'alto verso il basso. Ma quando si parlava dei suoi appunti personali, i suoi appunti personali erano speculari. Leggibili solo attraverso uno specchio.",
-      "inizio": 321.4,
-      "fine": 363.1
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1438,6 +1424,14 @@
       "ig_media_id": "18042085490848958",
       "permalink": "https://www.instagram.com/reel/DgkfkQpyuH5/",
       "published_at": "2026-12-05T14:28:39Z"
+    },
+    {
+      "clip_id": "8PNw_lND8yw-3",
+      "video_id": "8PNw_lND8yw",
+      "hook": "Perché Leonardo scriveva gli appunti al contrario",
+      "ig_media_id": "17916070533660204",
+      "permalink": "https://www.instagram.com/reel/Dgk5lBQTrYR/",
+      "published_at": "2026-12-05T18:15:54Z"
     }
   ],
   "archive_done": [
