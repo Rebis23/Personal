@@ -459,19 +459,6 @@
   ],
   "queue": [
     {
-      "clip_id": "b5MvjyafFxQ-3",
-      "video_id": "b5MvjyafFxQ",
-      "video_title": "Come INIZIARE (Davvero) a LEGGERE ogni Giorno",
-      "hook": "Classici non sono più di 50 libri",
-      "r2_key": "reels/b5MvjyafFxQ/b5MvjyafFxQ-3.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/b5MvjyafFxQ/b5MvjyafFxQ-3.mp4",
-      "caption": "In due anni i classici li hai finiti. E poi?\nIo leggo per essere un passo avanti: se leggi quello che leggono tutti, resti nella media.\n\n#lettura #libri #crescitapersonale #cultura #apprendimento #mentalità\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-07T02:14:38Z",
-      "testo": "i classici sono libri molto importanti ma i classici non sono più di 50. E tu in due anni 50 libri li leggi tranquillamente, poi dipende anche da quello che è il tuo ambito, dai tuoi interessi di vita. Secondo me poi dopo bisogna però iniziare a fare una ricerca un po'più approfondita ed espanderti verso quei libri che non sono così tanto conosciuti. Perché io leggo per riuscire ad essere un passo avanti agli altri. Ovviamente per migliorare me stesso, ma questo poi mi permette nel business di fare meglio, nella vita di avere tante informazioni.",
-      "inizio": 427.5,
-      "fine": 457.0
-    },
-    {
       "clip_id": "b5MvjyafFxQ-5",
       "video_id": "b5MvjyafFxQ",
       "video_title": "Come INIZIARE (Davvero) a LEGGERE ogni Giorno",
@@ -1478,6 +1465,14 @@
       "ig_media_id": "18460722262135582",
       "permalink": "https://www.instagram.com/reel/Dgp7w4rs1GH/",
       "published_at": "2026-12-07T17:10:59Z"
+    },
+    {
+      "clip_id": "b5MvjyafFxQ-3",
+      "video_id": "b5MvjyafFxQ",
+      "hook": "Classici non sono più di 50 libri",
+      "ig_media_id": "17858305788697207",
+      "permalink": "https://www.instagram.com/reel/DgqN4EsJm9Y/",
+      "published_at": "2026-12-07T19:49:30Z"
     }
   ],
   "archive_done": [
