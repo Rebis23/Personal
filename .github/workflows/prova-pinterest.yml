@@ -48,7 +48,12 @@ jobs:
         run: |
           gallery-dl -q --range 1-3 -D /tmp/pin \
             "https://www.pinterest.com/search/pins/?q=muhammad%20ali%20boxing" || true
-          n=$(ls /tmp/pin 2>/dev/null | wc -l)
+          # `| wc -l` finisce sempre bene, quindi qui il `|| true` non
+          # cambia niente — ma la regola vale per tutti: sotto `bash -e`
+          # un'assegnazione da $( ) che fallisce ammazza il passo a meta, e
+          # tenere una regola sola e piu facile che tenere l'elenco delle
+          # eccezioni. Il 5 e il 6/12 ci sono costate tre corse.
+          n=$(ls /tmp/pin 2>/dev/null | wc -l || true)
           echo "scaricati=$n" >> "$GITHUB_OUTPUT"
           ls -la /tmp/pin 2>/dev/null || echo "niente scaricato"
 

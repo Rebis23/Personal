@@ -16,6 +16,7 @@ siano solo le chiavi che GitHub conosce.
 
     python prove/workflow.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -119,6 +120,40 @@ for f in FLUSSI:
     prova(f"{f.name}: riceve i segreti di R2",
           "R2_ACCOUNT_ID" in testo and "R2_PUBLIC_BASE_URL" in testo,
           "scarica o carica clip ma non ha le credenziali di R2")
+
+print("\n— NESSUNA ASSEGNAZIONE DA $( ) SENZA GUARDIA —")
+# Il 5 e il 6/12 tre corse di ingest sono morte su questa riga sola:
+#
+#     uscita=$(curl -s --max-time 20 https://api.ipify.org)
+#
+# La shell dei passi e `bash -e`, e sotto -e un'assegnazione da sostituzione
+# di comando che fallisce fa uscire il passo immediatamente, mentre una
+# AND-list no:
+#
+#     bash -ec 'x=$(false); echo "non ci arrivo"'   → esce, 1
+#     bash -ec 'false && y=si; echo "ci arrivo"'    → continua
+#
+# Quindi un ipify lento non bocciava il giro: ammazzava il passo a meta,
+# DOPO che il tunnel era stato alzato. Nessuno lo abbassava piu e tutto il
+# resto del job usciva dall'IP Cloudflare, da cui api.anthropic.com non si
+# raggiunge. Tre corse perse e il 6/12 a zero Reel.
+#
+# E il motivo si leggeva nel log del passo DOPO, non in questo: ecco perche
+# ci sono volute tre corse per vederlo.
+RIGA = re.compile(r"^\s*[A-Za-z_][A-Za-z_0-9]*=\$\((?!\()")
+for f in FLUSSI:
+    for n, riga in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if not RIGA.match(riga):
+            continue
+        # Se la sostituzione continua sulla riga dopo (una pipeline spezzata)
+        # il valore e quello dell'ULTIMO comando della pipe, che e un'altra
+        # cosa: quelle si controllano a mano, non qui.
+        if riga.count("$(") > riga.count(")"):
+            continue
+        prova(f"{f.name}:{n} {riga.strip()[:46]}",
+              "|| true" in riga or "|| echo" in riga or "||:" in riga,
+              "sotto `bash -e`, se il comando fallisce questa riga fa uscire "
+              "il passo a meta invece di lasciare il valore vuoto")
 
 print(f"\n  {verdi} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)

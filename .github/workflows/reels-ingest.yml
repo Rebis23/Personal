@@ -302,7 +302,43 @@ jobs:
             # si capiva QUALE delle prove fosse caduta, perche erano
             # incatenate con &&: un controllo severo che non dice cosa ha
             # bocciato costringe a indovinare come prima.
-            uscita=$(curl -s --max-time 20 https://api.ipify.org)
+            # IL `|| true` NON E' PIGRIZIA, E' QUELLO CHE TIENE IN PIEDI IL
+            # PASSO. La shell di questo passo e `bash -e`, e sotto -e
+            # un'assegnazione da sostituzione di comando che fallisce fa
+            # uscire subito, mentre una AND-list no:
+            #
+            #     bash -ec 'x=$(false); echo "non ci arrivo"'   → esce, 1
+            #     bash -ec 'false && y=si; echo "ci arrivo"'    → continua
+            #
+            # Quindi le tre prove qui sotto (`curl && gh=si`) sono salve, e
+            # questa riga no. Il 5 e il 6/12 tre corse sono morte cosi, tutte
+            # con la stessa firma: «Process completed with exit code 28» (28
+            # e il timeout di curl) ventun secondi dopo l'ultimo «giro N:»
+            # stampato — i 20 secondi di --max-time piu l'avvio. Il 6/12
+            # alle 15:25 si legge in chiaro:
+            #
+            #     15:25:40  giro 1: uscita=104.28.205.117 github=no raw=si
+            #     15:26:01  ##[error]Process completed with exit code 28
+            #
+            # ipify non ha risposto al giro 2 e il passo e morto a meta —
+            # DOPO che `wg-quick up warp` era andato a buon fine. Quindi il
+            # tunnel e rimasto SU e nessuno l'ha abbassato (WARP_PRONTO non
+            # e mai stato scritto, e chi lo abbassa sta piu avanti), e tutto
+            # il resto del job e uscito dall'IP Cloudflare — da cui
+            # api.anthropic.com non si raggiunge, come api.github.com:
+            #
+            #     🧠 Cervello, tentativo 1/3: Request to api.anthropic.com
+            #        timed out after 5s
+            #
+            # Cinque secondi sono il timeout di CONNESSIONE del client: i
+            # pacchetti non andavano da nessuna parte. Tre corse perse e il
+            # 6/12 a zero Reel, per un $() senza guardia.
+            #
+            # Con `|| true` un ipify lento lascia `uscita` vuota, il giro
+            # stampa «uscita=NIENTE» e il cancello lo boccia — che e il caso
+            # che l'autore aveva gia previsto scrivendo ${uscita:-NIENTE}, e
+            # che non si poteva raggiungere.
+            uscita=$(curl -s --max-time 20 https://api.ipify.org || true)
             gh=no; raw=no; yt=no
             curl -sf --max-time 25 -o /dev/null https://api.github.com && gh=si
             curl -sf --max-time 25 -o /dev/null \
