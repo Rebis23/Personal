@@ -459,19 +459,6 @@
   ],
   "queue": [
     {
-      "clip_id": "b5MvjyafFxQ-2",
-      "video_id": "b5MvjyafFxQ",
-      "video_title": "Come INIZIARE (Davvero) a LEGGERE ogni Giorno",
-      "hook": "Si possono saltare pagine di un libro?",
-      "r2_key": "reels/b5MvjyafFxQ/b5MvjyafFxQ-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/b5MvjyafFxQ/b5MvjyafFxQ-2.mp4",
-      "caption": "Un capitolo che ti annoia lo salti. Esattamente come chiudi un video che non ti interessa.\nNessuno ti obbliga a leggere un libro dall'inizio alla fine.\n\n#lettura #libri #abitudini #crescitapersonale #apprendimento #metodo\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-07T02:11:21Z",
-      "testo": "Se quella parte di libro ti annoia, puoi saltarla. Specialmente con i saggi, con i romanzi è un po'più difficile. Però a me capita, ad esempio, quando c'è un capitolo lungo in cui non sta accadendo niente di andare avanti un po'di pagine. Perché non mi interessa, io tratto quelli che sono i libri come se fossero dei video YouTube. Cioè i video YouTube che non mi interessano, io li chiudo e li lascio lì. Poi magari se una volta mi interessano, torno a guardarli, me li salvo se proprio necessario. Se non mi interessano, a quel momento li velocizzo oppure schifo 10 secondi. Con i libri è la stessa cosa.",
-      "inizio": 254.8,
-      "fine": 285.3
-    },
-    {
       "clip_id": "b5MvjyafFxQ-3",
       "video_id": "b5MvjyafFxQ",
       "video_title": "Come INIZIARE (Davvero) a LEGGERE ogni Giorno",
@@ -1483,6 +1470,14 @@
       "ig_media_id": "17916070533660204",
       "permalink": "https://www.instagram.com/reel/Dgk5lBQTrYR/",
       "published_at": "2026-12-05T18:15:54Z"
+    },
+    {
+      "clip_id": "b5MvjyafFxQ-2",
+      "video_id": "b5MvjyafFxQ",
+      "hook": "Si possono saltare pagine di un libro?",
+      "ig_media_id": "18460722262135582",
+      "permalink": "https://www.instagram.com/reel/Dgp7w4rs1GH/",
+      "published_at": "2026-12-07T17:10:59Z"
     }
   ],
   "archive_done": [
