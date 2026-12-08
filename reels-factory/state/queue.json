@@ -457,21 +457,7 @@
       ]
     }
   ],
-  "queue": [
-    {
-      "clip_id": "b5MvjyafFxQ-5",
-      "video_id": "b5MvjyafFxQ",
-      "video_title": "Come INIZIARE (Davvero) a LEGGERE ogni Giorno",
-      "hook": "Pensi male perché conosci poche parole",
-      "r2_key": "reels/b5MvjyafFxQ/b5MvjyafFxQ-5.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/b5MvjyafFxQ/b5MvjyafFxQ-5.mp4",
-      "caption": "Le parole che conosci sono il materiale con cui costruisci i pensieri.\nVocabolario povero, pensieri poveri. E poi ti chiedi perché non riesci a spiegarti.\n\n#lettura #comunicazione #crescitapersonale #pensierocritico #linguaggio #apprendimento\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-07T02:18:46Z",
-      "testo": "leggere ampia tantissimo il tuo vocabolario e tu dirai vabbè ma se solo per parlare meglio diventa abbastanza inutile. No, non finisce qui. Perché le parole che conosci sono ciò che usi per formulare i pensieri e quindi i tuoi pensieri avranno la stessa qualità delle parole che conosci di base. Quindi più conosci, più sarai in grado di formulare una rappresentazione della realtà che è il più realistica possibile. E questo ti permette non solo di capire ciò che leggi meglio, ma di capire anche il mondo attorno a te meglio, di comprendere meglio le persone, di saper vendere e saperti vendere. Che sono competenze fondamentali nel mondo di oggi che ti distinguono tantissimo da quella che è la media.",
-      "inizio": 586.9,
-      "fine": 624.4
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1473,6 +1459,14 @@
       "ig_media_id": "17858305788697207",
       "permalink": "https://www.instagram.com/reel/DgqN4EsJm9Y/",
       "published_at": "2026-12-07T19:49:30Z"
+    },
+    {
+      "clip_id": "b5MvjyafFxQ-5",
+      "video_id": "b5MvjyafFxQ",
+      "hook": "Pensi male perché conosci poche parole",
+      "ig_media_id": "18119993435028056",
+      "permalink": "https://www.instagram.com/reel/DgrUrZON1H-/",
+      "published_at": "2026-12-08T06:08:09Z"
     }
   ],
   "archive_done": [
