@@ -455,9 +455,32 @@
         "b5MvjyafFxQ-3",
         "b5MvjyafFxQ-5"
       ]
+    },
+    {
+      "video_id": "DB7VCpyWdgs",
+      "title": "E se il tuo Obiettivo non Fosse quello Giusto?",
+      "status": "done",
+      "processed_at": "2026-12-08T07:08:05Z",
+      "clips": [
+        "DB7VCpyWdgs-1"
+      ]
     }
   ],
-  "queue": [],
+  "queue": [
+    {
+      "clip_id": "DB7VCpyWdgs-1",
+      "video_id": "DB7VCpyWdgs",
+      "video_title": "E se il tuo Obiettivo non Fosse quello Giusto?",
+      "hook": "Scelse il piacere e diventò un asino",
+      "r2_key": "reels/DB7VCpyWdgs/DB7VCpyWdgs-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/DB7VCpyWdgs/DB7VCpyWdgs-1.mp4",
+      "caption": "Il Dio di Pinocchio è il piacere. Finisce nel paese dei balocchi e diventa un asino.\nSe ottimizzi la vita per la gratificazione istantanea non riesci più a sacrificare il presente per un futuro migliore: e lì cominciano le bugie.\nLa favola è una lezione sui valori, non per bambini.\n\n#gratificazioneistantanea #disciplina #abitudini #crescitapersonale #valori #autocontrollo\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-08T07:07:50Z",
+      "testo": "Pinocchio sceglie, ad un certo punto, di darsi al piacere. Quindi il suo valore fondamentale è il piacere. Il suo Dio diventa il piacere. E dove finisce? Finisce nel paese dei balocchi. Dove si diventa un asino. Perché? Perché se tu ottimizzi la tua vita per piacere, quindi, l'edonismo, quindi la gratificazione istantanea, finisci per non riuscire a fare sacrifici, a lavorare, perché lavorare significa sacrificare il presente per un futuro migliore. Non puoi mettere da parte cibo, soldi. E questo ti porta all'inferno. Figurato, metaforico sicuramente. Poi capiamo. Ti porta a mentire, ad essere opportunista.",
+      "inizio": 192.3,
+      "fine": 225.4
+    }
+  ],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1499,7 +1522,8 @@
     "NKgncOMleVU",
     "6loaCpuAMfA",
     "8PNw_lND8yw",
-    "b5MvjyafFxQ"
+    "b5MvjyafFxQ",
+    "DB7VCpyWdgs"
   ],
   "sospese": [
     {
@@ -1739,7 +1763,7 @@
       "motivo": "il banner promette «20 anni di vita» e nella clip di anni non si parla mai: il 20 che si sente sono i 20 MINUTI di sonno di Leonardo, e la clip chiude su «hai molto piu tempo per vivere», senza una cifra. E' la promessa da guru che il brand combatte, cotta nel banner. In piu la clip non si chiude: annuncia «questi sono i benefici principali del sonno polifasico», ne dice uno e finisce. Da oggi un numero col suo unita di misura deve sentirsi nella clip, altrimenti il banner va a riscrittura."
     }
   ],
-  "last_archive_at": "2026-12-07T02:18:46Z",
+  "last_archive_at": "2026-12-08T07:08:05Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
