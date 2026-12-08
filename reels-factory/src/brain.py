@@ -77,7 +77,16 @@ class ClipPick(BaseModel):
         "dentro la clip: e il tema. Serve a controllare che il banner "
         "nomini l'argomento e non l'esempio — il 6/09 e uscito un Reel sulla "
         "religione col titolo «Zanzara che depone le uova negli occhi», e la "
-        "zanzara era solo l'esempio che portava il discorso."
+        "zanzara era solo l'esempio che portava il discorso. "
+        "USA PAROLE CHE NELLA CLIP SI SENTONO DAVVERO, non un'astrazione: se "
+        "si parla di Pinocchio che finisce nel paese dei balocchi, "
+        "l'argomento e 'Pinocchio e il piacere', NON 'la strategia di vita'. "
+        "Un argomento astratto non si puo confrontare con niente: l'8/12, su "
+        "sei clip, cinque banner concreti — 'Al Monopoli vince chi compra "
+        "tutto subito', 'Per Peterson Dio non e il vecchio barbuto' — sono "
+        "stati bocciati perche accanto c'era scritto 'la strategia di vita' e "
+        "'il valore fondamentale', che con loro non hanno una parola in "
+        "comune. Quattro di quelle clip sono state buttate."
     ))
     bersaglio: str = Field(default="", description=(
         "La cosa CONCRETA che l'hook attacca o nomina, e che chi guarda "

@@ -95,5 +95,59 @@ prova("parole diverse restano diverse",
 prova("un argomento vuoto non boccia niente",
       nomina_argomento("Qualunque cosa", ""))
 
+print("\n— L'ARGOMENTO ASTRATTO BOCCIA TUTTI: il caso dell'8/12 —")
+# Sei clip dal video «E se il tuo Obiettivo non Fosse quello Giusto?», e
+# cinque banner bocciati di fila. Non per colpa dei banner: per colpa di
+# cosa c'era scritto accanto. Il modello aveva riassunto quelle clip con
+# astrazioni, e fra un'astrazione e un banner concreto non c'e mai una
+# parola in comune.
+#
+# Quattro di quelle clip sono state buttate (banner bocciato + riscrittura
+# caduta). Resa del video: 1 clip su 6, la piu bassa misurata.
+#
+# Il 17/09 era successo lo stesso con tre clip su sei, e allora la causa
+# era un'altra: _radice tagliava male. Qui nessuna radice puo aiutare —
+# «monopoli» e «strategia» sono parole diverse e basta. Si ripara dove
+# nasce: chiedendo un argomento fatto di parole che nella clip si sentono.
+ASTRATTI = [
+    ("Al Monopoli vince chi compra tutto subito", "la strategia di vita"),
+    ("Per Peterson Dio non è il vecchio barbuto", "il valore fondamentale"),
+    ("Buddha e gli stoici dicevano la stessa cosa", "seguire il proprio genio"),
+]
+for hook, astratto in ASTRATTI:
+    prova(f"con «{astratto}» il banner cade",
+          not nomina_argomento(hook, astratto),
+          "e questo e il guasto, non il comportamento voluto")
+# Lo stesso banner, con un argomento fatto di parole che nella clip si
+# sentono, passa: la differenza non e il banner, e il riassunto.
+CONCRETI = [
+    ("Al Monopoli vince chi compra tutto subito", "il Monopoli come metafora"),
+    ("Per Peterson Dio non è il vecchio barbuto", "Dio secondo Peterson"),
+    ("Buddha e gli stoici dicevano la stessa cosa", "Buddha e gli stoici"),
+]
+for hook, concreto in CONCRETI:
+    prova(f"con «{concreto}» lo stesso banner passa",
+          nomina_argomento(hook, concreto))
+
+print("\n— ma la regola della zanzara NON si tocca —")
+# Il motivo per cui questo controllo esiste. Un argomento concreto non deve
+# diventare un passaporto per il banner che nomina l'esempio invece del
+# tema: fra «zanzara» e «Dio» non c'e parola in comune, e non ci deve
+# essere. Per questo il guasto si ripara nel prompt dell'argomento e non
+# allentando il confronto.
+prova("«Zanzara che depone le uova negli occhi» resta fuori",
+      not nomina_argomento("Zanzara che depone le uova negli occhi",
+                           "la fede in Dio"))
+prova("e l'aggancio che Lorenzo voleva passa",
+      nomina_argomento("Perché Dio permette il male sugli animali?",
+                       "la fede in Dio"))
+
+print("\n— e la richiesta sta scritta nel campo che il modello legge —")
+CERVELLO = (Path(__file__).resolve().parent.parent / "src" / "brain.py").read_text(encoding="utf-8")
+prova("il campo argomento chiede parole che si sentono nella clip",
+      "USA PAROLE CHE NELLA CLIP SI SENTONO DAVVERO" in CERVELLO)
+prova("con l'esempio sbagliato accanto, cosi si riconosce",
+      "NON 'la strategia di vita'" in CERVELLO)
+
 print(f"\n  {verdi} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)
