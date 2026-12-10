@@ -464,9 +464,60 @@
       "clips": [
         "DB7VCpyWdgs-1"
       ]
+    },
+    {
+      "video_id": "xEnsEBJHQew",
+      "title": "How to Become Famous at 17? - with Chiara Anzuino",
+      "status": "done",
+      "processed_at": "2026-12-10T09:37:47Z",
+      "clips": [
+        "xEnsEBJHQew-3",
+        "xEnsEBJHQew-4",
+        "xEnsEBJHQew-5"
+      ]
     }
   ],
-  "queue": [],
+  "queue": [
+    {
+      "clip_id": "xEnsEBJHQew-3",
+      "video_id": "xEnsEBJHQew",
+      "video_title": "How to Become Famous at 17? - with Chiara Anzuino",
+      "hook": "Video cancellati per quattro secondi di corridoio",
+      "r2_key": "reels/xEnsEBJHQew/xEnsEBJHQew-3.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/xEnsEBJHQew/xEnsEBJHQew-3.mp4",
+      "caption": "Cinque video bruciati perché si vedevano quattro secondi di corridoio.\nMesi di lavoro, editor pagati, e una scuola che le stava facendo marketing gratis.\nLa storia di Chiara, 17 anni, e dei suoi video dall'Australia.\n\n#youtube #creatori #contenuti #lavoro #storie #crescitapersonale\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-10T09:32:14Z",
+      "testo": "la scuola australiana mi ha fatto cancellare tutti i video dell'Australia. Perché? Perché si vedeva... Si vedeva tipo quattro secondi il corridoio della scuola. E la casa in cui vivevo esternamente. Cioè io sono... Veramente io mi sono arrabbiata. Io non mi arrabbio spesso, ma questo mi ha fatto veramente nervosire. Cioè uno lavora, paga gli Eitor e tutti. E poi ti fanno bruciare cinque video.",
+      "inizio": 1299.8,
+      "fine": 1325.3
+    },
+    {
+      "clip_id": "xEnsEBJHQew-4",
+      "video_id": "xEnsEBJHQew",
+      "video_title": "How to Become Famous at 17? - with Chiara Anzuino",
+      "hook": "Professore non ne sa più di te",
+      "r2_key": "reels/xEnsEBJHQew/xEnsEBJHQew-4.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/xEnsEBJHQew/xEnsEBJHQew-4.mp4",
+      "caption": "Dare per scontato che il professore sappia più di te è uno schema mentale, non un fatto.\nE lo stesso vale per il «non posso farlo» che ti dici appena arriva una difficoltà.\nChiara, 17 anni: la mia ossessione è non sopportare i limiti mentali.\n\n#scuola #mentalita #crescitapersonale #pensierocritico #studio #limiti\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-10T09:34:58Z",
+      "testo": "sono… Le limitazioni danno veramente fastidio, non regole, gli schemi mentali mi danno un fastidio, credo sia la cosa che sopporto meno, che ne so… cioè banalmente anche il dare per scontato che il professore sappia più di te o che quello che dice va preso per vero. Questo è uno schema mentale che molti studenti hanno che io non sopporto e anche il pensare di non poter fare qualcosa appena c'è uno stato. E'un altro schema mentale che è dato da pigrizia, che io non sopporto.",
+      "inizio": 1503.8,
+      "fine": 1538.2
+    },
+    {
+      "clip_id": "xEnsEBJHQew-5",
+      "video_id": "xEnsEBJHQew",
+      "video_title": "How to Become Famous at 17? - with Chiara Anzuino",
+      "hook": "Chiedi a tua mamma dove investire?",
+      "r2_key": "reels/xEnsEBJHQew/xEnsEBJHQew-5.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/xEnsEBJHQew/xEnsEBJHQew-5.mp4",
+      "caption": "Quanto vale un consiglio sui soldi solo perché arriva da tua madre?\nEmotivamente tanto. Tecnicamente zero. E la differenza la fa una sola abitudine: chiedersi il perché di tutto.\nConversazione con Chiara Anzuino, 17 anni.\n\n#educazionefinanziaria #soldi #pensierocritico #investimenti #crescitapersonale #decisioni\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-10T09:37:47Z",
+      "testo": "chiedo i consigli a mia mamma sugli investimenti, ma cosa vuoi che ne sappia? Cioè quanto vale il suo consiglio solo perché è tua mamma? No, cioè emotivamente non rende questo consiglio valido. Per me parte da una riflessione interna, cioè se non si riflette internamente ovviamente poi si prende tutto il resto in maniera più superficiale. Si prende per vero, ecco infatti un'altra mia sessione è chiedermi sempre il perché di tutto, cioè per me è proprio alla base, per poi essere più riflessivi e essere anche più colti, più svegli, cioè la base è proprio di tutto, chiedersi il perché di qualsiasi cosa, essere curiosi,",
+      "inizio": 1630.0,
+      "fine": 1668.2
+    }
+  ],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1517,7 +1568,8 @@
     "6loaCpuAMfA",
     "8PNw_lND8yw",
     "b5MvjyafFxQ",
-    "DB7VCpyWdgs"
+    "DB7VCpyWdgs",
+    "xEnsEBJHQew"
   ],
   "sospese": [
     {
@@ -1757,7 +1809,7 @@
       "motivo": "il banner promette «20 anni di vita» e nella clip di anni non si parla mai: il 20 che si sente sono i 20 MINUTI di sonno di Leonardo, e la clip chiude su «hai molto piu tempo per vivere», senza una cifra. E' la promessa da guru che il brand combatte, cotta nel banner. In piu la clip non si chiude: annuncia «questi sono i benefici principali del sonno polifasico», ne dice uno e finisce. Da oggi un numero col suo unita di misura deve sentirsi nella clip, altrimenti il banner va a riscrittura."
     }
   ],
-  "last_archive_at": "2026-12-08T07:08:05Z",
+  "last_archive_at": "2026-12-10T09:37:47Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
