@@ -337,6 +337,17 @@ def piu_forti(usable: list, quante: int, *, soglia: int = FORZA_MINIMA) -> list:
 BUDGET_SCELTA = 16000
 
 
+class NonParsabile(RuntimeError):
+    """La chiamata e andata a buon fine, ma lo schema non ha prodotto niente.
+
+    Sta qui e non dentro select_clips perche deve passare per la rete dei
+    tentativi come tutti gli altri guasti di quella chiamata. Il 9/12 era
+    select_clips ad alzare un RuntimeError suo, fuori dalla rete: nessun
+    secondo tentativo, nessuna diagnosi, e cinquantanove minuti di
+    trascrizione nel cestino.
+    """
+
+
 def _scelta_con_rete(client, *, model: str, system: str, user: str,
                      tentativi: int = 3, attesa: float = 4.0):
     """La scelta delle clip, con una rete sotto la risposta troncata.
@@ -378,20 +389,48 @@ def _scelta_con_rete(client, *, model: str, system: str, user: str,
     «max_tokens», allora quel numero avra un senso e si alzera.
     """
     ultimo = None
+    diagnosticato = False
     for n in range(1, tentativi + 1):
         try:
-            return client.messages.parse(
+            r = client.messages.parse(
                 model=model,
                 max_tokens=BUDGET_SCELTA,
                 system=system,
                 messages=[{"role": "user", "content": user}],
                 output_format=ClipSelection,
             )
+            # LA SECONDA PORTA, ED ERA APERTA. Il 9/12 la chiamata e tornata
+            # SENZA eccezione e con parsed_output a None: la rete qui sotto
+            # non e scattata, e tre righe dopo select_clips ha alzato
+            # «Risposta di Claude non parsabile secondo lo schema» — un
+            # RuntimeError nostro, senza tentativo e senza diagnosi. Cinquanta-
+            # nove minuti di trascrizione buttati e un giorno a zero Reel,
+            # proprio nella corsa lanciata a mano per non restare a zero.
+            #
+            # Avevo costruito la rete per il lancio dell'eccezione. Lo stesso
+            # guasto puo anche NON lanciare: la chiamata riesce e il risultato
+            # e vuoto. Una rete che copre una porta sola non e una rete.
+            if getattr(r, "parsed_output", None) is None:
+                # I token di questo giro sono stati pagati: vanno sul conto
+                # anche se la risposta si butta, altrimenti il costo che
+                # riferisco e piu basso di quello vero.
+                if getattr(r, "usage", None) is not None:
+                    conto.segna('scelta clip (scartata)', r.usage)
+                raise NonParsabile(
+                    f"la chiamata e riuscita ma lo schema non ha prodotto "
+                    f"niente (stop_reason={r.stop_reason})")
+            return r
         except Exception as e:                            # noqa: BLE001
             ultimo = e
             print(f"  ⚠️ Scelta clip, tentativo {n}/{tentativi}: "
                   f"{type(e).__name__}: {str(e)[:160]}")
-            print(f"     {_perche_si_e_fermata(client, model, system, user)}")
+            # La diagnosi costa una chiamata intera (misurata: $0,51 il
+            # 1/12, piu della chiamata vera). Il primo guasto dice tutto
+            # quello che c'e da sapere; rifarla al secondo e al terzo giro
+            # non aggiunge niente e triplica il conto.
+            if not diagnosticato:
+                print(f"     {_perche_si_e_fermata(client, model, system, user)}")
+                diagnosticato = True
             if n < tentativi:
                 time.sleep(attesa * n)
     raise ultimo

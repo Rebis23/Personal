@@ -170,6 +170,72 @@ msg2 = B._perche_si_e_fermata(ClienteFinto(cadute=0), model="m",
                               system="s", user="u")
 check("senza model_dump non esplode", "stop_reason=end_turn" in msg2)
 
+print("\n— LA SECONDA PORTA: riesce la chiamata, e vuoto il risultato —")
+# Il 9/12. La risposta e tornata senza eccezione e con parsed_output a
+# None: la rete non e scattata (non c'era niente da catturare) e tre righe
+# dopo select_clips ha alzato un RuntimeError suo. Zero tentativi, zero
+# diagnosi, 59 minuti di trascrizione buttati — nella corsa che avevo
+# lanciato a mano proprio per non restare a zero Reel.
+#
+# Una rete che copre una porta sola non e una rete.
+
+
+class RispostaVuota(RispostaFinta):
+    def __init__(self):
+        super().__init__()
+        self.parsed_output = None
+        self.stop_reason = "end_turn"
+
+
+class ClienteVuoto(ClienteFinto):
+    """Torna N risposte vuote (senza eccezione) e poi una buona."""
+
+    def __init__(self, vuote):
+        super().__init__(cadute=0)
+        self.vuote = vuote
+
+    def parse(self, **_kw):
+        self.chiamate += 1
+        return RispostaVuota() if self.chiamate <= self.vuote else RispostaFinta()
+
+
+c = ClienteVuoto(vuote=1)
+r = B._scelta_con_rete(c, model="m", system="s", user="u", attesa=0)
+check("una risposta vuota si riprova come un'eccezione",
+      r is not None and r.parsed_output is not None and c.chiamate == 2)
+
+c = ClienteVuoto(vuote=99)
+alzato = None
+try:
+    B._scelta_con_rete(c, model="m", system="s", user="u", attesa=0)
+except Exception as e:                                    # noqa: BLE001
+    alzato = e
+check(f"se sono vuote tutte, rilancia ({type(alzato).__name__})",
+      isinstance(alzato, B.NonParsabile))
+check("e NonParsabile resta un RuntimeError, come prima",
+      isinstance(alzato, RuntimeError))
+check("il messaggio porta stop_reason, che e l'unico numero che c'era",
+      "stop_reason=" in str(alzato))
+check(f"e i tentativi sono 3, non infiniti ({c.chiamate})", c.chiamate == 3)
+# I token di un giro buttato sono token pagati.
+check("il giro scartato finisce sul conto",
+      "conto.segna('scelta clip (scartata)'"
+      in inspect.getsource(B._scelta_con_rete))
+
+print("\n— e la diagnosi si paga UNA volta sola —")
+# Misurata il 1/12: $0,51, piu della chiamata vera. Il primo guasto dice
+# tutto; rifarla al secondo e al terzo giro triplica il conto e non
+# aggiunge niente.
+c = ClienteFinto(cadute=2)
+B._scelta_con_rete(c, model="m", system="s", user="u", attesa=0)
+check(f"due cadute, una diagnosi sola ({c.diagnosi})", c.diagnosi == 1)
+c = ClienteFinto(cadute=99)
+try:
+    B._scelta_con_rete(c, model="m", system="s", user="u", attesa=0)
+except Exception:                                         # noqa: BLE001
+    pass
+check(f"tre cadute, una diagnosi sola ({c.diagnosi})", c.diagnosi == 1)
+
 print("\n— il tetto NON e stato alzato —")
 # Nelle corse riuscite la scelta clip esce a 9.776, 10.294, 11.390, 11.589
 # e 13.149 token su 16.000. Il taglio del 17/11 e arrivato a 3.052
