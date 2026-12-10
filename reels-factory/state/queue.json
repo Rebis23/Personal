@@ -477,19 +477,6 @@
   ],
   "queue": [
     {
-      "clip_id": "xEnsEBJHQew-3",
-      "video_id": "xEnsEBJHQew",
-      "video_title": "How to Become Famous at 17? - with Chiara Anzuino",
-      "hook": "Video cancellati per quattro secondi di corridoio",
-      "r2_key": "reels/xEnsEBJHQew/xEnsEBJHQew-3.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/xEnsEBJHQew/xEnsEBJHQew-3.mp4",
-      "caption": "Cinque video bruciati perché si vedevano quattro secondi di corridoio.\nMesi di lavoro, editor pagati, e una scuola che le stava facendo marketing gratis.\nLa storia di Chiara, 17 anni, e dei suoi video dall'Australia.\n\n#youtube #creatori #contenuti #lavoro #storie #crescitapersonale\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-10T09:32:14Z",
-      "testo": "la scuola australiana mi ha fatto cancellare tutti i video dell'Australia. Perché? Perché si vedeva... Si vedeva tipo quattro secondi il corridoio della scuola. E la casa in cui vivevo esternamente. Cioè io sono... Veramente io mi sono arrabbiata. Io non mi arrabbio spesso, ma questo mi ha fatto veramente nervosire. Cioè uno lavora, paga gli Eitor e tutti. E poi ti fanno bruciare cinque video.",
-      "inizio": 1299.8,
-      "fine": 1325.3
-    },
-    {
       "clip_id": "xEnsEBJHQew-4",
       "video_id": "xEnsEBJHQew",
       "video_title": "How to Become Famous at 17? - with Chiara Anzuino",
@@ -1546,6 +1533,14 @@
       "ig_media_id": "18135383011794260",
       "permalink": "https://www.instagram.com/reel/DgsePywhJiP/",
       "published_at": "2026-12-08T16:51:21Z"
+    },
+    {
+      "clip_id": "xEnsEBJHQew-3",
+      "video_id": "xEnsEBJHQew",
+      "hook": "Video cancellati per quattro secondi di corridoio",
+      "ig_media_id": "18000952829905101",
+      "permalink": "https://www.instagram.com/reel/DgyEShxhGnV/",
+      "published_at": "2026-12-10T20:59:25Z"
     }
   ],
   "archive_done": [
