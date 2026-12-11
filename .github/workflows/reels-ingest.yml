@@ -440,6 +440,35 @@ jobs:
           BATCH_CLIPS: ${{ inputs.clips_per_video }}
           BATCH_FORCE_ARCHIVE: ${{ inputs.force_archive }}
         run: |
+          # LO STATO SI LEGGE DA ORIGIN, NON DALLA FOTOGRAFIA DEL SUO SHA.
+          # Una corsa e inchiodata al commit che l'ha creata: actions/checkout
+          # tira giu QUEL commit, anche se nel frattempo main e andato
+          # avanti. E una corsa messa in coda dal gruppo di concorrenza
+          # comincia a lavorare molto dopo essere stata creata.
+          #
+          # Il 10/12 le due cose si sono sommate. La corsa delle 08:21 (a
+          # mano) e quella delle 08:43 (programmata) avevano lo stesso
+          # head_sha; la seconda ha aspettato che finisse la prima e ha
+          # cominciato alle 09:39 — leggendo uno stato in cui il video non
+          # risultava ancora lavorato. Ha ripescato lo stesso video, l'ha
+          # ritrascritto per 62 minuti e ha prodotto un doppione esatto:
+          #
+          #     xEnsEBJHQew-5  [1623s → 1663s]  creata 09:37
+          #     xEnsEBJHQew-2  [1627s → 1670s]  creata 10:44
+          #
+          # Stesso momento, stesso audio, due banner diversi. Il controllo
+          # sui momenti gia usati (prove/gemelle.py) funziona ed era giusto:
+          # gli era stato dato in pasto uno stato vecchio di un'ora. $0,747 e
+          # un'ora di runner buttati, e due Reel identici a un passo
+          # dall'uscire sul profilo.
+          #
+          # Si fa PRIMA di alzare il tunnel: da un IP Cloudflare
+          # api.github.com non si raggiunge (misurato il 6 e il 7/12).
+          git fetch -q origin "${GITHUB_REF_NAME}" \
+            && git checkout -q FETCH_HEAD -- state/ \
+            && echo "📥 Stato riletto da origin/${GITHUB_REF_NAME}" \
+            || echo "::warning::Non ho potuto rileggere lo stato da origin: uso quello del checkout"
+
           # IL TUNNEL NON DEVE MAI ATTRAVERSARE UN CONFINE FRA PASSI. Fra un
           # passo e l'altro il runner deve riferire a GitHub cosa ha fatto, e
           # se in quel momento il traffico esce da Cloudflare quella riga puo

@@ -1248,6 +1248,61 @@ def cmd_musica() -> int:
     return 0
 
 
+# Due clip dello stesso video che coprono lo stesso momento sono la stessa
+# clip. Qui si decide se e un DOPPIONE (due corse in corsa fra loro) o un
+# RIFACIMENTO voluto, e la differenza e il tempo.
+FINESTRA_GEMELLE = 3.0          # secondi di scarto perche sia "lo stesso momento"
+ORE_DOPPIONE = 12.0             # entro queste ore e una gara, non una scelta
+
+
+def _gemella_in_coda(nostra: dict, coda: list[dict]) -> dict | None:
+    """La clip che in coda copre lo stesso momento di `nostra`, se c'e.
+
+    Il 10/12 due corse si sono sovrapposte e hanno lavorato lo stesso video
+    (una leggeva uno stato vecchio di un'ora). In coda sono finite:
+
+        xEnsEBJHQew-5  [1630.0s → 1668.2s]  creata 09:37
+        xEnsEBJHQew-2  [1630.0s → 1668.2s]  creata 10:44
+
+    Stesso audio al decimo di secondo, due banner diversi, due file su R2.
+    La fusione dello stato guardava solo il clip_id, e «-5» e «-2» sono id
+    diversi: sono passate entrambe, e i due turni di oggi avrebbero messo
+    sul profilo lo stesso Reel due volte a qualche ora di distanza.
+
+    MA UN MOMENTO RIPETUTO NON E' SEMPRE UN ERRORE. Il 17/10 Lorenzo ha
+    chiesto «pubblica 6 e 7, poi riedita le altre col nuovo metodo»: un
+    rifacimento voluto produce per forza le stesse clip degli stessi
+    momenti, e buttarlo in silenzio sarebbe il difetto opposto — gia visto
+    il 6/09 con gli id, e per questo qui sopra la regola sugli id guarda la
+    data invece di essere secca.
+
+    Quindi si guarda il tempo: due clip dello stesso momento nate entro
+    mezza giornata sono due corse che si sono pestate i piedi; a giorni di
+    distanza e una decisione di Lorenzo e si tiene.
+    """
+    vid = nostra.get("video_id")
+    try:
+        inizio = float(nostra.get("inizio"))
+        nata = datetime.fromisoformat(
+            str(nostra.get("created_at", "")).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None                     # senza tempi non si accusa nessuno
+    for c in coda:
+        if c.get("video_id") != vid:
+            continue
+        try:
+            suo_inizio = float(c.get("inizio"))
+            sua_nascita = datetime.fromisoformat(
+                str(c.get("created_at", "")).replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            continue
+        if abs(suo_inizio - inizio) > FINESTRA_GEMELLE:
+            continue
+        if abs((nata - sua_nascita).total_seconds()) / 3600 <= ORE_DOPPIONE:
+            return c
+    return None
+
+
 def cmd_fondi() -> int:
     """Rifonde il lavoro di questo run sopra lo stato che c'e ADESSO su GitHub.
 
@@ -1310,6 +1365,13 @@ def cmd_fondi() -> int:
         uscita = ultima_uscita.get(cid)
         if uscita and c.get("created_at", "") <= uscita:
             continue                    # e proprio quella gia pubblicata
+        gemella = _gemella_in_coda(c, coda)
+        if gemella is not None:
+            print(f"   👯 Scartata {cid}: copre lo stesso momento di "
+                  f"{gemella.get('clip_id')} "
+                  f"([{c.get('inizio')}s → {c.get('fine')}s]), ed e nata "
+                  f"nella stessa ora: e un doppione, non un rifacimento")
+            continue
         coda.append(c)
         in_coda.add(cid)
         aggiunte += 1

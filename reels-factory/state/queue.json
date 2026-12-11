@@ -488,19 +488,6 @@
       "testo": "chiedo i consigli a mia mamma sugli investimenti, ma cosa vuoi che ne sappia? Cioè quanto vale il suo consiglio solo perché è tua mamma? No, cioè emotivamente non rende questo consiglio valido. Per me parte da una riflessione interna, cioè se non si riflette internamente ovviamente poi si prende tutto il resto in maniera più superficiale. Si prende per vero, ecco infatti un'altra mia sessione è chiedermi sempre il perché di tutto, cioè per me è proprio alla base, per poi essere più riflessivi e essere anche più colti, più svegli, cioè la base è proprio di tutto, chiedersi il perché di qualsiasi cosa, essere curiosi,",
       "inizio": 1630.0,
       "fine": 1668.2
-    },
-    {
-      "clip_id": "xEnsEBJHQew-2",
-      "video_id": "xEnsEBJHQew",
-      "video_title": "How to Become Famous at 17? - with Chiara Anzuino",
-      "hook": "Chiedi consigli sugli investimenti a tua mamma?",
-      "r2_key": "reels/xEnsEBJHQew/xEnsEBJHQew-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/xEnsEBJHQew/xEnsEBJHQew-2.mp4",
-      "caption": "«Chiedo consigli sugli investimenti a mia mamma.»\nMa quanto vale quel consiglio solo perché è tua mamma? Emotivamente tanto, tecnicamente zero. Tutto parte dal chiedersi il perché.\n\n#educazionefinanziaria #pensierocritico #investimenti #crescitapersonale #consapevolezza #mentalita\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-10T10:44:02Z",
-      "testo": "chiedo i consigli a mia mamma sugli investimenti, ma cosa vuoi che ne sappia? Cioè quanto vale il suo consiglio solo perché è tua mamma? No, cioè emotivamente non rende questo consiglio valido. Per me parte da una riflessione interna, cioè se non si riflette internamente ovviamente poi si prende tutto il resto in maniera più superficiale. Si prende per vero, ecco infatti un'altra mia sessione è chiedermi sempre il perché di tutto, cioè per me è proprio alla base, per poi essere più riflessivi e essere anche più colti, più svegli, cioè la base è proprio di tutto, chiedersi il perché di qualsiasi cosa, essere curiosi,",
-      "inizio": 1630.0,
-      "fine": 1668.2
     }
   ],
   "published": [
@@ -1808,6 +1795,18 @@
       "created_at": "2026-12-05T00:06:30Z",
       "sospesa_il": "2026-12-05T08:20:04Z",
       "motivo": "il banner promette «20 anni di vita» e nella clip di anni non si parla mai: il 20 che si sente sono i 20 MINUTI di sonno di Leonardo, e la clip chiude su «hai molto piu tempo per vivere», senza una cifra. E' la promessa da guru che il brand combatte, cotta nel banner. In piu la clip non si chiude: annuncia «questi sono i benefici principali del sonno polifasico», ne dice uno e finisce. Da oggi un numero col suo unita di misura deve sentirsi nella clip, altrimenti il banner va a riscrittura."
+    },
+    {
+      "clip_id": "xEnsEBJHQew-2",
+      "video_id": "xEnsEBJHQew",
+      "video_title": "How to Become Famous at 17? - with Chiara Anzuino",
+      "hook": "Chiedi consigli sugli investimenti a tua mamma?",
+      "r2_key": "reels/xEnsEBJHQew/xEnsEBJHQew-2.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/xEnsEBJHQew/xEnsEBJHQew-2.mp4",
+      "caption": "«Chiedo consigli sugli investimenti a mia mamma.»\nMa quanto vale quel consiglio solo perché è tua mamma? Emotivamente tanto, tecnicamente zero. Tutto parte dal chiedersi il perché.\n\n#educazionefinanziaria #pensierocritico #investimenti #crescitapersonale #consapevolezza #mentalita\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-10T10:44:02Z",
+      "sospesa_il": "2026-12-11T08:19:30Z",
+      "motivo": "doppione esatto di xEnsEBJHQew-5: stesso video, stesso momento (1630,0s → 1668,2s), stesso audio, banner diverso. Il 10/12 due corse si sono sovrapposte sullo stesso video perche la seconda leggeva uno stato vecchio di un'ora, e la fusione guardava solo il clip_id: «-5» e «-2» sono id diversi, quindi sono passate entrambe. Senza fermarla i due turni di oggi avrebbero messo lo stesso Reel due volte sul profilo. Da oggi la fusione guarda il momento, non solo l'id, e l'ingest rilegge lo stato da origin."
     }
   ],
   "last_archive_at": "2026-12-10T10:44:02Z",
