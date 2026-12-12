@@ -126,6 +126,34 @@ for apre in ("Nel 2008 ho perso tutto e ho ricominciato da zero.",
     va, perche = T.cold_open_valido(P, (0.0, P[-1]["end"]), 0.0, 25.0, 50.0)
     check(f"«{apre.split()[0]} …» passa", va)
 
+print("\n— e nemmeno con un dito puntato su qualcosa che non si e visto —")
+# Il 12/12: «Quella lì, sono cazzate che ti vendono perché così rimani
+# povero». Quella quale? Terza volta per lo stesso difetto (20/11 «quale
+# battaglia?», 5/12 «quale asset?»), e la lista delle congiunzioni non
+# poteva prenderlo: «quella» non e una congiunzione, e un dito puntato.
+DITO = parla("Quella lì, sono cazzate che ti vendono perché così rimani povero.")
+va, perche = T.cold_open_valido(DITO, (0.0, DITO[-1]["end"]), 0.0, 30.0, 50.0)
+check(f"«Quella lì, ...» non passa ({perche[:34]})", not va)
+check("e il motivo mostra le due parole", "«Quella lì,»" in perche)
+for apre in ("Quel video non l'ho mai pubblicato.",
+             "Quelle persone non tornano più indietro."):
+    P = parla(apre)
+    va, _ = T.cold_open_valido(P, (0.0, P[-1]["end"]), 0.0, 25.0, 50.0)
+    check(f"«{apre.split()[0]} {apre.split()[1]} …» non passa", not va)
+
+# L'eccezione viene dallo stesso video: «quello che» e un pronome
+# relativo, non punta a niente di prima, e apre benissimo.
+REL = parla("Quello che accade è che hanno una estrema sicurezza in loro stessi.")
+va, _ = T.cold_open_valido(REL, (0.0, REL[-1]["end"]), 0.0, 25.0, 50.0)
+check("«Quello che accade è...» passa", va)
+REL2 = parla("Quella che conta è la scelta, non il risultato delle azioni.")
+va, _ = T.cold_open_valido(REL2, (0.0, REL2[-1]["end"]), 0.0, 25.0, 50.0)
+check("«Quella che conta è...» passa", va)
+# «questo» puo introdurre quello che viene dopo: non si tocca.
+QUESTO = parla("Questo è il punto che nessuno ti dice mai in faccia.")
+va, _ = T.cold_open_valido(QUESTO, (0.0, QUESTO[-1]["end"]), 0.0, 25.0, 50.0)
+check("«Questo è il punto...» passa", va)
+
 print("\n— un cold open buono passa, e torna il suo testo —")
 BUONO = parla("Le tue cattive abitudini non sono il problema vero.", da=0.0)
 BUONO += parla("adesso ti spiego come funziona la faccenda nel dettaglio", da=12.0)

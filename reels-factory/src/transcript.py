@@ -425,4 +425,27 @@ def cold_open_valido(words: list[dict], punch: tuple[float, float],
         return False, (f"apre con «{dentro[0]['word']}», che rimanda a una "
                        f"frase che chi guarda non ha sentito")
 
+    # E NEMMENO CON UN DITO PUNTATO SU QUALCOSA CHE NON SI E' VISTO. Il
+    # 12/12 il cold open era «Quella lì, sono cazzate che ti vendono perche
+    # cosi rimani povero»: quella quale? E' il difetto del 20/11 («quale
+    # battaglia?») e del 5/12 («quale asset?») per la terza volta, solo che
+    # la lista qui sopra guarda le congiunzioni e «quella» non e una
+    # congiunzione.
+    #
+    # Si bocciano solo i dimostrativi che guardano INDIETRO per forza —
+    # quel, quello, quella, quelli, quelle — e non «questo», che puo
+    # introdurre quello che viene dopo («Questo e il punto:»).
+    #
+    # Con un'eccezione che viene dallo stesso video: «Quello che accade,
+    # pero, e che...» apre benissimo, perche li «quello che» e un pronome
+    # relativo e non punta a niente di prima. Quindi la seconda parola
+    # decide: se e «che», passa.
+    INDIETRO = {"quel", "quello", "quella", "quelli", "quelle", "quegli"}
+    if prima in INDIETRO:
+        seconda = nude([dentro[1]["word"]])[0] if len(dentro) > 1 else ""
+        if seconda != "che":
+            return False, (f"apre con «{dentro[0]['word']} "
+                           f"{dentro[1]['word'] if len(dentro) > 1 else ''}», "
+                           f"che punta a qualcosa che chi guarda non ha visto")
+
     return True, testo

@@ -526,19 +526,6 @@
       "testo": "Io non voglio sentirmi abbastanza. Cioè, a me fa comodo sentirmi in difetto, sentire che manca qualcosa, perché per come sono fatto io, questo qualcosa me lo vado a prendere. Ho iniziato a programmare la mia mente oramai da quattro anni, per far sì che quando non mi sento abbastanza, l'unico modo corretto di agire è fare abbastanza azione, per cui io non riesca più a mettere in dubbio il fatto che sono abbastanza.",
       "inizio": 426.2,
       "fine": 455.6
-    },
-    {
-      "clip_id": "TUgCmHfmuBw-5",
-      "video_id": "TUgCmHfmuBw",
-      "video_title": "Come ho Trasformato l'INSICUREZZA nella mia Arma Migliore",
-      "hook": "I ricchi cattivi? Cazzate per tenerti povero",
-      "r2_key": "reels/TUgCmHfmuBw/TUgCmHfmuBw-5.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/TUgCmHfmuBw/TUgCmHfmuBw-5.mp4",
-      "caption": "Lo stereotipo del ricco cattivo e spaccone te lo vendono perché così resti dove sei.\nQuello che hanno davvero le persone di successo è una sicurezza estrema: serve a credere in cose statisticamente improbabili. Come un'azienda che sopravvive.\n\n#autostima #mentalita #soldi #imprenditoria #crescitapersonale #stereotipi\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-11T23:34:49Z",
-      "testo": "Quella lì, sono cazzate che ti vendono perché così rimani povero. uno dei grandi pregi che io ho notato in tante persone che hanno ottenuto successo è quello dell'autostima, alta. Non per forza ego, spacconi, come si vede nei soliti film, negli stereotipi, no, dei ricchi che sono tutti cattivi, no? Quella lì, sono cazzate che ti vendono perché così rimani povero. Quello che accade, però, è che hanno una estrema sicurezza in loro stessi, e questo gli permette di avere fede anche in cose che è difficile, che accadano, perché un'azienda può fallire in maniera estremamente facile, la maggior parte dell'azienda fallisce. Quindi avere un'azienda che rimane nel tempo è un sogno che è improbabile, però avere questa sicurezza ti permette di realizzarlo.",
-      "inizio": 827.7,
-      "fine": 862.6
     }
   ],
   "published": [
@@ -1867,6 +1854,18 @@
       "created_at": "2026-12-10T10:44:02Z",
       "sospesa_il": "2026-12-11T08:19:30Z",
       "motivo": "doppione esatto di xEnsEBJHQew-5: stesso video, stesso momento (1630,0s → 1668,2s), stesso audio, banner diverso. Il 10/12 due corse si sono sovrapposte sullo stesso video perche la seconda leggeva uno stato vecchio di un'ora, e la fusione guardava solo il clip_id: «-5» e «-2» sono id diversi, quindi sono passate entrambe. Senza fermarla i due turni di oggi avrebbero messo lo stesso Reel due volte sul profilo. Da oggi la fusione guarda il momento, non solo l'id, e l'ingest rilegge lo stato da origin."
+    },
+    {
+      "clip_id": "TUgCmHfmuBw-5",
+      "video_id": "TUgCmHfmuBw",
+      "video_title": "Come ho Trasformato l'INSICUREZZA nella mia Arma Migliore",
+      "hook": "I ricchi cattivi? Cazzate per tenerti povero",
+      "r2_key": "reels/TUgCmHfmuBw/TUgCmHfmuBw-5.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/TUgCmHfmuBw/TUgCmHfmuBw-5.mp4",
+      "caption": "Lo stereotipo del ricco cattivo e spaccone te lo vendono perché così resti dove sei.\nQuello che hanno davvero le persone di successo è una sicurezza estrema: serve a credere in cose statisticamente improbabili. Come un'azienda che sopravvive.\n\n#autostima #mentalita #soldi #imprenditoria #crescitapersonale #stereotipi\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-11T23:34:49Z",
+      "sospesa_il": "2026-12-12T08:17:46Z",
+      "motivo": "la prima cosa che si sente e il cold open «Quella li, sono cazzate che ti vendono perche cosi rimani povero» — quella quale? Chi apre il Reel non ha sentito la frase di prima. E' il difetto del 20/11 («quale battaglia?») e del 5/12 («quale asset?») per la terza volta: la lista dei controlli guardava le congiunzioni, e «quella» non e una congiunzione, e un dito puntato. Il parlato sotto e buono e il banner e giusto: basta ri-renderizzarla senza cold open. Da oggi il controllo lo scarta da se."
     }
   ],
   "last_archive_at": "2026-12-11T23:34:49Z",
