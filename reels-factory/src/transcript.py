@@ -448,4 +448,32 @@ def cold_open_valido(words: list[dict], punch: tuple[float, float],
                            f"{dentro[1]['word'] if len(dentro) > 1 else ''}», "
                            f"che punta a qualcosa che chi guarda non ha visto")
 
+    # 6. E NON SI APRE CON LA PROPRIA FINE. Se il tratto scelto e l'ULTIMA
+    #    frase della clip, il Reel apre e chiude sulle stesse parole, con
+    #    tutto il resto in mezzo: non e un gancio, e un anello.
+    #
+    #    Due volte su due, i cold open presi dalla fine erano da buttare:
+    #
+    #      5/12   «cioe un asset che si apprezza nel tempo, nel senso che i
+    #              soldi continuano a crescere, la tua bellezza invece
+    #              decresce» — e la chiusura della clip, spostata davanti.
+    #      13/12  «Sono quel tipo di azioni queste qua che ti rendono una
+    #              persona su cui gli altri possono contare» — idem, e la
+    #              clip chiude su «una persona su cui gli altri possono
+    #              contare».
+    #
+    #    Il perche e sempre lo stesso: una conclusione rimanda per
+    #    costruzione a cio che l'ha preceduta («queste qua» quali?). Ma qui
+    #    non si giudica il senso, si guarda un fatto: le prime parole e le
+    #    ultime sarebbero le stesse.
+    #
+    #    Il cold open preso in mezzo alla clip resta: quello del 29/11 («un
+    #    regalo materiale non e niente», detto al secondo 1866 di una clip
+    #    1860-1900) funziona, e non lo tocca nessuno.
+    CODA = 2.0
+    if punch[1] >= end - CODA:
+        return False, (f"e la chiusura della clip (finisce a {punch[1]:.0f}s, "
+                       f"la clip a {end:.0f}s): il Reel aprirebbe e "
+                       f"chiuderebbe sulle stesse parole")
+
     return True, testo

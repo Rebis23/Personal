@@ -154,6 +154,32 @@ QUESTO = parla("Questo è il punto che nessuno ti dice mai in faccia.")
 va, _ = T.cold_open_valido(QUESTO, (0.0, QUESTO[-1]["end"]), 0.0, 25.0, 50.0)
 check("«Questo è il punto...» passa", va)
 
+print("\n— e non si apre con la propria fine —")
+# Due volte su due i cold open presi dalla fine erano da buttare:
+#
+#   5/12   «cioè un asset che si apprezza nel tempo...»  = la chiusura
+#   13/12  «Sono quel tipo di azioni queste qua...»      = la chiusura
+#
+# Il Reel aprirebbe e chiuderebbe sulle stesse parole, con tutto il resto
+# in mezzo: non e un gancio, e un anello. Qui non si giudica il senso, si
+# guarda il fatto.
+ANELLO = parla("Sono quel tipo di azioni che ti rendono una persona su cui "
+               "gli altri possono contare.", da=30.0)
+FINE_A = ANELLO[-1]["end"]
+va, perche = T.cold_open_valido(ANELLO, (30.0, FINE_A), 0.0, FINE_A, 50.0)
+check(f"il tratto che finisce con la clip non passa ({perche[:30]})", not va)
+check("e il motivo mette i due secondi a confronto",
+      "la clip a" in perche and "stesse parole" in perche)
+# Un tratto preso in mezzo invece resta: e il cold open che funziona.
+MEZZO = parla("un regalo materiale non è niente.", da=6.0)
+MEZZO += parla("poi il discorso va avanti per un bel pezzo ancora e si chiude altrove", da=14.0)
+va, _ = T.cold_open_valido(MEZZO, (6.0, 8.0), 0.0, 40.0, 50.0)
+check("un tratto in mezzo alla clip passa", va)
+# Al limite: due secondi prima della fine conta ancora come fine.
+va, _ = T.cold_open_valido(MEZZO, (6.0, 38.5), 0.0, 40.0, 60.0)
+check("e un tratto che finisce un secondo e mezzo prima e ancora la fine",
+      not va)
+
 print("\n— un cold open buono passa, e torna il suo testo —")
 BUONO = parla("Le tue cattive abitudini non sono il problema vero.", da=0.0)
 BUONO += parla("adesso ti spiego come funziona la faccenda nel dettaglio", da=12.0)
