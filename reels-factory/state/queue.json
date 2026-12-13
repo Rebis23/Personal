@@ -485,6 +485,15 @@
         "TUgCmHfmuBw-3",
         "TUgCmHfmuBw-5"
       ]
+    },
+    {
+      "video_id": "tiXbB3ZxxBs",
+      "title": "Sentirsi PERSI a 20 anni?",
+      "status": "done",
+      "processed_at": "2026-12-13T06:32:56Z",
+      "clips": [
+        "tiXbB3ZxxBs-2"
+      ]
     }
   ],
   "queue": [
@@ -513,6 +522,19 @@
       "testo": "Io non voglio sentirmi abbastanza. Cioè, a me fa comodo sentirmi in difetto, sentire che manca qualcosa, perché per come sono fatto io, questo qualcosa me lo vado a prendere. Ho iniziato a programmare la mia mente oramai da quattro anni, per far sì che quando non mi sento abbastanza, l'unico modo corretto di agire è fare abbastanza azione, per cui io non riesca più a mettere in dubbio il fatto che sono abbastanza.",
       "inizio": 426.2,
       "fine": 455.6
+    },
+    {
+      "clip_id": "tiXbB3ZxxBs-2",
+      "video_id": "tiXbB3ZxxBs",
+      "video_title": "Sentirsi PERSI a 20 anni?",
+      "hook": "Ti alleni anche quando non hai voglia?",
+      "r2_key": "reels/tiXbB3ZxxBs/tiXbB3ZxxBs-2.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/tiXbB3ZxxBs/tiXbB3ZxxBs-2.mp4",
+      "caption": "I giorni in cui ogni cellula ti urla \"riposati\" valgono il doppio di tutti gli altri.\nPresentarsi quando non ne hai voglia non ti rende solo più bravo in quella cosa: ti rende una persona costante.\nEd è l'unica prova vera che gli altri possono contare su di te.\n\n#costanza #disciplina #abitudini #crescitapersonale #mentalita #motivazione\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-13T06:32:53Z",
+      "testo": "Sono quel tipo di azioni queste qua che ti rendono una persona su cui gli altri possono contare. Non tutti i giorni contano allo stesso modo. I giorni in cui tu non hai la minima voglia di fare nulla, i giorni in cui staresti a letto in cui ogni cellula del tuo corpo sta urlando riposati, oggi no. Quelli sono i giorni in cui se tu riesci ad essere costante renderai gli altri giorni in cui invece magari hai un po'di dubbi molto più semplici. Tutto quanto fila come l'olio. Perché tu sei stato costante quel giorno in cui non ne avevi voglia. E quello lì è una prova inconfutabile del fatto che tu sei una persona costante. Sono quel tipo di azioni queste qua che ti rendono una persona su cui gli altri possono contare.",
+      "inizio": 420.3,
+      "fine": 454.0
     }
   ],
   "published": [
@@ -1599,7 +1621,8 @@
     "b5MvjyafFxQ",
     "DB7VCpyWdgs",
     "xEnsEBJHQew",
-    "TUgCmHfmuBw"
+    "TUgCmHfmuBw",
+    "tiXbB3ZxxBs"
   ],
   "sospese": [
     {
@@ -1863,7 +1886,7 @@
       "motivo": "la prima cosa che si sente e il cold open «Quella li, sono cazzate che ti vendono perche cosi rimani povero» — quella quale? Chi apre il Reel non ha sentito la frase di prima. E' il difetto del 20/11 («quale battaglia?») e del 5/12 («quale asset?») per la terza volta: la lista dei controlli guardava le congiunzioni, e «quella» non e una congiunzione, e un dito puntato. Il parlato sotto e buono e il banner e giusto: basta ri-renderizzarla senza cold open. Da oggi il controllo lo scarta da se."
     }
   ],
-  "last_archive_at": "2026-12-11T23:34:49Z",
+  "last_archive_at": "2026-12-13T06:32:56Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
