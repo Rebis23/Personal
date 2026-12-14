@@ -143,17 +143,41 @@ def _archive_candidate(videos: list[dict], cfg: dict, st: dict) -> dict | None:
     if done >= arc.get("max_videos", 5):
         return None
 
+    # L'ATTESA SI CONTA IN GIORNI DI CALENDARIO, NON IN ORE. Contarla in ore
+    # faceva slittare il cancello di tutta la durata della lavorazione piu il
+    # ritardo con cui GitHub consegna i turni, e il cancello girava intorno
+    # all'orologio. Misurato sugli ultimi dodici video:
+    #
+    #     26/11 16:57 · 28/11 00:31 · 29/11 23:53 · 01/12 07:19 · 02/12 15:02
+    #     03/12 18:18 · 05/12 00:14 · 07/12 02:18 · 08/12 07:08 · 10/12 10:44
+    #     11/12 23:34 · 13/12 06:32
+    #
+    # I turni di ingest sono tre (06:00, 16:00, 20:00 UTC). Quando il
+    # cancello si apriva alle 07:08, il turno delle 06:00 del giorno dopo
+    # arrivava 68 minuti troppo presto e bisognava aspettare quello delle
+    # 16:00: il video saltava un giro intero. Succede di continuo — sei
+    # volte su dodici il salto fra un video e l'altro e stato di DUE giorni
+    # invece di uno, e la cadenza vera e uscita 1,55 giorni per video.
+    #
+    # A 2,5 clip per video fanno 1,6 clip al giorno contro 2 consumate: la
+    # coda non poteva che svuotarsi, ed e il motivo dei giorni a zero del
+    # 27/11, 6/12 e 9/12.
+    #
+    # Confrontando le DATE l'intento resta lo stesso — «minimo di giorni fra
+    # una lavorazione e la successiva» — ma il cancello si apre a mezzanotte
+    # e il primo turno del mattino lo trova aperto.
     last = st.get("last_archive_at")
     if last and not forza:
         try:
-            elapsed_h = (datetime.now(timezone.utc)
-                         - datetime.fromisoformat(last.replace("Z", "+00:00"))
-                         ).total_seconds() / 3600
+            quando = datetime.fromisoformat(last.replace("Z", "+00:00"))
+            passati = (datetime.now(timezone.utc).date() - quando.date()).days
         except ValueError:
-            elapsed_h = 1e9
-        if elapsed_h < arc.get("min_days_between", 7) * 24:
-            rest = arc["min_days_between"] * 24 - elapsed_h
-            print(f"📚 Archivio: prossimo video tra {rest / 24:.1f} giorni")
+            passati = 10 ** 9
+        if passati < arc.get("min_days_between", 7):
+            manca = arc.get("min_days_between", 7) - passati
+            print(f"📚 Archivio: prossimo video fra {manca} "
+                  f"giorno{'i' if manca > 1 else ''} "
+                  f"(ultimo: {last[:10]})")
             return None
 
     # Il più recente tra quelli mai processati (i vecchi vengono dopo i nuovi).

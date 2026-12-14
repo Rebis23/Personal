@@ -346,6 +346,48 @@ def trova_fine_nel_parlato(words: list[dict], frase: str,
     return trovato[1] if trovato else None
 
 
+def quasi_trovata(words: list[dict], frase: str,
+                  da: float, a: float) -> str:
+    """Il tratto di parlato piu vicino alla frase cercata. Solo per il log.
+
+    Il 13/12 due clip su tre sono cadute su «la riga d'apertura non si
+    ritrova nell'audio», e dal log non si poteva dire chi avesse torto: il
+    modello che parafrasa invece di copiare, o il confronto che e troppo
+    stretto. Le frasi erano:
+
+        «molte persone utilizzano l'approccio, e tu non vuoi essere uno di
+         questi»
+        «I tuoi vent'anni, tra i 15 e i 30, sono un ottimo momento per
+         prendersi dei rischi.»
+
+    Un messaggio che dice «non l'ho trovata» e basta costringe a
+    indovinare. Qui si stampa dove il confronto e arrivato piu avanti e che
+    cosa c'era davvero scritto li: se le due righe si somigliano il
+    confronto e troppo stretto, se non si somigliano il modello ha
+    riscritto. Non decide niente, fa vedere.
+    """
+    cercate = parole(frase)
+    dentro = [(w, parole(w["word"])) for w in words if da - 0.5 <= w["start"] <= a]
+    piatte = [(p, w["start"]) for w, pp in dentro for p in pp]
+    if not cercate or not piatte:
+        return "(niente parlato in questo tratto)"
+    testo = [p for p, _ in piatte]
+    meglio, dove = 0, 0
+    for k in range(len(testo)):
+        n = 0
+        while (n < len(cercate) and k + n < len(testo)
+               and testo[k + n] == cercate[n]):
+            n += 1
+        if n > meglio:
+            meglio, dove = n, k
+    if meglio == 0:
+        return (f"nessuna delle {len(cercate)} parole combacia nemmeno "
+                f"all'inizio: il modello non ha copiato dal parlato")
+    coda = " ".join(testo[dove:dove + meglio + 6])
+    return (f"combaciano le prime {meglio} parole su {len(cercate)}, a "
+            f"{piatte[dove][1]:.0f}s, dove il parlato dice «{coda}»")
+
+
 def _cerca(words: list[dict], cercate: list[str],
            da: float, a: float) -> tuple[float, float] | None:
     """(quando comincia, quando finisce) la frase cercata, o None.
@@ -1246,6 +1288,11 @@ def scegli_inizio(words: list[dict], da: float, a: float, *, tema: str,
                 # Un messaggio che tronca la cosa su cui si indaga non e un
                 # messaggio: e un indizio falso. Qui non si tronca piu.
                 print(f"      ⚠️ «{frase}» non si ritrova nell'audio")
+                # E si dice anche DOVE il confronto e arrivato piu avanti:
+                # senza, non si puo sapere se il modello ha parafrasato o se
+                # il confronto e troppo stretto. Il 13/12 due clip su tre
+                # sono cadute qui e il log non permetteva di dirlo.
+                print(f"         ↳ {quasi_trovata(words, frase, da, a)}")
                 return None
             return {"testo": frase, "start": quando}
         except Exception as e:                  # noqa: BLE001

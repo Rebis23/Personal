@@ -96,6 +96,44 @@ prova("il tetto sui video d'archivio non e piu il collo di bottiglia",
       arc["max_videos"] >= 30, str(arc["max_videos"]))
 
 print()
+# --- Il cancello dell'archivio si apre a mezzanotte, non a caso ---------
+# Contare l'attesa in ORE faceva slittare il cancello di tutta la durata
+# della lavorazione piu il ritardo di GitHub. Misurato sugli ultimi dodici
+# video, l'ora di apertura girava intorno all'orologio (16:57, 00:31,
+# 23:53, 07:19, 15:02, 18:18, 00:14, 02:18, 07:08, 10:44, 23:34, 06:32) e
+# sei volte su dodici il salto fra un video e l'altro e stato di DUE giorni
+# invece di uno: cadenza vera 1,55 giorni per video, cioe 1,6 clip al
+# giorno contro 2 consumate.
+#
+# Il caso che lo mostra meglio: lavorazione finita alle 07:08, turni di
+# ingest alle 06:00/16:00/20:00. Il giorno dopo quello delle 06:00 arriva
+# 68 minuti troppo presto, e il video aspetta fino alle 16:00.
+SORGENTE = (RADICE / "src" / "main.py").read_text(encoding="utf-8")
+prova("l'attesa si misura sulle date, non sulle ore",
+      ".date() - quando.date()).days" in SORGENTE,
+      "se torna a contare le ore, il cancello ricomincia a slittare")
+prova("e il messaggio dice da quando si conta",
+      "(ultimo: {last[:10]})" in SORGENTE)
+
+
+def cancello_aperto(ultimo, adesso, minimo=1):
+    """La stessa regola del codice, sulle date vere che ci hanno fregato."""
+    return (adesso.date() - ultimo.date()).days >= minimo
+
+
+OTTO = datetime(2026, 12, 8, 7, 8, tzinfo=timezone.utc)
+prova("lo stesso giorno resta chiuso",
+      not cancello_aperto(OTTO, datetime(2026, 12, 8, 17, 51, tzinfo=timezone.utc)))
+prova("il turno delle 06:00 del giorno dopo lo trova APERTO",
+      cancello_aperto(OTTO, datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc)),
+      "con le ore era chiuso per 68 minuti e il video saltava un giro")
+prova("e anche subito dopo mezzanotte",
+      cancello_aperto(OTTO, datetime(2026, 12, 9, 0, 5, tzinfo=timezone.utc)))
+prova("con min_days_between=2 serve un giorno pieno in mezzo",
+      not cancello_aperto(OTTO, datetime(2026, 12, 9, 23, 0, tzinfo=timezone.utc), 2)
+      and cancello_aperto(OTTO, datetime(2026, 12, 10, 6, 0, tzinfo=timezone.utc), 2))
+
+print()
 # --- Shorts: il tetto giornaliero e il conteggio di chi e gia salito ----
 def quante_oggi(voci, oggi, tetto):
     def _q(v):

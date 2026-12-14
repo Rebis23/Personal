@@ -233,6 +233,44 @@ check("senza niente in mezzo", motivo_di("SCARTA manca il soggetto")
       == "manca il soggetto")
 check("e uno SCARTA nudo non inventa un motivo", motivo_di("SCARTA") == "")
 
+print("\n— e quando la frase non si ritrova, si dice DOVE si e fermato —")
+# Il 13/12 due clip su tre sono cadute su «la riga d'apertura non si
+# ritrova nell'audio», e dal log non si poteva dire chi avesse torto: il
+# modello che parafrasa invece di copiare, o il confronto che e troppo
+# stretto. Adesso si stampa dove il confronto e arrivato piu avanti e cosa
+# c'era scritto li.
+
+
+def dette(frase, da=100.0, passo=0.5):
+    out, t = [], da
+    for w in frase.split():
+        out.append({"word": w, "start": round(t, 3), "end": round(t + passo, 3)})
+        t += passo
+    return out
+
+
+PARLATO = dette("molte persone utilizzano questo approccio e tu non devi "
+                "essere una di quelle persone che aspettano")
+msg = A.quasi_trovata(PARLATO,
+                      "molte persone utilizzano l'approccio, e tu non vuoi "
+                      "essere uno di questi", 100.0, 200.0)
+check(f"dice quante parole combaciano ({msg[:38]})",
+      "le prime 3 parole su 12" in msg)
+check("e riporta il parlato vero, cosi si vede la differenza",
+      "questo approccio" in msg)
+check("e il secondo in cui succede", "100s" in msg)
+# Quando non combacia niente, lo dice chiaro: non e il confronto stretto,
+# e una frase scritta da capo.
+msg = A.quasi_trovata(PARLATO, "I tuoi vent'anni sono un ottimo momento",
+                      100.0, 200.0)
+check("se non combacia nemmeno una parola, lo dice",
+      "nessuna delle" in msg and "non ha copiato" in msg)
+check("senza parlato non inventa niente",
+      "niente parlato" in A.quasi_trovata([], "qualunque", 0.0, 10.0))
+sorgente = (RADICE / "src" / "aggancio.py").read_text(encoding="utf-8")
+check("e il messaggio esce davvero accanto all'avviso",
+      "↳ {quasi_trovata(words, frase, da, a)}" in sorgente)
+
 print("\n— il fallback senza il file —")
 import builtins
 vero = builtins.open
