@@ -494,9 +494,46 @@
       "clips": [
         "tiXbB3ZxxBs-2"
       ]
+    },
+    {
+      "video_id": "ukGoHQefNTM",
+      "title": "PROFESSORE-YOUTUBER: l'UNIVERSITÀ Serve SOLO se.. - @PaoloColetti a Conversazioni Podcast​",
+      "status": "done",
+      "processed_at": "2026-12-15T13:52:08Z",
+      "clips": [
+        "ukGoHQefNTM-1",
+        "ukGoHQefNTM-6"
+      ]
     }
   ],
-  "queue": [],
+  "queue": [
+    {
+      "clip_id": "ukGoHQefNTM-1",
+      "video_id": "ukGoHQefNTM",
+      "video_title": "PROFESSORE-YOUTUBER: l'UNIVERSITÀ Serve SOLO se.. - @PaoloColetti a Conversazioni Podcast​",
+      "hook": "Perché i professori universitari spiegano così male?",
+      "r2_key": "reels/ukGoHQefNTM/ukGoHQefNTM-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/ukGoHQefNTM/ukGoHQefNTM-1.mp4",
+      "caption": "Drop out in quarta superiore, rientrato con due anni di ritardo. È stato l'unico studente che si è laureato in meno di tre anni.\nLo stigma dell'asino non predice niente. Gli anni \"persi\" non sono persi.\n\n#università #studio #crescitapersonale #scuola #motivazione #percorso #decisioni\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-15T13:49:10Z",
+      "testo": "come si insegna ai professori ad insegnare? È praticamente impossibile, perché i professori non ne hanno nessuna intenzione e ti spiego perché. Sto dicendo una cosa che mi fa cacciare da tutte le università, ma tanto vengo cacciato allo stesso tra un anno. Quindi è praticamente impossibile e spiego subito il perché. Perché finché la carriera di un professore dipende esclusivamente dalla ricerca che fa, ogni ora che passa a fare didattica è un'ora che lui toglie la sua carriera. Quindi paradossalmente meglio più si impegna nella didattica, meno carriera fa. Quindi si dà le martellate da solo.",
+      "inizio": 1136.5,
+      "fine": 1170.3
+    },
+    {
+      "clip_id": "ukGoHQefNTM-6",
+      "video_id": "ukGoHQefNTM",
+      "video_title": "PROFESSORE-YOUTUBER: l'UNIVERSITÀ Serve SOLO se.. - @PaoloColetti a Conversazioni Podcast​",
+      "hook": "Non siete obbligati a investire",
+      "r2_key": "reels/ukGoHQefNTM/ukGoHQefNTM-6.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/ukGoHQefNTM/ukGoHQefNTM-6.mp4",
+      "caption": "\"Contrariamente a quello che diranno tutti i miei colleghi youtuber: non investite se non capite in cosa state investendo.\"\nIl tuo amico ha fatto +100% con bitcoin. Poteva fare -100%.\n\n#soldi #investimenti #finanzapersonale #risparmio #decisioni #buonsenso\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-15T13:52:08Z",
+      "testo": "non siete obbligati a investire, non investite, se non capite, in cosa state investendo, e non investite, se non vi sentite, a vostro agio, ad avere i soldi investiti. Non è obbligatorio, sta storia che i soldi, se li mangia l'inflazione, vabbè tanto, a parte che l'inflazione adesso, stiamo registrando ad aprile 2025, lo dico, perché scriverà tra 10 anni, e dirà, non è vero, stiamo registrando aprile 2025, adesso l'inflazione, sarà sotto l'1%, quindi, se li mangia, ma proprio, gran gran poco.",
+      "inizio": 3297.1,
+      "fine": 3326.2
+    }
+  ],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1598,7 +1635,8 @@
     "DB7VCpyWdgs",
     "xEnsEBJHQew",
     "TUgCmHfmuBw",
-    "tiXbB3ZxxBs"
+    "tiXbB3ZxxBs",
+    "ukGoHQefNTM"
   ],
   "sospese": [
     {
@@ -1874,7 +1912,7 @@
       "motivo": "due difetti. Il cold open e la CHIUSURA della clip spostata davanti — «Sono quel tipo di azioni queste qua che ti rendono una persona su cui gli altri possono contare» — quindi il Reel apre e chiude sulle stesse parole, e «queste qua» punta ad azioni che chi apre il Reel non ha ancora sentito. E il banner chiede «Ti alleni anche quando non hai voglia?», ma di allenamento nella clip non si parla mai: si parla di costanza nei giorni in cui non hai voglia di fare nulla. Il controllo sulle parole in comune l'ha passata grazie a «voglia». Da oggi un cold open preso dalla fine viene scartato da se."
     }
   ],
-  "last_archive_at": "2026-12-13T06:32:56Z",
+  "last_archive_at": "2026-12-15T13:52:08Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
