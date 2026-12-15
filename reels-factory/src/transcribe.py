@@ -170,6 +170,23 @@ def _con_whisper(video_path: Path, model_size: str, language: str) -> list[dict]
             vad_filter=True,
         )
 
+        # UN'ORA DI SILENZIO NON SI PUO' DIAGNOSTICARE. Quattro corse sono
+        # morte dentro questa trascrizione senza lasciare UNA riga di log —
+        # 29/11 (due volte), 10/12, 14/12 — tutte dopo 57-68 minuti, tutte
+        # con i passi finali rimasti «pending»: e il runner che smette di
+        # esistere, e con lui se ne va il log che non ha ancora caricato.
+        #
+        # Quindi la misura che serve non puo venire da quelle corse: deve
+        # venire dalle corse che SOPRAVVIVONO. Se su un video da un'ora la
+        # memoria libera scende verso lo zero, allora l'ipotesi OOM ha un
+        # numero dietro e spezzare la trascrizione si giustifica; se resta
+        # ferma, l'OOM non c'entra e il guasto e dell'infrastruttura.
+        #
+        # Il 29/11, sull'unica corsa lunga sopravvissuta, c'erano 14,4 GB
+        # liberi su 16 prima di caricare il modello e 11,1 subito dopo. Da
+        # li in poi, per 64 minuti, nessuno ha piu guardato.
+        PASSO = 300.0                   # un avviso ogni 5 minuti di audio
+        prossimo = PASSO
         words: list[dict] = []
         for segment in segments:
             for w in segment.words or []:
@@ -178,6 +195,11 @@ def _con_whisper(video_path: Path, model_size: str, language: str) -> list[dict]
                     words.append({"word": text,
                                   "start": round(w.start, 3),
                                   "end": round(w.end, 3)})
+            if segment.end >= prossimo:
+                print(f"     {segment.end / 60:.0f} min di audio, "
+                      f"{len(words)} parole · {_risorse()}", flush=True)
+                while prossimo <= segment.end:
+                    prossimo += PASSO
     except Exception as e:                       # noqa: BLE001
         # Il modello grande pesa ~3 GB: se il disco del runner non ce la fa,
         # o il download cade, non si porta giu tutta la lavorazione — c'e

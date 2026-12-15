@@ -142,5 +142,26 @@ prova("e anche DOPO, che e il confronto che conta",
 prova("col flush: se no l'ultima riga si perde proprio quando il "
       "processo muore", corpo.count("flush=True") >= 2)
 
+# E DURANTE, non solo ai due estremi. Quattro corse sono morte dentro la
+# trascrizione senza lasciare una riga — 29/11 (due volte), 10/12, 14/12 —
+# tutte dopo 57-68 minuti. Fra «modello in memoria» e «trascrizione
+# completata» ci passa un'ora in cui nessuno guardava piu niente: se la
+# memoria scende verso lo zero bisogna vederlo, e bisogna vederlo sulle
+# corse che sopravvivono, perche quelle che muoiono il log non lo caricano.
+prova("c'e un avviso ogni tanto DENTRO la trascrizione",
+      "min di audio" in corpo and "PASSO" in corpo)
+prova("che porta con se la memoria libera",
+      "parole · {_risorse()}" in corpo)
+prova("e anche quello col flush, se no muore nel buffer",
+      corpo.count("flush=True") >= 3)
+# Il passo non deve essere cosi fitto da riempire il log ne cosi largo da
+# non dire niente: ogni cinque minuti di audio sono nove righe su un video
+# da 45 minuti.
+prova("ogni cinque minuti di audio", "PASSO = 300.0" in corpo)
+# Un segmento lungo non deve far saltare piu avvisi insieme ne mandare il
+# contatore indietro: si avanza finche non si supera il segmento.
+prova("e un segmento lungo non manda il contatore fuori passo",
+      "while prossimo <= segment.end" in corpo)
+
 print(f"\n  {verdi} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)
