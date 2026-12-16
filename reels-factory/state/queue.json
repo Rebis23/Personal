@@ -519,19 +519,6 @@
   ],
   "queue": [
     {
-      "clip_id": "pwDm94izJQw-1",
-      "video_id": "pwDm94izJQw",
-      "video_title": "Supera l'ANSIA come faceva Steve Jobs",
-      "hook": "Elon Musk è una tempesta violenta",
-      "r2_key": "reels/pwDm94izJQw/pwDm94izJQw-1.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/pwDm94izJQw/pwDm94izJQw-1.mp4",
-      "caption": "Elon Musk: «La mia mente è una tempesta violenta. Non credo che qualcuno vorrebbe essere me».\nMrBeast: «Se avessi dato priorità alla mia salute mentale, oggi non sarei qui».\nNon è forza di volontà: è un'ansia da ossessione usata come carburante.\n\n#ossessione #crescitapersonale #mentalita #ambizione #disciplina #psicologia\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-16T02:31:28Z",
-      "testo": "Elon Musk recentemente in un podcast ha detto «La mia mente è una tempesta violenta. Non credo che qualcuno vorrebbe essere me». MrBeast, lo youtuber più famoso al mondo, in un altro podcast ha detto «Se io avessi priorità alla mia salute mentale, oggi probabilmente non sarei qui». Ecco, questa è l'ansia profonda di cui parlo, che scaturisce da un'ossessione verso una missione smisurata, che è quasi impossibile da raggiungere,",
-      "inizio": 104.0,
-      "fine": 127.4
-    },
-    {
       "clip_id": "pwDm94izJQw-2",
       "video_id": "pwDm94izJQw",
       "video_title": "Supera l'ANSIA come faceva Steve Jobs",
@@ -1639,6 +1626,14 @@
       "ig_media_id": "18019964690987928",
       "permalink": "https://www.instagram.com/reel/Dg_-v1cvbs2/",
       "published_at": "2026-12-16T06:40:30Z"
+    },
+    {
+      "clip_id": "pwDm94izJQw-1",
+      "video_id": "pwDm94izJQw",
+      "hook": "Elon Musk è una tempesta violenta",
+      "ig_media_id": "18118460054167235",
+      "permalink": "https://www.instagram.com/reel/DhA_RO1BmYr/",
+      "published_at": "2026-12-16T16:04:10Z"
     }
   ],
   "archive_done": [
