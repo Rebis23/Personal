@@ -904,6 +904,26 @@ def _process_video(v: dict, cfg: dict, st: dict) -> bool:
             "fine": round(end, 1),
         })
         queued.append(clip_id)
+        # QUANTO E' SMINUZZATO IL PARLATO DI QUESTA CLIP. Il 16/12 una clip
+        # e uscita coi sottotitoli a singhiozzo, perche Whisper aveva messo
+        # un punto fermo dove ci voleva una virgola: «Del tipo.»,
+        # «Davvero.», «Quindi ne ho una.» — cinque frasi su ventisette
+        # lunghe tre parole o meno.
+        #
+        # Misurato sulle sette clip di cui avevo il testo, quella era
+        # l'unica sopra il 5%: sembra separare bene. MA UNA SOGLIA DECISA SU
+        # UN CASO SOLO E' COME RADICI_MINIME ALZATA A OCCHIO — il 5/12 i
+        # numeri hanno mostrato che avrebbe bocciato il banner buono e
+        # tenuto quello cattivo. Quindi qui non si decide niente: si conta e
+        # si stampa, e fra una settimana ci sara una distribuzione su cui
+        # scegliere la soglia con dei dati davanti.
+        frasi = [f for f in re.split(r"(?<=[.!?])\s+", st["queue"][-1]["testo"])
+                 if f.strip()]
+        corte = [f for f in frasi if len(f.split()) <= 3]
+        if frasi:
+            print(f"      ✂️ parlato in {len(frasi)} frasi, di cui "
+                  f"{len(corte)} da tre parole o meno "
+                  f"({len(corte) / len(frasi):.0%})")
 
     _mark(st, v, "done", queued)
     print(f"   ✅ {len(queued)} clip in coda di pubblicazione")
