@@ -519,19 +519,6 @@
   ],
   "queue": [
     {
-      "clip_id": "pwDm94izJQw-2",
-      "video_id": "pwDm94izJQw",
-      "video_title": "Supera l'ANSIA come faceva Steve Jobs",
-      "hook": "L'equilibrio non esiste: niente vacanze, niente domeniche",
-      "r2_key": "reels/pwDm94izJQw/pwDm94izJQw-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/pwDm94izJQw/pwDm94izJQw-2.mp4",
-      "caption": "Studiando i grandi ti accorgi di una cosa scomoda: per loro l'equilibrio non esiste.\nNiente domeniche tranquille, niente vacanze, relazioni sacrificate.\nÈ l'effetto collaterale dell'ossessione — e va scelto, non subito.\n\n#equilibrio #ossessione #sacrificio #crescitapersonale #ambizione #lavoro\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-16T02:34:33Z",
-      "testo": "Studiando questi personaggi ti rendi conto che l'equilibrio non esiste. Cioè per loro non è possibile avere una giornata di relax, non è possibile avere tante relazioni ben calibrate, ben gestite, non è possibile dedicarsi tanto alla famiglia. Le vacanze sono impensabili, la domenica tranquilla è impensabile. Perché questi personaggi hanno un'ossessione tale che loro non possono ignorare questo pensiero di però dovresti andare. E io me ne rendo conto perché nel mio piccolo, nella mia piccola ossessione, io mi sento spesso in colpa quando magari non sto dando il massimo, quando mi concedo un momento di riposo.",
-      "inizio": 180.4,
-      "fine": 213.1
-    },
-    {
       "clip_id": "pwDm94izJQw-4",
       "video_id": "pwDm94izJQw",
       "video_title": "Supera l'ANSIA come faceva Steve Jobs",
@@ -1634,6 +1621,14 @@
       "ig_media_id": "18118460054167235",
       "permalink": "https://www.instagram.com/reel/DhA_RO1BmYr/",
       "published_at": "2026-12-16T16:04:10Z"
+    },
+    {
+      "clip_id": "pwDm94izJQw-2",
+      "video_id": "pwDm94izJQw",
+      "hook": "L'equilibrio non esiste: niente vacanze, niente domeniche",
+      "ig_media_id": "17983549065138586",
+      "permalink": "https://www.instagram.com/reel/DhDGjGyuRVq/",
+      "published_at": "2026-12-17T11:46:09Z"
     }
   ],
   "archive_done": [
