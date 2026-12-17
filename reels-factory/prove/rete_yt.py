@@ -93,6 +93,36 @@ check("e i client non sono dentro RISOLUTORE_JS",
 check("cosi non si possono piu spegnere a vicenda",
       set(yt.RISOLUTORE_JS).isdisjoint(set(yt.CLIENT_ARGS)))
 
+print("\n— e quando yt-dlp cade, il messaggio comincia da una riga intera —")
+# Il 17/12 il log di una corsa che non era riuscita a scaricare diceva:
+#
+#     ⚠️ yt-dlp info fallito per 3ERipovww1Q: sponses; falling back to
+#        title from initial data. Other metadata may also be missing
+#
+# «sponses» e la coda di «No title found in player responses», un avviso
+# innocuo: per un minuto ho creduto che il guasto fosse quello, mentre la
+# causa vera stava due righe sotto. Il taglio era a 500 caratteri, cioe a
+# meta parola.
+VERO = ("WARNING: [youtube] 3ERipovww1Q: No title found in player "
+        "responses; falling back to title from initial data.\n"
+        "ERROR: [youtube] 3ERipovww1Q: Sign in to confirm you're not a bot.")
+msg = yt.ultime_righe(VERO, 4)
+check("comincia da inizio riga, non da meta parola",
+      msg.startswith("WARNING: [youtube]"))
+check("e la causa vera c'e ancora", "Sign in to confirm" in msg)
+# Con tante righe si tengono le ULTIME, che sono quelle dove sta l'errore.
+TANTE = "\n".join(f"riga {i}" for i in range(1, 21))
+msg = yt.ultime_righe(TANTE, 3)
+check("di tante righe tiene le ultime",
+      "riga 20" in msg and "riga 18" in msg and "riga 17" not in msg)
+check("senza stderr non stampa il vuoto",
+      "nessun messaggio" in yt.ultime_righe(""))
+check("e nemmeno con soli a-capo", "nessun messaggio" in yt.ultime_righe("\n \n"))
+sorgente = (Path(__file__).resolve().parent.parent / "src" / "yt.py"
+             ).read_text(encoding="utf-8")
+check("nessuno taglia piu stderr a caratteri",
+      "proc.stderr[-" not in sorgente)
+
 for n in ("YT_COOKIES", "YT_PROXY"):
     os.environ.pop(n, None)
 yt._cookie_file = None

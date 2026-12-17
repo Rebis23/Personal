@@ -161,12 +161,39 @@ def _run(cmd: list[str], *, tetto: int = 900) -> subprocess.CompletedProcess:
             return subprocess.CompletedProcess(cmd, 1, "", f"timeout dopo {tetto}s")
 
 
+def ultime_righe(stderr: str, quante: int = 6) -> str:
+    """Le ultime righe INTERE di stderr, non gli ultimi N caratteri.
+
+    Tagliare a caratteri fa cominciare il messaggio a meta parola. Il 17/12,
+    leggendo il log di una corsa che non era riuscita a scaricare, la riga
+    diceva:
+
+        ⚠️ yt-dlp info fallito per 3ERipovww1Q: sponses; falling back to
+           title from initial data. Other metadata may also be missing
+
+    «sponses» e la coda di «No title found in player responses», che e un
+    avviso innocuo, e per un minuto ho creduto che il guasto fosse quello —
+    mentre la causa vera, «Sign in to confirm you're not a bot», stava due
+    righe sotto. C'era, ma il messaggio cominciava mostrando la cosa
+    sbagliata.
+
+    Stessa lezione di frase[:46] in aggancio.py e di «291 caratteri» in
+    brain.py: un messaggio che taglia a caso si legge male proprio quando
+    serve leggerlo bene.
+    """
+    righe = [r for r in (stderr or "").strip().splitlines() if r.strip()]
+    if not righe:
+        return "(nessun messaggio da yt-dlp)"
+    return "\n       ".join(righe[-quante:])
+
+
 def get_video_info(video_id: str) -> dict | None:
     """Metadati del video (durata inclusa) senza scaricarlo."""
     proc = _run(["yt-dlp", *_net_args(), "--dump-json", "--no-download",
                  f"https://www.youtube.com/watch?v={video_id}"])
     if proc.returncode != 0:
-        print(f"  ⚠️ yt-dlp info fallito per {video_id}: {proc.stderr[-500:]}")
+        print(f"  ⚠️ yt-dlp info fallito per {video_id}: "
+              f"{ultime_righe(proc.stderr, 4)}")
         return None
     return json.loads(proc.stdout)
 
@@ -184,7 +211,8 @@ def download_video(video_id: str, workdir: Path) -> Path | None:
         f"https://www.youtube.com/watch?v={video_id}",
     ])
     if proc.returncode != 0 or not out.exists():
-        print(f"  ⚠️ download fallito per {video_id}: {proc.stderr[-800:]}")
+        print(f"  ⚠️ download fallito per {video_id}: "
+              f"{ultime_righe(proc.stderr)}")
         return None
     return out
 
@@ -206,7 +234,8 @@ def download_auto_subs(video_id: str, workdir: Path, lang: str = "it") -> Path |
         f"https://www.youtube.com/watch?v={video_id}",
     ])
     if proc.returncode != 0:
-        print(f"  ⚠️ yt-dlp sottotitoli fallito: {proc.stderr[-500:]}")
+        print(f"  ⚠️ yt-dlp sottotitoli fallito: "
+              f"{ultime_righe(proc.stderr, 4)}")
     matches = sorted(workdir.glob(f"{video_id}.subs*.json3"))
     return matches[0] if matches else None
 
@@ -233,7 +262,8 @@ def fetch_intero_catalogo(channel_id: str, *, tetto: int = 200) -> list[dict]:
     esito = _run(["yt-dlp", "--flat-playlist", "--dump-json",
                   "--playlist-end", str(tetto), url], tetto=600)
     if esito.returncode != 0:
-        print(f"  ⚠️ Catalogo intero non leggibile: {esito.stderr[-200:]}")
+        print(f"  ⚠️ Catalogo intero non leggibile: "
+              f"{ultime_righe(esito.stderr, 3)}")
         return []
 
     fuori = []
