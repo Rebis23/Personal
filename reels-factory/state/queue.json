@@ -527,6 +527,15 @@
         "3ERipovww1Q-4",
         "3ERipovww1Q-5"
       ]
+    },
+    {
+      "video_id": "sFlJqjLrits",
+      "title": "SOPRAVVIVO 12 ORE al BLACKOUT in Portogallo e Spagna",
+      "status": "done",
+      "processed_at": "2026-12-18T12:42:45Z",
+      "clips": [
+        "sFlJqjLrits-1"
+      ]
     }
   ],
   "queue": [
@@ -568,6 +577,19 @@
       "testo": "Non è che le persone che non credono, non credono davvero in nulla. Loro credono, ma credono nel niente. È impossibile non credere. Chi ti dice è ateo, io sono ateo per questo. Sta difendendo il credere nel nulla. Sempre Anastasio nel suo disco. Le macchine non possono pregare, che è magnifico. Lui diceva, tu non è che credi a niente. Tu credi nel niente. Veneri il niente ed è molto differente. E questo secondo me è vero.",
       "inizio": 727.9,
       "fine": 751.9
+    },
+    {
+      "clip_id": "sFlJqjLrits-1",
+      "video_id": "sFlJqjLrits",
+      "video_title": "SOPRAVVIVO 12 ORE al BLACKOUT in Portogallo e Spagna",
+      "hook": "Blackout e io ero felice",
+      "r2_key": "reels/sFlJqjLrits/sFlJqjLrits-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/sFlJqjLrits/sFlJqjLrits-1.mp4",
+      "caption": "Niente luce, niente acqua, niente internet. E io ero contento.\nIl 28 aprile Portogallo e Spagna si sono spenti per 12 ore. Ti racconto cosa succede davvero quando salta tutto.\n\n#crescitapersonale #mentalita #blackout #portogallo #resilienza #consapevolezza #emergenze\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-18T12:42:00Z",
+      "testo": "sono con la luce del telefono perché da oggi alle 12 siamo in totale blackout, cioè niente internet, niente energia elettrica e niente acqua. E io in queste situazioni, come è stato per quando hanno annunciato il covid, come è quando c'è un terremoto, io sono felice. In questo momento sono le 14 .06 del 29 aprile, stamattina qui in Portogallo è finito quello che è un blackout durato 12 ore.",
+      "inizio": 2.5,
+      "fine": 28.4
     }
   ],
   "published": [
@@ -1722,7 +1744,8 @@
     "tiXbB3ZxxBs",
     "ukGoHQefNTM",
     "pwDm94izJQw",
-    "3ERipovww1Q"
+    "3ERipovww1Q",
+    "sFlJqjLrits"
   ],
   "sospese": [
     {
@@ -1998,7 +2021,7 @@
       "motivo": "due difetti. Il cold open e la CHIUSURA della clip spostata davanti — «Sono quel tipo di azioni queste qua che ti rendono una persona su cui gli altri possono contare» — quindi il Reel apre e chiude sulle stesse parole, e «queste qua» punta ad azioni che chi apre il Reel non ha ancora sentito. E il banner chiede «Ti alleni anche quando non hai voglia?», ma di allenamento nella clip non si parla mai: si parla di costanza nei giorni in cui non hai voglia di fare nulla. Il controllo sulle parole in comune l'ha passata grazie a «voglia». Da oggi un cold open preso dalla fine viene scartato da se."
     }
   ],
-  "last_archive_at": "2026-12-17T13:16:58Z",
+  "last_archive_at": "2026-12-18T12:42:45Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
