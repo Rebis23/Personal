@@ -97,6 +97,13 @@ def _net_args() -> list[str]:
     return args
 
 
+# Quanto puo durare in tutto la lettura del feed, attese comprese. Non e
+# il timeout di una singola operazione: e il tempo oltre il quale si
+# rinuncia e si va avanti, perche un runner fermo su un feed non produce
+# niente e rischia di farsi togliere di mezzo.
+TETTO_FEED = 90.0
+
+
 def fetch_recent_videos(channel_id: str) -> list[dict]:
     """Legge il feed RSS del canale. Ritorna [{video_id, title, published}] dal più recente.
 
@@ -108,18 +115,48 @@ def fetch_recent_videos(channel_id: str) -> list[dict]:
     # Il 26/08 il feed ha risposto 404 per piu di un minuto e i tre tentativi
     # distanziati 15s si sono esauriti tutti dentro l'intoppo: la lavorazione
     # e stata saltata pur essendoci lavoro da fare. Attese piu larghe.
+    # UN TETTO SULL'OROLOGIO, perche `timeout=30` non e un tetto. Quel
+    # numero vale per OGNI operazione sul socket — la connessione, e poi
+    # ogni singola lettura — non per il totale: un server che sgocciola
+    # bytes tiene la riga aperta quanto vuole.
+    #
+    # Il 18/12 si e visto in chiaro. Primo tentativo, con timeout=30 scritto
+    # sopra:
+    #
+    #     20:22:33  📥 Stato riletto da origin/main
+    #     20:30:55  ⚠️ Feed del canale non raggiungibile (tentativo 1/4):
+    #               <urlopen error timed out>
+    #
+    # Otto minuti e ventidue secondi per il PRIMO tentativo. E dietro c'era
+    # ancora l'attesa di 20 secondi, poi un altro tentativo, poi 60, poi
+    # 120: nel caso peggiore un quarto d'ora di runner fermo su un feed.
+    # Tre corse (15/12, 18/12 due volte) sono finite «cancelled» un minuto
+    # o due dopo righe come questa.
+    #
+    # Qui il totale si misura e si rispetta: scaduto il tetto non si
+    # riprova piu, e le attese si accorciano se non ci stanno dentro. Il
+    # chiamante gia sa cosa fare con un feed vuoto — «riprovo alla
+    # prossima esecuzione» — e per i video d'archivio c'e comunque il
+    # catalogo letto da yt-dlp.
     xml_data = None
     attese = (20, 60, 120)
+    scadenza = time.monotonic() + TETTO_FEED
     for attempt in range(1, len(attese) + 2):
         try:
             with urlopen(req, timeout=30) as resp:
                 xml_data = resp.read()
             break
         except Exception as e:  # noqa: BLE001 — qualsiasi intoppo di rete
+            resta = scadenza - time.monotonic()
             print(f"  ⚠️ Feed del canale non raggiungibile "
-                  f"(tentativo {attempt}/{len(attese) + 1}): {e}")
+                  f"(tentativo {attempt}/{len(attese) + 1}): {e} "
+                  f"· restano {max(0, resta):.0f}s del tetto")
+            if resta <= 0:
+                print(f"  ⏱️ Tetto di {TETTO_FEED:.0f}s sul feed esaurito: "
+                      f"smetto di riprovare")
+                break
             if attempt <= len(attese):
-                time.sleep(attese[attempt - 1])
+                time.sleep(min(attese[attempt - 1], max(0.0, resta)))
     if xml_data is None:
         print("  ⏭️ Feed non raggiungibile: riprovo alla prossima esecuzione")
         return []
