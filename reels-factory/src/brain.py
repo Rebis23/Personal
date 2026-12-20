@@ -332,9 +332,19 @@ def piu_forti(usable: list, quante: int, *, soglia: int = FORZA_MINIMA) -> list:
     return sorted(usable, key=lambda c: c.hook_strength, reverse=True)[:quante]
 
 
-# Quanto parlato il modello puo produrre scegliendo le clip. Il numero non
-# e il problema — vedi sotto — ma vive qui perche la rete lo stampa.
-BUDGET_SCELTA = 16000
+# Quanto il modello puo produrre scegliendo le clip: il ragionamento PIU' la
+# risposta, perche il tetto li conta insieme. Alzato da 16.000 il 20/12,
+# quando stop_reason l'ha finalmente detto — il perche sta in
+# _scelta_con_rete, con i numeri.
+BUDGET_SCELTA = 24000
+
+# E il tetto piu alto va difeso dall'orologio dell'SDK, che di suo aspetta
+# 600 secondi una risposta non in streaming (misurato:
+# anthropic._constants.DEFAULT_TIMEOUT = Timeout(connect=5.0, read=600, ...)).
+# Ventiquattromila token ci mettono una volta e mezza i sedicimila di prima:
+# alzare il tetto e lasciare la sveglia dov'era vorrebbe dire scambiare un
+# guasto da JSON troncato con un guasto da timeout, cioe ripararla a caso.
+ATTESA_SCELTA = 900.0
 
 
 class NonParsabile(RuntimeError):
@@ -382,11 +392,35 @@ def _scelta_con_rete(client, *, model: str, system: str, user: str,
     tutti i tentativi cadono si rilancia l'ultimo errore, perche una corsa
     che fallisce in silenzio e peggio di una che fallisce.
 
-    Nota su cosa NON si fa: alzare BUDGET_SCELTA. Nelle corse riuscite la
-    scelta clip produce 9.776-13.149 token su 16.000, e il taglio del 17/11
-    e arrivato a 3.052 CARATTERI — un decimo del tetto. Alzare un limite che
-    non e stato raggiunto e ripararla a caso. Se stop_reason dira
-    «max_tokens», allora quel numero avra un senso e si alzera.
+    PER CINQUE SETTIMANE QUI C'ERA SCRITTO DI NON ALZARE IL TETTO. Il motivo
+    era giusto: nelle corse riuscite la scelta clip produce 9.776-13.149
+    token su 16.000, e il taglio del 17/11 e arrivato a 3.052 CARATTERI, un
+    decimo del tetto. Alzare un limite mai raggiunto e ripararla a caso, ed e
+    la cosa che Lorenzo ha chiesto di non fare. La condizione scritta qui
+    sotto era: «se stop_reason dira max_tokens, allora quel numero avra un
+    senso e si alzera».
+
+    L'HA DETTO. Corsa 436, 19/12, tre tentativi su tre, il JSON tagliato alle
+    colonne 5048, 5663, 5696, e la diagnosi:
+
+        stop_reason=max_tokens · 0 caratteri di testo · 16000 token in uscita
+        su 16000 · blocchi [thinking:0c]
+
+    Un blocco solo, di tipo `thinking`, e zero caratteri di risposta. Il tetto
+    se lo mangia il ragionamento, che su questo modello e sempre acceso e si
+    regola da solo: quando gira lungo non resta niente per la risposta e il
+    JSON si tronca a meta parola. E' la seconda misura della stessa cosa — il
+    1/12 diceva 291 caratteri per 16.000 token — e insieme spiegano tutti e
+    cinque i guasti di questo tipo.
+
+    I conti del tetto nuovo, 24.000: nelle code il ragionamento arriva almeno
+    a ~14.500 token (16.000 meno i ~1.500 di JSON uscito prima del taglio),
+    la risposta intera vale ~2.500-3.000 token (il JSON pieno, non quello
+    mozzato). 14.500 + 3.000 sta in 17.500, e 24.000 lascia 6.500 di margine
+    anche a una coda peggiore di quelle misurate. Non si tocca l'effort: il
+    ragionamento e proprio il lavoro che fa scegliere bene le clip, e tagliarlo
+    per far stare la risposta sarebbe pagare la qualita per risolvere un
+    problema di spazio.
     """
     ultimo = None
     diagnosticato = False
@@ -398,6 +432,7 @@ def _scelta_con_rete(client, *, model: str, system: str, user: str,
                 system=system,
                 messages=[{"role": "user", "content": user}],
                 output_format=ClipSelection,
+                timeout=ATTESA_SCELTA,
             )
             # LA SECONDA PORTA, ED ERA APERTA. Il 9/12 la chiamata e tornata
             # SENZA eccezione e con parsed_output a None: la rete qui sotto
@@ -463,6 +498,7 @@ def _perche_si_e_fermata(client, model: str, system: str, user: str) -> str:
             max_tokens=BUDGET_SCELTA,
             system=system,
             messages=[{"role": "user", "content": user}],
+            timeout=ATTESA_SCELTA,
         )
         conto.segna('scelta clip (diagnosi)', r.usage)
         testo = "".join(getattr(b, "text", "") for b in r.content)
@@ -560,6 +596,19 @@ def select_clips(
     # davvero. Manca solo che dica di cosa si parla.
     fuori_tema = {}
     for i, c in enumerate(usable):
+        # DUE PAROLE NON SONO UN BANNER. Il 19/12: «Sono solo», su una clip
+        # che dice che la fede non rende la vita piu facile. Non promette
+        # niente e, letto da solo, promette la cosa sbagliata. Il pavimento
+        # vero sta all'uscita di aggancio.accorcia() — da li veniva quel
+        # banner — ma anche il modello puo scriverne uno corto di suo, e
+        # questo giro e l'unico posto dove un banner suo viene guardato.
+        corto, quante_p = aggancio.troppo_corto(c.hook)
+        if corto:
+            fuori_tema[i] = (f"il banner e di {quante_p} parole: troppo poco "
+                             f"per dire di cosa si parla, e chi scorre legge "
+                             f"solo quello")
+            print(f"   🎯 hook di {quante_p} parole «{c.hook}» — troppo corto")
+            continue
         if not aggancio.nomina_argomento(c.hook, getattr(c, "argomento", "")):
             fuori_tema[i] = (f"non nomina l'argomento della clip "
                              f"(«{c.argomento}»): chi scorre non capisce di "

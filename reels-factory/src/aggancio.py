@@ -54,6 +54,28 @@ def _cliente() -> anthropic.Anthropic:
 # e il tetto oltre il quale si va a capo e si perde l'impatto.
 MAX_PAROLE = 7
 
+# E C'E' ANCHE UN PAVIMENTO. Il 19/12 e uscito il banner «Sono solo»: due
+# parole, su una clip che dice che la fede non rende la vita piu facile.
+# Letto da solo promette solitudine e non nomina niente. Veniva
+# dall'accorciatore: l'originale parlava di «...sono solo conoscenti», e il
+# taglio ha tenuto il pezzo sbagliato.
+#
+# Il numero NON e scelto su questo caso. Misurati tutti i 168 banner mai
+# prodotti: 2 parole 1 (solo questo), 3 parole 0, 4 parole 3, 5 parole 11,
+# 6 parole 34, 7 parole 102, il resto piu lunghi. Fra 2 e 4 c'e il vuoto,
+# quindi la misura da sola non sceglie fra 3 e 4: tutt'e due prendono «Sono
+# solo» e lasciano stare tutti e 168. A decidere e quello che la misura non
+# puo dire, e va detto che e un giudizio e non un dato: un banner secco di
+# tre parole — «Instagram e morto» — e il banner che vorremmo, non un
+# difetto, e a 4 sarebbe vietato per sempre. Quindi 3.
+#
+# Quello che la misura esclude davvero e il 4 al contrario, cioe tarare la
+# soglia sul caso singolo e portarla a 5 o 6 «per sicurezza»: li cadrebbero
+# «La vita e peggiorata», «Tutto nasce dal nulla» e «Zero accesso ai soldi»,
+# che sono buoni. Una soglia tarata sul caso singolo e l'errore da evitare —
+# l'ho gia fatto due volte, con la frazione di frasi corte e con RADICI_MINIME.
+MIN_PAROLE = 3
+
 
 def ricuci(testo: str) -> str:
     """Rimette insieme le elisioni spezzate da Whisper.
@@ -107,6 +129,20 @@ def ha_muro(pezzo: str) -> bool:
 
 def quante(testo: str) -> int:
     return len(parole(testo))
+
+
+def troppo_corto(testo: str, min_parole: int = MIN_PAROLE) -> tuple[bool, int]:
+    """(e troppo corto?, quante parole ha).
+
+    Torna anche il numero, come radicato(), cosi chi chiama puo scriverlo nel
+    log: «2 parole» si legge, «troppo corto» no.
+
+    Il verdetto sta a parte e non si deduce dal numero perche zero parole
+    vorrebbe dire «lungo abbastanza» a chiunque scriva `if corto:` — un
+    banner vuoto e il caso piu corto di tutti, non il piu lungo.
+    """
+    n = quante(testo)
+    return n < min_parole, n
 
 
 # Parole troppo comuni per dire qualcosa sull'argomento: se l'unica cosa in
@@ -739,6 +775,24 @@ def accorcia(hooks: dict[int, str], *, model: str,
         if tratto:
             print(f"      ✂️ Tagliato a mano sui due punti: «{tratto}»")
             buoni[i] = tratto
+    # E IL PAVIMENTO SI CONTROLLA QUI, DOPO TUTTE E TRE LE STRADE. I controlli
+    # sul banner (nomina l'argomento, radicato nel parlato, numeri non
+    # inventati) girano in brain.py PRIMA di questa funzione, e questa
+    # funzione riscrive il banner dopo: qualunque cosa esca di qui non viene
+    # piu guardata da nessuno. E' lo stesso difetto del cold open, che era
+    # sfuggito a sei regole perche veniva montato per ultimo — un vincolo
+    # controllato prima che qualcosa venga rifatto non e un vincolo.
+    #
+    # Quindi il pavimento sta all'uscita, e copre tutte e tre le strade: il
+    # frammento del modello, il tratto scelto e il taglio a mano. Chi cade
+    # non lascia un banner corto: lascia il banner lungo, che e brutto ma
+    # dice di cosa si parla.
+    for i in list(buoni):
+        corto, n = troppo_corto(buoni[i])
+        if corto:
+            print(f"      ⚠️ Frammento di {n} parole, troppo corto per dire "
+                  f"qualcosa, scartato: «{buoni[i]}»")
+            del buoni[i]
     ancora_lunghi = [i for i in lunghi if i not in buoni]
     if ancora_lunghi:
         print(f"      ⚠️ {len(ancora_lunghi)} agganci restano lunghi: non c'e "

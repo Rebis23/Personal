@@ -236,15 +236,34 @@ except Exception:                                         # noqa: BLE001
     pass
 check(f"tre cadute, una diagnosi sola ({c.diagnosi})", c.diagnosi == 1)
 
-print("\n— il tetto NON e stato alzato —")
-# Nelle corse riuscite la scelta clip esce a 9.776, 10.294, 11.390, 11.589
-# e 13.149 token su 16.000. Il taglio del 17/11 e arrivato a 3.052
-# CARATTERI: un decimo del tetto. Alzare un limite mai raggiunto e
-# ripararla a caso, ed e la cosa che Lorenzo ha chiesto di non fare.
-check(f"resta 16000 ({B.BUDGET_SCELTA})", B.BUDGET_SCELTA == 16000)
+print("\n— il tetto e stato alzato, e solo perche la misura l'ha chiesto —")
+# QUESTA SEZIONE SI CHIAMAVA «il tetto NON e stato alzato» e pretendeva
+# 16000. La condizione che aveva scritto da sola era: «se stop_reason dira
+# max_tokens, allora quel numero avra un senso e si alzera». Il 19/12 l'ha
+# detto, sulla corsa 436:
+#
+#     stop_reason=max_tokens · 0 caratteri di testo · 16000 token in uscita
+#     su 16000 · blocchi [thinking:0c]
+#
+# Un blocco solo, di tipo thinking, e zero caratteri di risposta. Quindi non
+# si alza a caso: si alza perche il tetto e stato raggiunto, e da chi.
+check(f"alzato a 24000 ({B.BUDGET_SCELTA})", B.BUDGET_SCELTA == 24000)
 rete = inspect.getsource(B._scelta_con_rete)
-check("e il perche sta scritto accanto, coi numeri",
-      "3.052" in rete and "ripararla a caso" in rete)
+check("e i numeri delle corse riuscite restano scritti",
+      "9.776-13.149" in rete and "3.052" in rete)
+check("e c'e scritto cosa l'ha mangiato, non solo che era pieno",
+      "thinking:0c" in rete and "max_tokens" in rete)
+check("e resta scritto che alzare un limite mai raggiunto e ripararla a caso",
+      "ripararla a caso" in rete)
+# Il tetto piu alto senza sveglia piu lunga non e una riparazione: a 600
+# secondi (il valore di fabbrica dell'SDK) 24.000 token rischiano di non
+# starci, e il guasto da JSON troncato diventerebbe un guasto da timeout.
+check(f"e la sveglia e piu lunga dei 600s di fabbrica ({B.ATTESA_SCELTA})",
+      B.ATTESA_SCELTA > 600)
+check("e arriva davvero alla chiamata con lo schema",
+      "timeout=ATTESA_SCELTA" in rete)
+check("e anche alla diagnosi",
+      "timeout=ATTESA_SCELTA" in inspect.getsource(B._perche_si_e_fermata))
 
 print("\n— la rete e davvero sulla strada principale —")
 sorgente = inspect.getsource(B.select_clips)

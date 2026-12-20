@@ -244,7 +244,12 @@ check("bocciata sul parlato e riscritta bene: esce col banner nuovo",
       [c.hook for c in fuori] == [BUONA, "Quale personalità lasciar morire"])
 
 print("\n— una clip che nessuno boccia passa liscia —")
-clips = [FintaClip(0, BUONA, "il lavoro"), FintaClip(100, "Altra buona", "x")]
+# «Altra buona» erano due parole, e dal 20/12 un banner sotto le tre parole
+# viene bocciato da solo (aggancio.MIN_PAROLE, vedi prove/pavimento.py):
+# questa prova e cascata subito, che e esattamente il suo mestiere. Il
+# segnaposto si allunga, la prova resta quella che era.
+clips = [FintaClip(0, BUONA, "il lavoro"),
+         FintaClip(100, "Un'altra che regge", "x")]
 fuori, _ = gira(clips, freddo={0: (True, "ok"), 1: (True, "ok")},
                 tema_ok={}, riscritture={}, ricontrollo={})
 check("non si tocca niente quando non c'e niente da togliere", len(fuori) == 2)

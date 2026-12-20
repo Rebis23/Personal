@@ -1,0 +1,148 @@
+"""Un banner di due parole non e un banner.
+
+Il 19/12 la clip u9w0gYmuYIY-3 e uscita con questo banner:
+
+    «Sono solo»
+
+La clip dice che la fede non rende la vita piu facile. «Sono solo» non lo
+dice, e letto da solo promette un'altra cosa — la solitudine — che nella
+clip non c'e. Nel log si vede da dove viene: l'aggancio originale parlava
+di «...sono solo conoscenti» e l'accorciatore ha tenuto il pezzo sbagliato.
+
+DOVE STAVA IL BUCO. I tre controlli sul banner (nomina l'argomento,
+radicato nel parlato, numeri non inventati) girano in brain.py PRIMA che
+aggancio.accorcia() riscriva il banner. Quello che esce dall'accorciatore
+non viene piu guardato da nessuno: e lo stesso difetto del cold open, che
+era sfuggito a sei regole perche veniva montato per ultimo. Un vincolo
+controllato prima che qualcosa venga rifatto non e un vincolo.
+
+IL NUMERO NON E' TARATO SU QUESTO CASO. Misurati tutti i 168 banner mai
+prodotti:
+
+    2 parole      1   (solo «Sono solo»)
+    3 parole      0
+    4 parole      3   («La vita e peggiorata», «Tutto nasce dal nulla»,
+                       «Zero accesso ai soldi»)
+    5 parole     11
+    6 parole     34
+    7 parole    102
+    piu lunghi   17
+
+Fra 2 e 4 c'e il vuoto, e di banner da 3 parole non ne e mai uscito uno:
+quindi la misura da sola NON sceglie fra 3 e 4 — tutt'e due prendono «Sono
+solo» e lasciano stare tutti e 168. A decidere e un giudizio, e va detto
+che e un giudizio: un banner secco di tre parole, «Instagram e morto», e
+quello che vorremmo, e a 4 sarebbe vietato per sempre.
+
+Quello che la misura esclude e la soglia tarata sul caso singolo, portata a
+5 o 6 «per sicurezza»: li cadrebbero i tre banner da 4 parole, che sono
+buoni. Quell'errore l'ho gia fatto due volte, con la frazione di frasi
+corte e con RADICI_MINIME.
+
+    python prove/pavimento.py
+"""
+import inspect
+import sys
+import types
+from pathlib import Path
+
+RADICE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RADICE))
+if "anthropic" not in sys.modules:
+    finto = types.ModuleType("anthropic")
+    finto.Anthropic = object
+    sys.modules["anthropic"] = finto
+from src import aggancio as A
+
+ok = rotti = 0
+
+
+def check(nome, cond):
+    global ok, rotti
+    if cond:
+        print(f"  ok   {nome}")
+        ok += 1
+    else:
+        print(f"  ROTTO {nome}")
+        rotti += 1
+
+
+print("— il caso del 19/12 —")
+check("«Sono solo» non passa", A.troppo_corto("Sono solo") == (True, 2))
+check("l'originale da cui veniva andava bene",
+      A.troppo_corto("Sono solo conoscenti, non amici") == (False, 5))
+
+print("\n— i banner corti che devono continuare a passare —")
+# I tre da 4 parole che esistono davvero, misurati sui 168.
+for buono in ("La vita è peggiorata", "Tutto nasce dal nulla",
+              "Zero accesso ai soldi"):
+    check(f"«{buono}» passa ({A.quante(buono)} parole)",
+          A.troppo_corto(buono) == (False, 4))
+# E il caso che fa scegliere 3 invece di 4: un banner secco di tre parole e
+# esattamente quello che vorremmo, non un difetto.
+check("«Instagram è morto» passa",
+      A.troppo_corto("Instagram è morto") == (False, 3))
+check("e anche «Le views non pagano»",
+      A.troppo_corto("Le views non pagano") == (False, 4))
+
+print("\n— il pavimento e dove serve: 3 —")
+check("il minimo e 3", A.MIN_PAROLE == 3)
+check("a 2 «Sono solo» passerebbe: il pavimento serve proprio li",
+      A.troppo_corto("Sono solo", min_parole=2)[0] is False)
+# FRA 3 E 4 LA MISURA NON SCEGLIE, e il commento lo dice invece di fingere.
+# Tutt'e due prendono «Sono solo» e lasciano stare tutti e 168 i banner mai
+# prodotti, perche di banner da 3 parole non ne e mai uscito uno. A decidere
+# e un giudizio: un «Instagram è morto» lo vogliamo, e a 4 sarebbe vietato.
+check("anche 4 prenderebbe «Sono solo»",
+      A.troppo_corto("Sono solo", min_parole=4)[0] is True)
+check("ma a 4 cadrebbe «Instagram è morto», che e il banner che vorremmo",
+      A.troppo_corto("Instagram è morto", min_parole=4)[0] is True)
+check("e a 5 cadrebbero i tre da 4 parole che sono usciti davvero",
+      all(A.troppo_corto(b, min_parole=5)[0] for b in
+          ("La vita è peggiorata", "Tutto nasce dal nulla",
+           "Zero accesso ai soldi")))
+check("e la misura dei 168 sta scritta accanto al numero",
+      "168" in inspect.getsource(A) and "7 parole 102" in inspect.getsource(A))
+check("e c'e scritto che fra 3 e 4 e un giudizio, non un dato",
+      "e un giudizio e non un dato" in inspect.getsource(A))
+
+print("\n— una parola sola, e il vuoto —")
+check("una parola non passa", A.troppo_corto("Basta") == (True, 1))
+# IL CASO CHE UN INT DA SOLO SBAGLIEREBBE: zero parole. Con un solo numero
+# come verdetto, 0 e falso e un banner vuoto passerebbe come «lungo
+# abbastanza» — il caso piu corto di tutti scambiato per il piu lungo.
+check("il vuoto e bocciato, non promosso", A.troppo_corto("") == (True, 0))
+check("e anche i soli spazi", A.troppo_corto("   ") == (True, 0))
+check("e la sola punteggiatura, che parole non ne ha",
+      A.troppo_corto("...") == (True, 0))
+
+print("\n— e il controllo e DOPO l'accorciatore, non prima —")
+sorgente = inspect.getsource(A.accorcia)
+check("accorcia filtra i frammenti troppo corti",
+      "troppo_corto(buoni[i])" in sorgente)
+check("e lo fa dopo tutte e tre le strade (modello, tratto scelto, taglio "
+      "a mano)",
+      sorgente.index("troppo_corto(buoni[i])") > sorgente.index("spezza(intero"))
+check("chi cade non lascia un banner corto: lascia il banner lungo",
+      "del buoni[i]" in sorgente)
+check("e il conto di quelli ancora lunghi si fa dopo lo scarto",
+      sorgente.index("ancora_lunghi =") > sorgente.index("del buoni[i]"))
+check("e il perche sta scritto accanto, col cold open",
+      "cold open" in sorgente and "non e un vincolo" in sorgente)
+
+print("\n— e anche sul banner scritto dal modello —")
+import src.brain as B                                        # noqa: E402
+cervello = inspect.getsource(B.select_clips)
+check("brain controlla la lunghezza minima",
+      "aggancio.troppo_corto(c.hook)" in cervello)
+check("ed e il primo dei controlli del giro, perche non serve la finestra",
+      cervello.index("troppo_corto(c.hook)")
+      < cervello.index("nomina_argomento(c.hook"))
+check("un banner corto va a riscrittura come gli altri bocciati",
+      'fuori_tema[i] = (f"il banner e di {quante_p} parole' in cervello)
+check("e chiude col suo continue, cosi non si prende il motivo del "
+      "controllo dopo",
+      "troppo corto\")\n            continue" in cervello)
+
+print(f"\n{ok} verdi, {rotti} rotti")
+sys.exit(1 if rotti else 0)
