@@ -4,7 +4,7 @@
 
 > Estratto automaticamente da **70 video brevi italiani** di
 > 25 canali diversi, che hanno superato di almeno 3 volte la mediana
-> del proprio canale (scarto mediano: 6.3x). Raccolti nell'arco di 108 giorni.
+> del proprio canale (scarto mediano: 6.3x). Raccolti nell'arco di 114 giorni.
 > Filoni cercati: mentalita vincente, psicologia comportamento umano, abitudini disciplina risultati, crescita personale verita scomode, perche non ottieni risultati, come cambiare mentalita imprenditore, psicologia soldi e successo, smettere di procrastinare disciplina.
 >
 > Sono SCHEMI, non esempi da copiare. Il prompt di selezione legge questo
@@ -12,25 +12,7 @@
 
 ---
 
-# Schemi di costruzione nei titoli ad alto scarto — crescita personale / mentalità (IT)
 
-**Base dati:** 70 video, 25 canali. Scarto da 3.0 a 434.9 (mediana del campione ≈ 6.4). I primi dieci stanno tutti sopra 74 e provengono da soli **4 canali** su 25.
-
----
-
-## 1. Schemi di aggancio
-
-### A. Numero in cifra + sostantivo-promessa + tema astratto
-**Come si riconosce:** cifra all'inizio (o quasi) + parola-contenitore (`verità`, `regole`, `frasi`, `cose`, `lezione n.`) + un tema emotivo astratto al singolare (forza, carattere, solitudine, folla).
-**Perché funziona:** promette un contenuto finito e contabile (so quanto dura, so cosa ottengo) e al tempo stesso un tema identitario. È l'unico schema che compare nella top 10 **e** in fondo alla classifica: regge su canali diversissimi.
-**Esempi:** "10 frasi sulla forza" — scarto **103.9** (Il Motivatore Mascherato); "Seneca a Lucilio: 3 regole contro la folla" — scarto **6.8** (Stoic Meridian).
-**Diffusione:** 9 video, 5 canali (Il Motivatore Mascherato, Stoic Meridian, EfficaceMente, Giorgia Dalla Valle, Corsi.it-adiacenti). Scarti: 103.9 / 84.4 / 51.1 / 46.7 / 6.8 / 5.8 / 5.3 / 4.3 / 3.6. La parola-contenitore più forte è **`verità`** (84.4, 51.1), più di `regole` (46.7, 6.8, 5.8).
-
-### B. L'informazione sottratta: "non te lo dicono / nessuno lo spiega / è occulto"
-**Come si riconosce:** il titolo non promette un contenuto, promette *l'accesso* a un contenuto che qualcuno sta trattenendo. Marcatori: `non dette`, `NON vogliono farti sapere`, `nessuno può spiegare`, `che la Storia ha dimenticato`, `occulta`, `subdolo`, `scam`, `così ti fanno…`.
-**Perché funziona:** sposta il video da informazione a rivelazione, e assegna allo spettatore il ruolo di chi sta per sapere qualcosa prima degli altri.
-**Esempi:** "12 regole non dette" — scarto **46.7** (Il Motivatore Mascherato); "Quello che NON vogliono farti sapere sull'Egitto antico" — scarto **23.2** (Imprenditor Tips).
-**Diffusione:** 8 video, 6 canali (Il Motivatore Mascherato, Imprenditor Tips, Pillole Mentali, Creatori di Destini, Leonardo Leone, Antonio Quaglietta).
 
 ---
 
