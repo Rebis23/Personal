@@ -138,22 +138,41 @@ def fetch_recent_videos(channel_id: str) -> list[dict]:
     # chiamante gia sa cosa fare con un feed vuoto — «riprovo alla
     # prossima esecuzione» — e per i video d'archivio c'e comunque il
     # catalogo letto da yt-dlp.
+    # E IL TETTO GOVERNA I TENTATIVI, NON LA SINGOLA LETTURA: questo va detto
+    # qui e va detto nel log, perche il 20/12 la riga «Tetto di 90s esaurito»
+    # e comparsa dopo OTTO MINUTI (23:10:38 → 23:18:38), e letta da sola
+    # sembrava dire il contrario. Un messaggio che fa sembrare rispettato un
+    # limite che non lo e, e un indizio falso — la stessa lezione della frase
+    # tagliata a 46 caratteri in aggancio.py e dello stderr tagliato a
+    # caratteri qui sotto (la prova lo cerca come testo: scriverlo in codice,
+    # anche solo dentro un commento, fa cadere prove/rete_yt.py, ed e giusto
+    # cosi).
+    #
+    # Il tempo del tentativo si misura e si stampa, cosi la riga dice la
+    # verita: un tentativo solo che mangia tutto il tetto si vede, e si vede
+    # che il tetto non ha potuto interromperlo. Per interromperlo davvero
+    # servirebbe abbandonare la lettura da fuori (un thread e una scadenza
+    # vera): non si fa oggi, si misura e basta.
     xml_data = None
     attese = (20, 60, 120)
     scadenza = time.monotonic() + TETTO_FEED
     for attempt in range(1, len(attese) + 2):
+        partito = time.monotonic()
         try:
             with urlopen(req, timeout=30) as resp:
                 xml_data = resp.read()
             break
         except Exception as e:  # noqa: BLE001 — qualsiasi intoppo di rete
+            durata = time.monotonic() - partito
             resta = scadenza - time.monotonic()
             print(f"  ⚠️ Feed del canale non raggiungibile "
                   f"(tentativo {attempt}/{len(attese) + 1}): {e} "
+                  f"· il tentativo e durato {durata:.0f}s "
                   f"· restano {max(0, resta):.0f}s del tetto")
             if resta <= 0:
-                print(f"  ⏱️ Tetto di {TETTO_FEED:.0f}s sul feed esaurito: "
-                      f"smetto di riprovare")
+                print(f"  ⏱️ Tetto di {TETTO_FEED:.0f}s sui TENTATIVI "
+                      f"esaurito: smetto di riprovare (il tetto non "
+                      f"interrompe una lettura gia partita)")
                 break
             if attempt <= len(attese):
                 time.sleep(min(attese[attempt - 1], max(0.0, resta)))

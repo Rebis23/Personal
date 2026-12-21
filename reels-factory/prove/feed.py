@@ -101,5 +101,20 @@ check("il messaggio dice quanto resta, se no non si capisce perche smette",
 check("e l'attesa non puo sforare il tetto",
       "min(attese[attempt - 1], max(0.0, resta))" in sorgente)
 
+print("\n— e il messaggio non fa credere piu di quello che il tetto fa —")
+# Il 20/12 la riga «Tetto di 90s sul feed esaurito» e comparsa alle 23:18:38
+# per una lettura cominciata alle 23:10:38: otto minuti. Il tetto governa i
+# TENTATIVI, non la lettura gia partita — `timeout=30` vale per ogni
+# operazione sul socket, non per il totale — e finche e cosi il log deve
+# dirlo, se no quella riga e un indizio falso come tutti gli altri.
+check("il tentativo si cronometra e si stampa",
+      "il tentativo e durato {durata:.0f}s" in sorgente
+      and "partito = time.monotonic()" in sorgente)
+check("e la riga dice che il tetto e sui tentativi",
+      "sui TENTATIVI" in sorgente
+      and "interrompe una lettura gia partita" in sorgente)
+check("e sta scritto che per interromperla davvero servirebbe altro",
+      "abbandonare la lettura da fuori" in sorgente)
+
 print(f"\n{ok} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)
