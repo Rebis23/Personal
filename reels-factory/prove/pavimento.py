@@ -130,8 +130,54 @@ check("e il conto di quelli ancora lunghi si fa dopo lo scarto",
 check("e il perche sta scritto accanto, col cold open",
       "cold open" in sorgente and "non e un vincolo" in sorgente)
 
-print("\n— e anche sul banner scritto dal modello —")
 import src.brain as B                                        # noqa: E402
+
+print("\n— la «e» isolata: una spia, non una regola —")
+# Il 19 e il 20/12 due banner sono usciti con l'accento caduto: «Cura di te
+# stesso e una truffa» e «Attacca i guru e peggio dei guru». Tutti e due, a
+# schermo, si leggono come un elenco. Misurati i 172 banner mai prodotti: con
+# una «e» isolata ce ne sono 12, e DIECI sono congiunzioni giuste. Una regola
+# che bocciasse la «e» isolata ne rovinerebbe dieci per prenderne due, quindi
+# qui si misura che la spia resti una spia.
+check("vede «Cura di te stesso e una truffa»",
+      A.e_isolata("Cura di te stesso e una truffa"))
+check("e «Attacca i guru e peggio dei guru»",
+      A.e_isolata("Attacca i guru e peggio dei guru"))
+# I DIECI CHE DEVONO CONTINUARE A USCIRE. La spia li nomina — e giusto cosi,
+# e quello il suo mestiere — ma nessuno di loro deve essere bocciato.
+BUONI_CON_E = [
+    "Cos'è un archetipo? Guarda Gandalf e Yoda",
+    "Van Gogh e Steve Jobs",
+    "Ho 22 anni e voglio 4 figli",
+    "Tre ore di scrolling e zero ricordi",
+    "Blackout e io ero felice",
+    "Scelse il piacere e diventò un asino",
+    "Sai raccontarti? Berlusconi e Trump sì",
+    "Ho 21 anni e zero appuntamenti",
+]
+check(f"la spia nomina anche i {len(BUONI_CON_E)} banner giusti, ed e giusto cosi",
+      all(A.e_isolata(b) for b in BUONI_CON_E))
+check("ma nessuno di loro e troppo corto",
+      not any(A.troppo_corto(b)[0] for b in BUONI_CON_E))
+# E non deve accendersi dove la «e» non e isolata.
+check("non si accende su «è» accentata",
+      not A.e_isolata("Cura di te stesso è una truffa"))
+check("ne dentro una parola («bene», «perché»)",
+      not A.e_isolata("Stare bene non basta perché serve altro"))
+check("ne su «ed»", not A.e_isolata("Gandalf ed Yoda"))
+
+cervello_tutto = inspect.getsource(B)
+check("il cervello accende la spia dopo l'accorciatore, sul banner definitivo",
+      cervello_tutto.index("aggancio.e_isolata(c.hook)")
+      > cervello_tutto.index("corti = aggancio.accorcia("))
+check("e NON la usa per bocciare: non finisce in fuori_tema",
+      "e_isolata" in cervello_tutto
+      and "fuori_tema[i] = (f\"il banner ha una «e»" not in cervello_tutto)
+check("e al modello e stato detto di scrivere gli accenti",
+      "GLI ACCENTI SI SCRIVONO" in cervello_tutto
+      and "gli accenti al loro posto" in cervello_tutto)
+
+print("\n— e anche sul banner scritto dal modello —")
 cervello = inspect.getsource(B.select_clips)
 check("brain controlla la lunghezza minima",
       "aggancio.troppo_corto(c.hook)" in cervello)

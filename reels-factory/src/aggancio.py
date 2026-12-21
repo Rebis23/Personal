@@ -131,6 +131,45 @@ def quante(testo: str) -> int:
     return len(parole(testo))
 
 
+# Una «e» da sola nel banner: a volte e la congiunzione e va benissimo, a
+# volte e una «è» a cui e caduto l'accento, e allora a schermo la frase
+# diventa un elenco. Non si puo decidere qui quale delle due sia — vedi
+# e_isolata() — ma si puo dirlo nel log.
+_E_SOLA = re.compile(r"(?<![\w'àèéìòùÀÈÉÌÒÙ])e(?![\w'àèéìòùÀÈÉÌÒÙ])",
+                     re.IGNORECASE)
+
+
+def e_isolata(testo: str) -> bool:
+    """C'e una «e» senza accento, isolata, dentro il banner?
+
+    SERVE SOLO AD AVVISARE, NON A BOCCIARE, e la misura dice perche. Il 19 e
+    il 20/12 sono usciti due banner con l'accento caduto — «Cura di te stesso
+    e una truffa» e «Attacca i guru e peggio dei guru» — e tutti e due a
+    schermo si leggono come un elenco invece che come la frase che il video
+    dice. Il banner e cotto dentro il video: dopo non si corregge piu.
+
+    Ma su tutti i 172 banner mai prodotti, quelli con una «e» isolata sono 12,
+    e DIECI sono congiunzioni giuste: «Cos'e un archetipo? Guarda Gandalf e
+    Yoda», «Van Gogh e Steve Jobs», «Ho 22 anni e voglio 4 figli», «Tre ore di
+    scrolling e zero ricordi», «Blackout e io ero felice», «Scelse il piacere
+    e diventò un asino», «Sai raccontarti? Berlusconi e Trump sì», «Ho 21 anni
+    e zero appuntamenti», e due frasi lunghe. Due su dodici: una regola che
+    bocciasse la «e» isolata ne rovinerebbe dieci per prenderne due.
+
+    E nemmeno il parlato decide. Per «e una truffa» il parlato ha sia «è una
+    truffa» sia «e una poi non mi soddisfa»; per «e peggio dei guru» non ha ne
+    l'una ne l'altra, perche il banner parafrasa («loro di solito sono i
+    peggiori»). Distinguere congiunzione e copula vuole la grammatica, non il
+    confronto con l'audio.
+
+    Quindi: il modello riceve l'istruzione di scrivere gli accenti (sta nella
+    descrizione del campo hook e in RISCRITTURA), e questa funzione accende una
+    spia nel log perche la mattina si guardi. Una spia che dice la verita vale
+    piu di una regola che sbaglia dieci volte su dodici.
+    """
+    return bool(_E_SOLA.search(testo))
+
+
 def troppo_corto(testo: str, min_parole: int = MIN_PAROLE) -> tuple[bool, int]:
     """(e troppo corto?, quante parole ha).
 

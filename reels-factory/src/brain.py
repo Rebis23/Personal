@@ -59,7 +59,12 @@ class ClipPick(BaseModel):
         "scomoda che nessuno dice. Riprendi le parole che si sentono davvero "
         "nella clip, ripulite: chi legge il banner e poi ascolta deve "
         "riconoscere la stessa frase. Mai un titolo descrittivo, mai un indice "
-        "di cio che si dira."
+        "di cio che si dira. "
+        "GLI ACCENTI SI SCRIVONO: «è» e il verbo e l'accento ci va, «e» senza "
+        "accento vuol dire soltanto «and». Il banner finisce cotto dentro il "
+        "video e non si corregge piu: «Cura di te stesso e una truffa» a "
+        "schermo si legge come due cose messe in fila, non come la frase che "
+        "il video dice davvero."
     ))
     hook_pattern: str = Field(description=(
         "Quale schema della libreria hai usato per l'hook (es. 'affermazione "
@@ -771,6 +776,18 @@ def select_clips(
               f"{aggancio.quante(breve)} parole) → «{breve}»")
         picked[i].hook = breve
 
+    # LA SPIA DELL'ACCENTO, e qui perche questo e il banner definitivo: dopo
+    # accorcia() non lo tocca piu nessuno, e da qui va a cuocere dentro il
+    # video. Avvisa e basta: su 172 banner, dieci «e» isolate su dodici erano
+    # congiunzioni giuste (Gandalf e Yoda, Van Gogh e Steve Jobs, Blackout e
+    # io ero felice), quindi una regola che le bocciasse farebbe piu danni del
+    # difetto. Il perche completo sta in aggancio.e_isolata().
+    for c in picked:
+        if aggancio.e_isolata(c.hook):
+            print(f"   🔤 banner con una «e» isolata «{c.hook}» — se e un «è» "
+                  f"a cui e caduto l'accento, a schermo diventa un elenco: "
+                  f"da guardare a mano")
+
     for c in picked:
         print(f"      hook {c.hook_strength}/10 [{c.hook_pattern}] «{c.hook}»")
     if len(strong) < len(usable):
@@ -860,7 +877,11 @@ cliente, delle bollette, un numero) invece di un concetto astratto;
 per scontata;
 - restare fedele a cio che viene detto davvero nella clip. Non promettere \
 qualcosa che il video non mantiene: se il passaggio non permette un hook \
-concreto, scrivi SALTA e basta.
+concreto, scrivi SALTA e basta;
+- avere gli accenti al loro posto. «è» e il verbo e l'accento ci va, «e» \
+senza accento vuol dire soltanto «and»: «Attacca i guru e peggio dei guru» a \
+schermo si legge come un elenco invece che come una frase, e il banner finisce \
+cotto nel video, dove non si corregge piu.
 
 Le forme misurate su 24 Reel e TikTok italiani che hanno sfondato — il \
 numero e quante volte hanno battuto la media del loro creatore:
