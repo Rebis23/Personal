@@ -570,6 +570,18 @@
         "bNvEM6vxu9A-3",
         "bNvEM6vxu9A-5"
       ]
+    },
+    {
+      "video_id": "B5qaAvZuTe4",
+      "title": "Why You're NOT Finding Your True PASSION",
+      "status": "done",
+      "processed_at": "2026-12-22T14:08:13Z",
+      "clips": [
+        "B5qaAvZuTe4-1",
+        "B5qaAvZuTe4-2",
+        "B5qaAvZuTe4-3",
+        "B5qaAvZuTe4-4"
+      ]
     }
   ],
   "queue": [
@@ -598,6 +610,58 @@
       "testo": "Il tempo è l'asset più prezioso. Siete mega miliardari. Semplicemente perché avete tanto tempo davanti a voi. Quindi... Bello. Bisogna rendersi conto di questo grandissimo vantaggio. Il tempo è l'asset più prezioso. Ancora più prezioso della libertà. Quindi siete... Prendete coscienza di quanto siete ricchi. Semplicemente per il fatto che siete giovani.",
       "inizio": 2959.6,
       "fine": 2986.2
+    },
+    {
+      "clip_id": "B5qaAvZuTe4-1",
+      "video_id": "B5qaAvZuTe4",
+      "video_title": "Why You're NOT Finding Your True PASSION",
+      "hook": "La bugia più grande",
+      "r2_key": "reels/B5qaAvZuTe4/B5qaAvZuTe4-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/B5qaAvZuTe4/B5qaAvZuTe4-1.mp4",
+      "caption": "Se ami il lavoro che fai non lavorerai un giorno della tua vita? Falso.\nQualsiasi passione trasformata in lavoro ha una parte che odi: le fatture, le tasse, la burocrazia.\nChi ti vende il contrario ti sta vendendo qualcosa.\n\n#crescitapersonale #passione #lavoro #consapevolezza #motivazione #carriera\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-22T14:01:11Z",
+      "testo": "Giusto? No. Io stesso in primis seguivo queste persone online che dicevano, no, ma quando tu hai una passione hai un superpotere, perché se tu ami il lavoro che fai, non lavorerai un giorno della tua vita, queste famose frasi. Giusto? No. Assolutamente sbagliato. Non c'è niente di più lontano dalla realtà. Perché logicamente, qualsiasi cosa tu faccia, se la trasformi in un lavoro, quindi se non rimane solo una passione, avrà degli aspetti che ami e degli aspetti che odi.",
+      "inizio": 111.8,
+      "fine": 139.1
+    },
+    {
+      "clip_id": "B5qaAvZuTe4-2",
+      "video_id": "B5qaAvZuTe4",
+      "video_title": "Why You're NOT Finding Your True PASSION",
+      "hook": "Ho mollato 40 dipendenti e sono crollato",
+      "r2_key": "reels/B5qaAvZuTe4/B5qaAvZuTe4-2.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/B5qaAvZuTe4/B5qaAvZuTe4-2.mp4",
+      "caption": "Ho lasciato il ruolo da CEO di un'azienda da 40 persone che avevo cresciuto io.\nE invece della libertà è arrivata una crisi di identità: senza quel ruolo non sapevo più chi fossi.\nLo status ti dà sicurezza finché non crolla.\n\n#identità #consapevolezza #crescitapersonale #lavoro #imprenditoria #sceltedivita\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-22T14:03:30Z",
+      "testo": "Quando ho mollato il mio ruolo da CEO di un'azienda da 40 persone per cercare la mia passione, questa era un'azienda che avevo cresciuto, ho iniziato ad avere una sorta di crisi di identità. Ho iniziato a non capire chi fossi davvero. E questo è stato un passaggio fondamentale, quindi ascolta bene perché potrebbe davvero tornarti utile. Lì è stato il momento in cui ho iniziato a mettere in dubbio tutte le cose che sapevo di me in generale. Quello status da CEO, quel ruolo, quei soldi, mi piacevano molto, mi facevano stare bene, mi davano sicurezza. E quando tutto questo è crollato, io ho iniziato a non capire più, ad non avere più delle basi solide.",
+      "inizio": 205.1,
+      "fine": 237.8
+    },
+    {
+      "clip_id": "B5qaAvZuTe4-3",
+      "video_id": "B5qaAvZuTe4",
+      "video_title": "Why You're NOT Finding Your True PASSION",
+      "hook": "Ho rifatto il test delle 16 personalità",
+      "r2_key": "reels/B5qaAvZuTe4/B5qaAvZuTe4-3.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/B5qaAvZuTe4/B5qaAvZuTe4-3.mp4",
+      "caption": "Ho rifatto il test delle 16 personalità a distanza di anni. Sembravano due persone diverse.\nNon una somiglianza: zero in comune.\nNon trovi la tua passione perché stai inseguendo chi vorresti essere, non chi sei.\n\n#personalità #consapevolezza #crescitapersonale #identità #introspezione #psicologia\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-22T14:05:55Z",
+      "testo": "Il momento in cui sono rimasto più di stucco è stato quando ho rifatto per la seconda volta il test delle 16 personalità, è un test che trovi online, ti lascio il link in descrizione se mi ricordo. E confrontando il primo risultato che avevo ottenuto, anni prima, la prima volta che l'avevo fatto, con il risultato che avevo ottenuto in quel momento, sembrava di guardare due persone completamente diverse. Non avevano nulla, nulla in comune. Il risultato era completamente diverso, le risposte che avevo dato erano completamente diverse. E questa è la seconda grande lezione che io ho imparato. Non riesci a trovare la tua passione perché non stai essendo te stesso,",
+      "inizio": 331.5,
+      "fine": 364.8
+    },
+    {
+      "clip_id": "B5qaAvZuTe4-4",
+      "video_id": "B5qaAvZuTe4",
+      "video_title": "Why You're NOT Finding Your True PASSION",
+      "hook": "La tua passione non sono i videogiochi",
+      "r2_key": "reels/B5qaAvZuTe4/B5qaAvZuTe4-4.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/B5qaAvZuTe4/B5qaAvZuTe4-4.mp4",
+      "caption": "Quasi tutti pensano che la passione sia una cosa sola: i fumetti, i videogiochi, la pittura.\nNon è così. Quella è la superficie.\nTi piacciono i videogiochi o ti piace creare un mondo tuo? La differenza cambia tutta la tua carriera.\n\n#passione #consapevolezza #crescitapersonale #carriera #introspezione #talento\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-22T14:08:13Z",
+      "testo": "La maggior parte delle persone pensa che la passione sia un qualcosa di specifico, tangibile, verticale, una singola cosa, i fumetti, i videogiochi, una sola cosa. Ma la passione non è un qualcosa di tangibile, non è un qualcosa che si può riassumere con una parola, la pittura, il design, l'architettura, no. La passione è un qualcosa di molto più complesso e molto più profondo. In realtà la passione è un qualcosa di complesso, di difficile da definire. Io so perfettamente qual è la mia passione, ma faccio fatica a spiegarlo agli altri in poche parole, perché è un livello molto più profondo che poi scaturisce in queste passioni verticali.",
+      "inizio": 517.9,
+      "fine": 551.1
     }
   ],
   "published": [
@@ -1820,7 +1884,8 @@
     "sFlJqjLrits",
     "u9w0gYmuYIY",
     "JK7jV86HvRU",
-    "bNvEM6vxu9A"
+    "bNvEM6vxu9A",
+    "B5qaAvZuTe4"
   ],
   "sospese": [
     {
@@ -2144,7 +2209,7 @@
       "motivo": "due difetti misurati e una cosa che decidi tu. (1) La clip finisce a meta frase, su «...che ci consente di non essere annientati,» — finisce su una virgola. La causa e misurata ed e la stessa del 19/12: il video ha 284 secondi di fila senza un segno di punteggiatura (il massimo tollerato e 40), quindi per il taglio quei 41 secondi sono UNA frase sola («parlato in 1 frasi») e non c'e nessun punto su cui chiudere. (2) Il parlato e sgrammaticato per colpa della trascrizione: «dicevo che c'e chi mi ha sempre di oro, pero non c'e altra cosa» non vuol dire niente, e nei sottotitoli si legge cosi com'e. (3) Da decidere a te: il contenuto dice di togliere i soldi dalla banca e trasformarli in oro prima del «reboot del sistema». Sul tuo profilo personale e una presa di posizione, non un consiglio neutro. Le altre due clip dello stesso video sono pulite e restano in coda."
     }
   ],
-  "last_archive_at": "2026-12-21T15:48:16Z",
+  "last_archive_at": "2026-12-22T14:08:13Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
