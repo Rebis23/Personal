@@ -534,6 +534,37 @@ def _perche_si_e_fermata(client, model: str, system: str, user: str) -> str:
         return f"(non si e potuto leggere stop_reason: {type(e).__name__})"
 
 
+def _banner_scollegato(banner: str, clip, timed_transcript: str) -> str | None:
+    """Perche questo banner non si regge su questa clip, o None se si regge.
+
+    Sono gli stessi tre controlli che il giro dentro select_clips fa sul
+    banner del modello — nomina l'argomento, radicato nel parlato, numeri non
+    inventati — rifatti sul banner USCITO dall'accorciatore, che e un banner
+    diverso e quindi va guardato di nuovo.
+
+    I controlli stanno in aggancio.py e sono gli stessi oggetti, non una copia:
+    se domani se ne aggiunge un quarto la' dentro, va aggiunto anche qui, e
+    prove/pavimento.py lo verifica contando che le due liste nominino le stesse
+    funzioni.
+    """
+    if not aggancio.nomina_argomento(banner, getattr(clip, "argomento", "")):
+        return (f"non nomina piu l'argomento della clip "
+                f"(«{getattr(clip, 'argomento', '')}»)")
+    finestra = transcript.finestra(timed_transcript, clip.start_seconds,
+                                   clip.end_seconds, contorno=0.0)
+    if not finestra:
+        return None               # senza parlato non si sa, e non si accusa
+    va, dentro, piene = aggancio.radicato(banner, finestra)
+    if not va:
+        return (f"delle {piene} parole piene ne restano {dentro} che si "
+                f"sentono nella clip")
+    inventati = aggancio.numeri_non_detti(banner, finestra)
+    if inventati:
+        return ("promette " + ", ".join(f"«{x}»" for x in inventati)
+                + ", che in questa clip non si sente")
+    return None
+
+
 def select_clips(
     timed_transcript: str,
     video_title: str,
@@ -770,9 +801,35 @@ def select_clips(
     # gia "max 12 parole" e ne sono usciti da 27: qui si taglia per davvero, e
     # si taglia soltanto — ogni parola del banner resta una parola che nel
     # video si sente.
+    # E IL BANNER ACCORCIATO RIPASSA I CONTROLLI, perche e un banner nuovo.
+    #
+    # Il 22/12 il modello aveva scritto «Fai ciò che ami: la bugia più grande»
+    # — otto parole, l'argomento nominato, radicato nel parlato («se tu ami il
+    # lavoro che fai»). L'accorciatore ha tagliato sui due punti e ha tenuto la
+    # meta sbagliata: «La bugia più grande». Quale bugia? Chi scorre legge solo
+    # quello. E radicato(«La bugia più grande», parlato) torna (False, 0, 2):
+    # il controllo l'avrebbe bocciato — ma era gia passato, dieci righe prima,
+    # su un'altra frase.
+    #
+    # E' la terza volta che incontro la stessa cosa: il cold open sfuggito a
+    # sei regole perche montato per ultimo, il banner da due parole uscito
+    # dall'accorciatore, e adesso questo. Sabato ho scritto che un vincolo
+    # controllato prima che qualcosa venga rifatto non e un vincolo, e ho
+    # messo all'uscita di accorcia() SOLO il pavimento delle tre parole. Gli
+    # altri due controlli — l'argomento e le radici nel parlato — sono rimasti
+    # dove stavano. Mezza lezione imparata non e una lezione.
+    #
+    # Chi non regge non lascia un banner scollegato: lascia quello lungo, che
+    # va a capo ma dice di cosa si parla. Stessa scelta del pavimento.
     corti = aggancio.accorcia({i: c.hook for i, c in enumerate(picked)}, model=model)
     for i, breve in corti.items():
-        print(f"   ✂️ aggancio accorciato ({aggancio.quante(picked[i].hook)} → "
+        lungo = picked[i].hook
+        perche = _banner_scollegato(breve, picked[i], timed_transcript)
+        if perche:
+            print(f"   🔙 aggancio accorciato «{breve}» scartato: {perche} — "
+                  f"tengo quello lungo «{lungo}»")
+            continue
+        print(f"   ✂️ aggancio accorciato ({aggancio.quante(lungo)} → "
               f"{aggancio.quante(breve)} parole) → «{breve}»")
         picked[i].hook = breve
 

@@ -177,6 +177,69 @@ check("e al modello e stato detto di scrivere gli accenti",
       "GLI ACCENTI SI SCRIVONO" in cervello_tutto
       and "gli accenti al loro posto" in cervello_tutto)
 
+print("\n— il banner accorciato ripassa i controlli, perche e un banner nuovo —")
+# IL CASO DEL 22/12. Il modello aveva scritto «Fai ciò che ami: la bugia più
+# grande»: otto parole, l'argomento nominato, radicato nel parlato («se tu ami
+# il lavoro che fai»). L'accorciatore ha tagliato sui due punti e ha tenuto la
+# meta sbagliata — «La bugia più grande» — e quella meta i controlli non
+# l'hanno mai vista, perche erano gia passati sull'altra frase.
+PARLATO_PASSIONE = (
+    "Io stesso in primis seguivo queste persone online che dicevano, no, ma "
+    "quando tu hai una passione hai un superpotere, perché se tu ami il lavoro "
+    "che fai, non lavorerai un giorno della tua vita, queste famose frasi. "
+    "Giusto? No. Assolutamente sbagliato. Non c'è niente di più lontano dalla "
+    "realtà."
+)
+check("il banner lungo del modello si reggeva",
+      A.radicato("Fai ciò che ami: la bugia più grande", PARLATO_PASSIONE)[0])
+check("quello accorciato no, ed e questo il punto",
+      A.radicato("La bugia più grande", PARLATO_PASSIONE) == (False, 0, 2))
+
+
+class FintaClipB:
+    def __init__(self, argomento, inizio, fine):
+        self.argomento = argomento
+        self.start_seconds = inizio
+        self.end_seconds = fine
+
+
+# La finestra vera la costruisce transcript.finestra(): qui si finge, perche
+# quello che si misura e il verdetto, non il taglio della trascrizione.
+import src.transcript as T                                   # noqa: E402
+_vera = T.finestra
+T.finestra = lambda *a, **k: PARLATO_PASSIONE
+try:
+    # L'argomento nomina la bugia, cosi nomina_argomento passa per tutt'e due
+    # i banner e a decidere resta il parlato — che e il controllo in prova qui.
+    clip = FintaClipB("la bugia della passione come lavoro", 111.8, 139.1)
+    perche = B._banner_scollegato("La bugia più grande", clip, "")
+    check(f"il controllo all'uscita lo boccia ({perche})", bool(perche))
+    check("e dice quante parole si sentono davvero",
+          perche is not None and "ne restano 0" in perche)
+    check("mentre il banner lungo passa",
+          B._banner_scollegato("Fai ciò che ami: la bugia più grande",
+                               clip, "") is None)
+    # Senza parlato non si accusa nessuno: e la stessa regola di
+    # numeri_non_detti e di radicato nel giro principale.
+    T.finestra = lambda *a, **k: ""
+    check("senza finestra non si inventa un verdetto",
+          B._banner_scollegato("La bugia più grande", clip, "") is None)
+finally:
+    T.finestra = _vera
+
+uscita = inspect.getsource(B._banner_scollegato)
+entrata = inspect.getsource(B.select_clips)
+check("chi cade lascia il banner lungo, non uno scollegato",
+      "tengo quello lungo" in entrata and "continue" in entrata)
+# I DUE POSTI DEVONO GUARDARE LE STESSE COSE. Se domani si aggiunge un quarto
+# controllo all'entrata e non all'uscita, il difetto del 22/12 torna sotto
+# un'altra forma: questa prova lega le due liste.
+for funzione in ("nomina_argomento", "radicato", "numeri_non_detti"):
+    check(f"«{funzione}» e controllato sia all'entrata sia all'uscita",
+          f"aggancio.{funzione}(" in entrata and f"aggancio.{funzione}(" in uscita)
+check("e sta scritto che mezza lezione non e una lezione",
+      "Mezza lezione imparata non e una lezione" in entrata)
+
 print("\n— e anche sul banner scritto dal modello —")
 cervello = inspect.getsource(B.select_clips)
 check("brain controlla la lunghezza minima",

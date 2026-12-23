@@ -599,19 +599,6 @@
       "fine": 2986.2
     },
     {
-      "clip_id": "B5qaAvZuTe4-1",
-      "video_id": "B5qaAvZuTe4",
-      "video_title": "Why You're NOT Finding Your True PASSION",
-      "hook": "La bugia più grande",
-      "r2_key": "reels/B5qaAvZuTe4/B5qaAvZuTe4-1.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/B5qaAvZuTe4/B5qaAvZuTe4-1.mp4",
-      "caption": "Se ami il lavoro che fai non lavorerai un giorno della tua vita? Falso.\nQualsiasi passione trasformata in lavoro ha una parte che odi: le fatture, le tasse, la burocrazia.\nChi ti vende il contrario ti sta vendendo qualcosa.\n\n#crescitapersonale #passione #lavoro #consapevolezza #motivazione #carriera\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-22T14:01:11Z",
-      "testo": "Giusto? No. Io stesso in primis seguivo queste persone online che dicevano, no, ma quando tu hai una passione hai un superpotere, perché se tu ami il lavoro che fai, non lavorerai un giorno della tua vita, queste famose frasi. Giusto? No. Assolutamente sbagliato. Non c'è niente di più lontano dalla realtà. Perché logicamente, qualsiasi cosa tu faccia, se la trasformi in un lavoro, quindi se non rimane solo una passione, avrà degli aspetti che ami e degli aspetti che odi.",
-      "inizio": 111.8,
-      "fine": 139.1
-    },
-    {
       "clip_id": "B5qaAvZuTe4-2",
       "video_id": "B5qaAvZuTe4",
       "video_title": "Why You're NOT Finding Your True PASSION",
@@ -2202,6 +2189,18 @@
       "created_at": "2026-12-21T15:43:48Z",
       "sospesa_il": "2026-12-22T08:17:12Z",
       "motivo": "due difetti misurati e una cosa che decidi tu. (1) La clip finisce a meta frase, su «...che ci consente di non essere annientati,» — finisce su una virgola. La causa e misurata ed e la stessa del 19/12: il video ha 284 secondi di fila senza un segno di punteggiatura (il massimo tollerato e 40), quindi per il taglio quei 41 secondi sono UNA frase sola («parlato in 1 frasi») e non c'e nessun punto su cui chiudere. (2) Il parlato e sgrammaticato per colpa della trascrizione: «dicevo che c'e chi mi ha sempre di oro, pero non c'e altra cosa» non vuol dire niente, e nei sottotitoli si legge cosi com'e. (3) Da decidere a te: il contenuto dice di togliere i soldi dalla banca e trasformarli in oro prima del «reboot del sistema». Sul tuo profilo personale e una presa di posizione, non un consiglio neutro. Le altre due clip dello stesso video sono pulite e restano in coda."
+    },
+    {
+      "clip_id": "B5qaAvZuTe4-1",
+      "video_id": "B5qaAvZuTe4",
+      "video_title": "Why You're NOT Finding Your True PASSION",
+      "hook": "La bugia più grande",
+      "r2_key": "reels/B5qaAvZuTe4/B5qaAvZuTe4-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/B5qaAvZuTe4/B5qaAvZuTe4-1.mp4",
+      "caption": "Se ami il lavoro che fai non lavorerai un giorno della tua vita? Falso.\nQualsiasi passione trasformata in lavoro ha una parte che odi: le fatture, le tasse, la burocrazia.\nChi ti vende il contrario ti sta vendendo qualcosa.\n\n#crescitapersonale #passione #lavoro #consapevolezza #motivazione #carriera\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-22T14:01:11Z",
+      "sospesa_il": "2026-12-23T08:19:17Z",
+      "motivo": "il banner non dice di cosa si parla: «La bugia più grande» — quale bugia? Chi scorre legge solo quello. E non e colpa del modello: aveva scritto «Fai ciò che ami: la bugia più grande», che nomina l'argomento e si ritrova nel parlato («se tu ami il lavoro che fai»). L'accorciatore ha tagliato sui due punti e ha tenuto la meta sbagliata, e i controlli sul banner giravano PRIMA dell'accorciatore, quindi quella meta non l'ha guardata nessuno. Da oggi il banner accorciato ripassa i controlli e, se non regge, resta quello lungo. Questa clip si rifa' col banner intero."
     }
   ],
   "last_archive_at": "2026-12-22T14:08:13Z",
