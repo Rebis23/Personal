@@ -23,6 +23,7 @@ c'e comunque il catalogo letto da yt-dlp.
 
     python prove/feed.py
 """
+import inspect
 import sys
 import types
 from pathlib import Path
@@ -101,6 +102,88 @@ check("il messaggio dice quanto resta, se no non si capisce perche smette",
 check("e l'attesa non puo sforare il tetto",
       "min(attese[attempt - 1], max(0.0, resta))" in sorgente)
 
+print("\n— una lettura ferma si abbandona davvero, non si aspetta —")
+# IL 23/12 LE CORSE 448 E 449 SONO STATE CANCELLATE DA FUORI mentre erano
+# ferme dentro la stessa urlopen(), dopo 7m50s e 8m49s senza una riga di log.
+# Nessuno dei due messaggi scritti il 22/12 — l'avviso e il cronometro — e mai
+# comparso: girano DOPO che il tentativo finisce, e quei tentativi non sono
+# mai finiti. Due ingest persi in un giorno.
+#
+# Questa e la prova che la scadenza adesso e vera: una lettura che non torna
+# viene lasciata indietro, e la funzione risponde comunque.
+import time as _t                                              # noqa: E402
+
+
+class _Infinita:
+    """Una richiesta che non risponde mai, come il feed del 23/12."""
+
+    def __enter__(self):
+        _t.sleep(30)                 # molto piu della scadenza data sotto
+        raise AssertionError("non si deve mai arrivare qui")
+
+    def __exit__(self, *a):
+        return False
+
+
+_vero_urlopen = yt.urlopen
+yt.urlopen = lambda *a, **k: _Infinita()
+try:
+    partito = _t.monotonic()
+    dati, guasto = yt._leggi_con_scadenza(object(), 1.0)
+    durato = _t.monotonic() - partito
+    check(f"torna dopo la scadenza e non dopo la lettura ({durato:.1f}s)",
+          durato < 3.0)
+    check("e dice che l'ha abbandonata",
+          dati is None and isinstance(guasto, TimeoutError)
+          and "abbandonata" in str(guasto))
+finally:
+    yt.urlopen = _vero_urlopen
+
+# E quando la lettura torna, torna il contenuto e basta.
+class _Pronta:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self):
+        return b"<feed/>"
+
+
+yt.urlopen = lambda *a, **k: _Pronta()
+try:
+    dati, guasto = yt._leggi_con_scadenza(object(), 5.0)
+    check("una lettura sana passa intera", dati == b"<feed/>" and guasto is None)
+finally:
+    yt.urlopen = _vero_urlopen
+
+
+# E un guasto vero (404, rete giu) torna com'e, non mascherato da scadenza.
+def _esplode(*a, **k):
+    raise OSError("404 Not Found")
+
+
+yt.urlopen = _esplode
+try:
+    dati, guasto = yt._leggi_con_scadenza(object(), 5.0)
+    check("un guasto vero arriva al chiamante com'e",
+          dati is None and isinstance(guasto, OSError)
+          and "404" in str(guasto))
+finally:
+    yt.urlopen = _vero_urlopen
+
+check("il thread della lettura e daemon, se no trattiene l'uscita",
+      "daemon=True" in inspect.getsource(yt._leggi_con_scadenza))
+check("e la scadenza della lettura e un numero scritto in un posto solo",
+      yt.TETTO_LETTURA == 45.0)
+# 45 secondi contro 0,11-0,16 misurati: trecento volte una lettura sana.
+check("ed e molto piu lenta di una lettura sana misurata",
+      yt.TETTO_LETTURA > 100 * 0.16)
+check("il tentativo non puo sforare ne la sua scadenza ne il tetto",
+      "min(TETTO_LETTURA, max(1.0, scadenza - partito))"
+      in inspect.getsource(yt.fetch_recent_videos))
+
 print("\n— e il messaggio non fa credere piu di quello che il tetto fa —")
 # Il 20/12 la riga «Tetto di 90s sul feed esaurito» e comparsa alle 23:18:38
 # per una lettura cominciata alle 23:10:38: otto minuti. Il tetto governa i
@@ -111,10 +194,13 @@ check("il tentativo si cronometra e si stampa",
       "il tentativo e durato {durata:.0f}s" in sorgente
       and "partito = time.monotonic()" in sorgente)
 check("e la riga dice che il tetto e sui tentativi",
-      "sui TENTATIVI" in sorgente
-      and "interrompe una lettura gia partita" in sorgente)
-check("e sta scritto che per interromperla davvero servirebbe altro",
-      "abbandonare la lettura da fuori" in sorgente)
+      "sui TENTATIVI" in sorgente)
+check("e i due limiti sono nominati e distinti, non confusi",
+      "TETTO_FEED      quanto durano in tutto i tentativi" in sorgente
+      and "TETTO_LETTURA   quanto puo durare UNA lettura" in sorgente)
+check("e sta scritto che adesso la lettura ha una scadenza vera",
+      "la lettura ha una scadenza vera" in sorgente
+      and "448 e 449" in sorgente)
 
 print(f"\n{ok} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)

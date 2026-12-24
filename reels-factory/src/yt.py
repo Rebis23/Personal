@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import tempfile
+import threading
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -103,6 +104,60 @@ def _net_args() -> list[str]:
 # niente e rischia di farsi togliere di mezzo.
 TETTO_FEED = 90.0
 
+# E QUANTO PUO' DURARE UN TENTATIVO SOLO, che e una cosa diversa e il 23/12 e
+# costata due lavorazioni.
+#
+# Il tetto qui sopra decide se RIPROVARE: non puo interrompere una lettura gia
+# partita, perche `timeout=30` vale per ogni operazione sul socket e non per
+# il totale. Il 23/12 due corse (448 e 449) sono state cancellate da fuori
+# mentre erano ferme dentro la stessa urlopen():
+#
+#     13:22:04  🔎 Controllo feed del canale UC0sLHvRLSH1M-u_Hn12lMew...
+#     13:29:32  ##[error]The operation was canceled.
+#
+# Sette minuti e cinquanta senza una riga, e nessuno dei due messaggi che ho
+# scritto ieri — ne l'avviso, ne il cronometro — e mai comparso: girano DOPO
+# che il tentativo finisce, e quel tentativo non e mai finito. Lo stesso era
+# successo il 20/12 (otto minuti), ma li la lettura era tornata da sola e la
+# corsa si era chiusa bene.
+#
+# 45 secondi perche una lettura sana del feed e stata misurata tre volte:
+# 0,11s · 0,14s · 0,16s (corse 445, 447, 450). Quarantacinque secondi sono
+# trecento volte tanto: non boccia un feed lento, boccia un feed morto.
+TETTO_LETTURA = 45.0
+
+
+def _leggi_con_scadenza(req, quanto: float) -> tuple[bytes | None, Exception | None]:
+    """Legge `req`, e ABBANDONA la lettura se sfora `quanto` secondi.
+
+    La lettura va in un thread daemon: se sfora non la si puo interrompere —
+    un socket fermo in read() non si interrompe da Python — ma la si puo
+    lasciare indietro, e il processo va avanti. Il thread e daemon apposta,
+    cosi non trattiene l'uscita del processo; scrive in un dizionario che
+    nessuno legge piu e muore con lui.
+
+    E' l'unico modo di avere una scadenza VERA su una singola lettura. Tutto
+    il resto — timeout del socket, tetto fra un tentativo e l'altro — misura
+    qualcos'altro, e il 23/12 si e visto cosa costa confonderli.
+    """
+    esito: dict = {}
+
+    def corri():
+        try:
+            with urlopen(req, timeout=min(30.0, quanto)) as resp:
+                esito["dati"] = resp.read()
+        except Exception as e:                            # noqa: BLE001
+            esito["errore"] = e
+
+    t = threading.Thread(target=corri, daemon=True,
+                         name="feed-youtube")
+    t.start()
+    t.join(quanto)
+    if t.is_alive():
+        return None, TimeoutError(
+            f"nessuna risposta dopo {quanto:.0f}s: lettura abbandonata")
+    return esito.get("dati"), esito.get("errore")
+
 
 def fetch_recent_videos(channel_id: str) -> list[dict]:
     """Legge il feed RSS del canale. Ritorna [{video_id, title, published}] dal più recente.
@@ -138,44 +193,53 @@ def fetch_recent_videos(channel_id: str) -> list[dict]:
     # chiamante gia sa cosa fare con un feed vuoto — «riprovo alla
     # prossima esecuzione» — e per i video d'archivio c'e comunque il
     # catalogo letto da yt-dlp.
-    # E IL TETTO GOVERNA I TENTATIVI, NON LA SINGOLA LETTURA: questo va detto
-    # qui e va detto nel log, perche il 20/12 la riga «Tetto di 90s esaurito»
-    # e comparsa dopo OTTO MINUTI (23:10:38 → 23:18:38), e letta da sola
-    # sembrava dire il contrario. Un messaggio che fa sembrare rispettato un
-    # limite che non lo e, e un indizio falso — la stessa lezione della frase
-    # tagliata a 46 caratteri in aggancio.py e dello stderr tagliato a
-    # caratteri qui sotto (la prova lo cerca come testo: scriverlo in codice,
-    # anche solo dentro un commento, fa cadere prove/rete_yt.py, ed e giusto
-    # cosi).
+    # DUE LIMITI, PERCHE' SONO DUE COSE DIVERSE, e per capirlo ci sono volute
+    # tre misure e due lavorazioni perse.
     #
-    # Il tempo del tentativo si misura e si stampa, cosi la riga dice la
-    # verita: un tentativo solo che mangia tutto il tetto si vede, e si vede
-    # che il tetto non ha potuto interromperlo. Per interromperlo davvero
-    # servirebbe abbandonare la lettura da fuori (un thread e una scadenza
-    # vera): non si fa oggi, si misura e basta.
+    #   TETTO_FEED      quanto durano in tutto i tentativi, attese comprese
+    #   TETTO_LETTURA   quanto puo durare UNA lettura, e dopo si abbandona
+    #
+    # Il 20/12 la riga «Tetto di 90s esaurito» e comparsa dopo otto minuti
+    # (23:10:38 → 23:18:38): il tetto governava i tentativi e non la lettura,
+    # e quel messaggio faceva sembrare rispettato un limite che non lo era —
+    # un indizio falso, come la frase tagliata a 46 caratteri in aggancio.py.
+    # Ieri ho cronometrato il tentativo e ho scritto che per interromperlo
+    # davvero servirebbe abbandonare la lettura da fuori, ma che non si faceva
+    # «perche niente era rotto».
+    #
+    # Il 23/12 si e rotto: le corse 448 e 449 sono state cancellate da fuori
+    # mentre erano ferme in quella urlopen(), dopo 7m50s e 8m49s senza una
+    # riga. Nemmeno il cronometro di ieri e comparso — gira dopo che il
+    # tentativo finisce, e quei tentativi non sono mai finiti. Due ingest
+    # persi in un giorno.
+    #
+    # Adesso la lettura ha una scadenza vera (_leggi_con_scadenza): a 45
+    # secondi si lascia indietro e si riprova. Un feed sano risponde in
+    # 0,11-0,16 secondi, misurati sulle corse 445, 447 e 450.
     xml_data = None
     attese = (20, 60, 120)
     scadenza = time.monotonic() + TETTO_FEED
     for attempt in range(1, len(attese) + 2):
         partito = time.monotonic()
-        try:
-            with urlopen(req, timeout=30) as resp:
-                xml_data = resp.read()
+        quanto = min(TETTO_LETTURA, max(1.0, scadenza - partito))
+        xml_data, guasto = _leggi_con_scadenza(req, quanto)
+        if xml_data is not None:
             break
-        except Exception as e:  # noqa: BLE001 — qualsiasi intoppo di rete
-            durata = time.monotonic() - partito
-            resta = scadenza - time.monotonic()
-            print(f"  ⚠️ Feed del canale non raggiungibile "
-                  f"(tentativo {attempt}/{len(attese) + 1}): {e} "
-                  f"· il tentativo e durato {durata:.0f}s "
-                  f"· restano {max(0, resta):.0f}s del tetto")
-            if resta <= 0:
-                print(f"  ⏱️ Tetto di {TETTO_FEED:.0f}s sui TENTATIVI "
-                      f"esaurito: smetto di riprovare (il tetto non "
-                      f"interrompe una lettura gia partita)")
-                break
-            if attempt <= len(attese):
-                time.sleep(min(attese[attempt - 1], max(0.0, resta)))
+        # Il guasto lo porta indietro il thread: qui non si cattura niente,
+        # perche non c'e piu niente che possa esplodere.
+        e = guasto if guasto is not None else TimeoutError("risposta vuota")
+        durata = time.monotonic() - partito
+        resta = scadenza - time.monotonic()
+        print(f"  ⚠️ Feed del canale non raggiungibile "
+              f"(tentativo {attempt}/{len(attese) + 1}): {e} "
+              f"· il tentativo e durato {durata:.0f}s "
+              f"· restano {max(0, resta):.0f}s del tetto")
+        if resta <= 0:
+            print(f"  ⏱️ Tetto di {TETTO_FEED:.0f}s sui TENTATIVI esaurito: "
+                  f"smetto di riprovare")
+            break
+        if attempt <= len(attese):
+            time.sleep(min(attese[attempt - 1], max(0.0, resta)))
     if xml_data is None:
         print("  ⏭️ Feed non raggiungibile: riprovo alla prossima esecuzione")
         return []
