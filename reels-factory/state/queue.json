@@ -594,6 +594,18 @@
         "V2cYNMbpBy0-4",
         "V2cYNMbpBy0-5"
       ]
+    },
+    {
+      "video_id": "lBolWOQFYTo",
+      "title": "Ecco perchè ti senti sempre stanco",
+      "status": "done",
+      "processed_at": "2026-12-25T13:54:01Z",
+      "clips": [
+        "lBolWOQFYTo-1",
+        "lBolWOQFYTo-2",
+        "lBolWOQFYTo-4",
+        "lBolWOQFYTo-5"
+      ]
     }
   ],
   "queue": [
@@ -609,6 +621,58 @@
       "testo": "la depressione è più comune tra le persone intelligenti. E questo io ce lo vedo abbastanza. Per quale motivo? Perché nel momento in cui tu hai una visione della vita piuttosto semplificata bene o male che ti frega cioè la vita è effettivamente semplice ancora una volta a te basta avere qualche persona che ti ama, ti basta avere una tipa o un tipo in base a i tuoi interessi, i tuoi orientamenti ti interessa avere da mangiare qualche soldo ma per il resto probabilmente riesci a vivertela bene comunque.",
       "inizio": 741.4,
       "fine": 774.7
+    },
+    {
+      "clip_id": "lBolWOQFYTo-1",
+      "video_id": "lBolWOQFYTo",
+      "video_title": "Ecco perchè ti senti sempre stanco",
+      "hook": "20 anni sei stanco come un vecchio",
+      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-1.mp4",
+      "caption": "La stanchezza cronica non è più roba da anziani.\nA 15, 20, 30 anni si vive con addosso una lentezza che non dovrebbe esserci.\nE no, la pillola magica non esiste: l'ho cercata per anni.\n\n#energia #stanchezza #abitudini #crescitapersonale #produttività #sonno #benessere\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-25T13:44:31Z",
+      "testo": "Uno dei problemi più comuni che ti sarà sicuramente capitato è la sensazione di essere costantemente stanco. È come se nonostante uno dormisse a sufficienza non ti riesci poi a svegliare davvero, a mantenere quell'energia costante durante tutta la giornata che comunque permetterebbe di affrontare al meglio la vita. E questa mancanza di energia, questa stanchezza cronica, è un qualcosa che ci si aspetterebbe in età avanzata. Ma oggi capita anche a chi ha 15, 20, 30 anni, giovani che dovrebbero essere pieni di entusiasmo e invece si ritrovano a vivere con questa lentezza, questa apatia, questa pigrizia.",
+      "inizio": 0.0,
+      "fine": 31.3
+    },
+    {
+      "clip_id": "lBolWOQFYTo-2",
+      "video_id": "lBolWOQFYTo",
+      "video_title": "Ecco perchè ti senti sempre stanco",
+      "hook": "Bevi caffè dopo le 12? Dormi male",
+      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-2.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-2.mp4",
+      "caption": "Il caffè delle 4 del pomeriggio è ancora dentro di te alle 11 di sera.\nMetà della caffeina resta in circolo per ore e ti distrugge il sonno profondo, quello che ti dovrebbe dare energia.\nRegola secca: niente caffeina dopo mezzogiorno.\n\n#caffeina #sonno #energia #abitudini #produttività #salute #benessere\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-25T13:47:32Z",
+      "testo": "Ecco perché dormi male. Perché questo interferisce con quel sonno profondo che è quello rigenerante, che ti dovrebbe dare più energia. Se bevi una tazza di caffè alle 4 del pomeriggio, alle 11 di sera, tu avrai ancora il 50 % della caffeina nel tuo corpo. E quindi dovrai aspettare la mattina successiva per fare in modo di eliminare la parte residua. Ecco perché dormi male. Perché questo interferisce con quel sonno profondo che è quello rigenerante, che ti dovrebbe dare più energia. Che serve per formare ricordi, per processare informazioni. Per generare nuove idee, per riparare i tessuti muscolari. Tutta questa cosa qui sta bloccando quella che è la tua capacità di sentirti energico. E la soluzione è molto semplice. Non bere caffeina dopo mezzogiorno.",
+      "inizio": 124.1,
+      "fine": 156.4
+    },
+    {
+      "clip_id": "lBolWOQFYTo-4",
+      "video_id": "lBolWOQFYTo",
+      "video_title": "Ecco perchè ti senti sempre stanco",
+      "hook": "Ho dormito con lo scotch sulla bocca",
+      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-4.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-4.mp4",
+      "caption": "Respirare dalla bocca ti restringe il viso e ti toglie ossigeno.\nPer qualche settimana ho messo dello scotch sulla bocca per riabituarmi al naso.\nOggi la differenza di energia è enorme.\n\n#respirazione #sonno #energia #abitudini #benessere #salute #crescitapersonale\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-25T13:50:40Z",
+      "testo": "Noi da bambini respiriamo naturalmente attraverso il naso. Ma poi col tempo per diversi motivi, raffreddori, malattie, abitudini, impariamo a respirare attraverso la bocca. Che però è una cosa negativa. Ad esempio nel mio caso quando mi coricavo a letto il mio naso tendeva a congestionarsi e quindi iniziavo a respirare dalla bocca. Ma questa cosa del respirare dalla bocca dà tantissimi problemi. La forma del nostro viso peggiora quando respiriamo dalla bocca perché il viso si restringe al posto che allargarsi. E soprattutto il nostro corpo non riesce ad immagazzinare abbastanza ossigeno. Immagazzina molto meno rispetto a quando respiriamo col naso.",
+      "inizio": 378.6,
+      "fine": 412.2
+    },
+    {
+      "clip_id": "lBolWOQFYTo-5",
+      "video_id": "lBolWOQFYTo",
+      "video_title": "Ecco perchè ti senti sempre stanco",
+      "hook": "Pasta a pranzo ti spegne il pomeriggio",
+      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-5.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-5.mp4",
+      "caption": "Da italiano è la rinuncia più difficile: niente pasta a pranzo.\nLa digestione consuma energia e il picco glicemico ti regala l'abbiocco proprio quando devi lavorare.\nSe non vuoi eliminarla, spostala alla sera.\n\n#alimentazione #energia #produttività #abitudini #benessere #lavoro #salute\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-25T13:53:57Z",
+      "testo": "Oggi che io mangio pochi carboidrati come pasta, pizza e simili e vado quasi solo di riso. Noto una differenza impressionante. Per quale motivo? Perché la digestione è uno dei processi che consuma più energia nel nostro corpo. Consuma sangue, consuma ATP e tutto. E quindi porta molto più facilmente. Tra le altre cose al picco glicemico. Che è quello che causa il famoso abbiocco. Come direbbe una persona un po'più erudita, un po'più acculturata di me. La sonnolenza post -prandiale. Insomma quello stato in cui crolli dopo pranzo. In ogni modo se non vuoi sacrificare completamente la pasta. Ma essere un pochino più energico. Spostala alla sera.",
+      "inizio": 449.8,
+      "fine": 485.8
     }
   ],
   "published": [
@@ -1881,7 +1945,8 @@
     "JK7jV86HvRU",
     "bNvEM6vxu9A",
     "B5qaAvZuTe4",
-    "V2cYNMbpBy0"
+    "V2cYNMbpBy0",
+    "lBolWOQFYTo"
   ],
   "sospese": [
     {
@@ -2241,7 +2306,7 @@
       "motivo": "i sottotitoli. Il video ha 502 secondi di fila senza un segno di punteggiatura e questi 30 secondi sono «parlato in 1 frasi»: a schermo esce un muro di testo senza respiro. E dentro c'e «menchia incredibile questa cosa» — un intercalare che Whisper ha pure trascritto male — che cotto nei sottotitoli sul tuo profilo non ci sta. Il contenuto e buono (nessuno guarda la tua altezza quanto te) e il banner pure: si rifa' quando la trascrizione ha la punteggiatura vera."
     }
   ],
-  "last_archive_at": "2026-12-24T01:19:41Z",
+  "last_archive_at": "2026-12-25T13:54:01Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
