@@ -598,19 +598,6 @@
   ],
   "queue": [
     {
-      "clip_id": "V2cYNMbpBy0-2",
-      "video_id": "V2cYNMbpBy0",
-      "video_title": "Essere intelligenti non è (sempre) un vantaggio",
-      "hook": "Contavo le carte e ho perso",
-      "r2_key": "reels/V2cYNMbpBy0/V2cYNMbpBy0-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/V2cYNMbpBy0/V2cYNMbpBy0-2.mp4",
-      "caption": "Contavo ogni carta uscita, calcolavo le probabilità. Ho dimenticato UNA carta e ho perso.\nContro gente che giocava tranquilla, senza contare niente. Più complessità aggiungi, più basta un errore per farti crollare tutto.\n\n#intelligenza #overthinking #semplicità #crescitapersonale #decisioni #errori\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-24T01:10:50Z",
-      "testo": "Perdo la partita contro persone che non le stavano contando. Io ero lì a contare tutte le carte, a calcolare le probabilità, e poi mi dimentico di una carta. Una. Tra tutte le carte che erano già uscite questa non me la ricordo. E questo ne tengo da conto ma alla fine perdo la partita. Perdo la partita contro persone che non le stavano contando. Quindi io in teoria avrei dovuto avere un vantaggio statistico enorme perché io mi ricordo quale carte sono uscite, so quanti punti siamo noi, so quanti punti sono gli avversari. Quindi riesco bene o male a gestirmela. Mi è bastato dimenticarmi una carta e ho perso.",
-      "inizio": 328.8,
-      "fine": 361.5
-    },
-    {
       "clip_id": "V2cYNMbpBy0-4",
       "video_id": "V2cYNMbpBy0",
       "video_title": "Essere intelligenti non è (sempre) un vantaggio",
@@ -1841,6 +1828,14 @@
       "ig_media_id": "17997120462080012",
       "permalink": "https://www.instagram.com/reel/DhVuT9uhgKb/",
       "published_at": "2026-12-24T17:20:03Z"
+    },
+    {
+      "clip_id": "V2cYNMbpBy0-2",
+      "video_id": "V2cYNMbpBy0",
+      "hook": "Contavo le carte e ho perso",
+      "ig_media_id": "18078507455609470",
+      "permalink": "https://www.instagram.com/reel/DhXw7XYhb1-/",
+      "published_at": "2026-12-25T12:21:25Z"
     }
   ],
   "archive_done": [
