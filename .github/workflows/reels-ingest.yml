@@ -497,10 +497,46 @@ jobs:
           export CERVELLO_PROVATO=1
 
 
+          # UN TUNNEL SENZA USCITA SI ABBASSA, invece di tenerselo.
+          #
+          # Misurato su nove corse di fila (445-453), e la separazione e
+          # totale:
+          #
+          #     IP d'uscita vero o nessun tunnel  →  feed letto in 0,11-0,47s
+          #                                          (445, 446, 447, 450,
+          #                                           452, 453: cinque su
+          #                                           cinque, 15 video)
+          #     IP d'uscita VUOTO                 →  feed morto, sempre
+          #                                          (448 e 449 cancellate
+          #                                           dopo 8 minuti, 451
+          #                                           abbandonata a 45s+25s)
+          #
+          # Nove su nove. Quando wg-quick dice di essere su ma ipify non
+          # risponde, il tunnel non e mezzo: e un buco nero, e ci passa
+          # dentro TUTTO — il feed, la domanda ad Anthropic, yt-dlp. Tenerlo
+          # su non protegge niente, perche senza uscita non scarica neanche.
+          #
+          # Quindi: se l'IP torna vuoto si abbassa e si tira dritto. yt-dlp
+          # provera dalla rete del runner, e se YouTube lo rifiuta restano i
+          # cookie, Apify e la cartella Drive. Peggio di cosi non si puo
+          # stare, perche cosi non si sta in piedi affatto.
+          #
+          # Il `|| true` sul $( ) non e un ornamento: sotto `bash -e` un
+          # x=$(comando-che-fallisce) uccide il passo (misurato l'11/12, e
+          # prove/workflow.py lo verifica su tutti i workflow).
           if [ "${WARP_PRONTO:-0}" = "1" ]; then
-            sudo timeout 60 wg-quick up warp \
-              && echo "Tunnel su, esco da $(curl -s --max-time 15 https://api.ipify.org)" \
-              || echo "::warning::Tunnel non alzato: yt-dlp provera senza"
+            if sudo timeout 60 wg-quick up warp; then
+              uscita=$(curl -s --max-time 15 https://api.ipify.org || true)
+              if [ -z "${uscita}" ]; then
+                echo "::warning::Tunnel su ma senza uscita: lo abbasso e vado avanti senza"
+                sudo timeout 60 wg-quick down warp >/dev/null 2>&1 || true
+                echo "🔓 Tunnel abbassato: era un buco nero (nessun IP d'uscita)"
+              else
+                echo "Tunnel su, esco da ${uscita}"
+              fi
+            else
+              echo "::warning::Tunnel non alzato: yt-dlp provera senza"
+            fi
           fi
 
           # Il lasciapassare anti-bot va coniato dallo stesso IP da cui poi

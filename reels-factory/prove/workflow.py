@@ -155,5 +155,37 @@ for f in FLUSSI:
               "sotto `bash -e`, se il comando fallisce questa riga fa uscire "
               "il passo a meta invece di lasciare il valore vuoto")
 
+
+# ---------------------------------------------------------------------------
+# UN TUNNEL SENZA USCITA SI ABBASSA
+#
+# Misurato sulle corse 445-453, separazione totale: con un IP d'uscita vero
+# (o senza tunnel) il feed si legge in 0,11-0,47 secondi, cinque volte su
+# cinque; con l'IP d'uscita VUOTO il feed e morto, quattro volte su quattro —
+# due corse cancellate dopo otto minuti (448, 449) e una salvata solo dalla
+# scadenza sulla lettura (451). Nove su nove.
+#
+# Quando wg-quick dice di essere su ma ipify non risponde, il tunnel e un buco
+# nero e ci passa dentro tutto: feed, Anthropic, yt-dlp. Tenerlo su non
+# protegge niente, perche senza uscita non scarica neanche.
+# ---------------------------------------------------------------------------
+ingest = [f for f in FLUSSI if f.name == "reels-ingest.yml"][0]
+testo_ingest = ingest.read_text(encoding="utf-8")
+prova("l'IP d'uscita finisce in una variabile, non solo in un echo",
+      'uscita=$(curl -s --max-time 15 https://api.ipify.org || true)'
+      in testo_ingest,
+      "se l'IP non si cattura non lo si puo controllare")
+prova("e se e vuoto il tunnel si abbassa",
+      'if [ -z "${uscita}" ]; then' in testo_ingest
+      and "wg-quick down warp" in testo_ingest,
+      "un tunnel senza uscita va tolto di mezzo, non tenuto su")
+prova("e si tira dritto invece di fallire",
+      "lo abbasso e vado avanti senza" in testo_ingest,
+      "senza tunnel yt-dlp prova dalla rete del runner, e dietro ci sono "
+      "cookie, Apify e la cartella Drive")
+prova("e la misura che lo giustifica sta scritta accanto",
+      "Nove su nove" in testo_ingest and "0,11-0,47s" in testo_ingest,
+      "un numero senza la misura dietro e un numero scelto a occhio")
+
 print(f"\n  {verdi} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)
