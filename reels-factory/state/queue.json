@@ -610,19 +610,6 @@
   ],
   "queue": [
     {
-      "clip_id": "lBolWOQFYTo-1",
-      "video_id": "lBolWOQFYTo",
-      "video_title": "Ecco perchè ti senti sempre stanco",
-      "hook": "20 anni sei stanco come un vecchio",
-      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-1.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-1.mp4",
-      "caption": "La stanchezza cronica non è più roba da anziani.\nA 15, 20, 30 anni si vive con addosso una lentezza che non dovrebbe esserci.\nE no, la pillola magica non esiste: l'ho cercata per anni.\n\n#energia #stanchezza #abitudini #crescitapersonale #produttività #sonno #benessere\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-25T13:44:31Z",
-      "testo": "Uno dei problemi più comuni che ti sarà sicuramente capitato è la sensazione di essere costantemente stanco. È come se nonostante uno dormisse a sufficienza non ti riesci poi a svegliare davvero, a mantenere quell'energia costante durante tutta la giornata che comunque permetterebbe di affrontare al meglio la vita. E questa mancanza di energia, questa stanchezza cronica, è un qualcosa che ci si aspetterebbe in età avanzata. Ma oggi capita anche a chi ha 15, 20, 30 anni, giovani che dovrebbero essere pieni di entusiasmo e invece si ritrovano a vivere con questa lentezza, questa apatia, questa pigrizia.",
-      "inizio": 0.0,
-      "fine": 31.3
-    },
-    {
       "clip_id": "lBolWOQFYTo-5",
       "video_id": "lBolWOQFYTo",
       "video_title": "Ecco perchè ti senti sempre stanco",
@@ -1869,6 +1856,14 @@
       "ig_media_id": "18085262924386903",
       "permalink": "https://www.instagram.com/reel/DhYSrSdu_zm/",
       "published_at": "2026-12-25T17:16:17Z"
+    },
+    {
+      "clip_id": "lBolWOQFYTo-1",
+      "video_id": "lBolWOQFYTo",
+      "hook": "20 anni sei stanco come un vecchio",
+      "ig_media_id": "18122152073591587",
+      "permalink": "https://www.instagram.com/reel/DhaRsGrhUDy/",
+      "published_at": "2026-12-26T11:46:06Z"
     }
   ],
   "archive_done": [
