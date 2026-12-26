@@ -621,19 +621,6 @@
   ],
   "queue": [
     {
-      "clip_id": "lBolWOQFYTo-5",
-      "video_id": "lBolWOQFYTo",
-      "video_title": "Ecco perchè ti senti sempre stanco",
-      "hook": "Pasta a pranzo ti spegne il pomeriggio",
-      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-5.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-5.mp4",
-      "caption": "Da italiano è la rinuncia più difficile: niente pasta a pranzo.\nLa digestione consuma energia e il picco glicemico ti regala l'abbiocco proprio quando devi lavorare.\nSe non vuoi eliminarla, spostala alla sera.\n\n#alimentazione #energia #produttività #abitudini #benessere #lavoro #salute\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-25T13:53:57Z",
-      "testo": "Oggi che io mangio pochi carboidrati come pasta, pizza e simili e vado quasi solo di riso. Noto una differenza impressionante. Per quale motivo? Perché la digestione è uno dei processi che consuma più energia nel nostro corpo. Consuma sangue, consuma ATP e tutto. E quindi porta molto più facilmente. Tra le altre cose al picco glicemico. Che è quello che causa il famoso abbiocco. Come direbbe una persona un po'più erudita, un po'più acculturata di me. La sonnolenza post -prandiale. Insomma quello stato in cui crolli dopo pranzo. In ogni modo se non vuoi sacrificare completamente la pasta. Ma essere un pochino più energico. Spostala alla sera.",
-      "inizio": 449.8,
-      "fine": 485.8
-    },
-    {
       "clip_id": "AN1XunM_a8A-1",
       "video_id": "AN1XunM_a8A",
       "video_title": "How to figure out who you are and what you really want",
@@ -1914,6 +1901,14 @@
       "ig_media_id": "18122152073591587",
       "permalink": "https://www.instagram.com/reel/DhaRsGrhUDy/",
       "published_at": "2026-12-26T11:46:06Z"
+    },
+    {
+      "clip_id": "lBolWOQFYTo-5",
+      "video_id": "lBolWOQFYTo",
+      "hook": "Pasta a pranzo ti spegne il pomeriggio",
+      "ig_media_id": "18105957227385331",
+      "permalink": "https://www.instagram.com/reel/Dha0yIThTo0/",
+      "published_at": "2026-12-26T16:52:49Z"
     }
   ],
   "archive_done": [
