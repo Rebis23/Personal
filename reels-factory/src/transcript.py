@@ -476,4 +476,48 @@ def cold_open_valido(words: list[dict], punch: tuple[float, float],
                        f"la clip a {end:.0f}s): il Reel aprirebbe e "
                        f"chiuderebbe sulle stesse parole")
 
+    # 7. UNA RIGA SOLA, NON UN PARAGRAFO.
+    #
+    #    Prima il fatto che mi era sfuggito: IL COLD OPEN SI RISENTE SEMPRE.
+    #    E' un tratto preso dalla clip, e la clip poi va per intero: chi
+    #    guarda sente quelle parole all'inizio e poi di nuovo al loro posto.
+    #    La regola 3 qui sopra non puo accorgersene — cerca una SECONDA
+    #    occorrenza nel parlato ed esclude proprio il tratto scelto — perche
+    #    il doppione non sta nella trascrizione, lo crea il montaggio. E' il
+    #    formato: si promette la battuta e poi la si lascia arrivare.
+    #
+    #    Quindi la domanda non e «si ripete?» (si ripete sempre) ma «quanto
+    #    e lungo il pezzo che si ripete». Il 25/12 il cold open era:
+    #
+    #      «Ecco perché dormi male. Perché questo interferisce con quel sonno
+    #       profondo che è quello rigenerante, che ti dovrebbe dare più
+    #       energia.» — 6,1 secondi, DUE frasi intere
+    #
+    #    e in un Reel da 32 secondi quelle due frasi tornano al seconde sei.
+    #    Una riga sola risentita e un gancio; due frasi intere risentite
+    #    sembrano un errore di montaggio.
+    #
+    #    NON METTO UN TETTO AI SECONDI, e dico perche: i cold open misurati
+    #    finora sono quattro — 1,9s, 3,4s, 4,7s, 6,1s — e quattro punti non
+    #    sono una distribuzione. Un numero scelto su quattro punti e la
+    #    soglia tarata a occhio che ho gia sbagliato due volte. Il conto
+    #    delle frasi invece non e una soglia tarata: un gancio e UNA riga,
+    #    ed e come Lorenzo l'ha descritto il 4/09 — «bastava iniziare
+    #    dicendo "pensare e roba da stupidi" e poi partire».
+    #
+    #    Chi cade non perde la clip, perde il gancio: la clip si monta lo
+    #    stesso, senza cold open (misurato nella stessa corsa 454, dove un
+    #    altro cold open e stato scartato e la clip e uscita in coda). Per
+    #    questo la regola puo permettersi di sbagliare quando Whisper mette
+    #    un punto dove non va: costa un gancio, non una lavorazione.
+    if len(dentro) >= 2:
+        spezzate = [i for i, w in enumerate(dentro[:-1])
+                    if _closes_sentence(w["word"])]
+        if spezzate:
+            i = spezzate[0]
+            return False, (f"sono due frasi («{dentro[i]['word']} "
+                           f"{dentro[i + 1]['word']}»): il gancio e una riga "
+                           f"sola, e queste si risentirebbero tutte dentro "
+                           f"la clip")
+
     return True, testo

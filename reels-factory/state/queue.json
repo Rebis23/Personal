@@ -623,32 +623,6 @@
       "fine": 31.3
     },
     {
-      "clip_id": "lBolWOQFYTo-2",
-      "video_id": "lBolWOQFYTo",
-      "video_title": "Ecco perchè ti senti sempre stanco",
-      "hook": "Bevi caffè dopo le 12? Dormi male",
-      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-2.mp4",
-      "caption": "Il caffè delle 4 del pomeriggio è ancora dentro di te alle 11 di sera.\nMetà della caffeina resta in circolo per ore e ti distrugge il sonno profondo, quello che ti dovrebbe dare energia.\nRegola secca: niente caffeina dopo mezzogiorno.\n\n#caffeina #sonno #energia #abitudini #produttività #salute #benessere\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-25T13:47:32Z",
-      "testo": "Ecco perché dormi male. Perché questo interferisce con quel sonno profondo che è quello rigenerante, che ti dovrebbe dare più energia. Se bevi una tazza di caffè alle 4 del pomeriggio, alle 11 di sera, tu avrai ancora il 50 % della caffeina nel tuo corpo. E quindi dovrai aspettare la mattina successiva per fare in modo di eliminare la parte residua. Ecco perché dormi male. Perché questo interferisce con quel sonno profondo che è quello rigenerante, che ti dovrebbe dare più energia. Che serve per formare ricordi, per processare informazioni. Per generare nuove idee, per riparare i tessuti muscolari. Tutta questa cosa qui sta bloccando quella che è la tua capacità di sentirti energico. E la soluzione è molto semplice. Non bere caffeina dopo mezzogiorno.",
-      "inizio": 124.1,
-      "fine": 156.4
-    },
-    {
-      "clip_id": "lBolWOQFYTo-4",
-      "video_id": "lBolWOQFYTo",
-      "video_title": "Ecco perchè ti senti sempre stanco",
-      "hook": "Ho dormito con lo scotch sulla bocca",
-      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-4.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-4.mp4",
-      "caption": "Respirare dalla bocca ti restringe il viso e ti toglie ossigeno.\nPer qualche settimana ho messo dello scotch sulla bocca per riabituarmi al naso.\nOggi la differenza di energia è enorme.\n\n#respirazione #sonno #energia #abitudini #benessere #salute #crescitapersonale\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-25T13:50:40Z",
-      "testo": "Noi da bambini respiriamo naturalmente attraverso il naso. Ma poi col tempo per diversi motivi, raffreddori, malattie, abitudini, impariamo a respirare attraverso la bocca. Che però è una cosa negativa. Ad esempio nel mio caso quando mi coricavo a letto il mio naso tendeva a congestionarsi e quindi iniziavo a respirare dalla bocca. Ma questa cosa del respirare dalla bocca dà tantissimi problemi. La forma del nostro viso peggiora quando respiriamo dalla bocca perché il viso si restringe al posto che allargarsi. E soprattutto il nostro corpo non riesce ad immagazzinare abbastanza ossigeno. Immagazzina molto meno rispetto a quando respiriamo col naso.",
-      "inizio": 378.6,
-      "fine": 412.2
-    },
-    {
       "clip_id": "lBolWOQFYTo-5",
       "video_id": "lBolWOQFYTo",
       "video_title": "Ecco perchè ti senti sempre stanco",
@@ -2299,6 +2273,30 @@
       "created_at": "2026-12-24T01:19:41Z",
       "sospesa_il": "2026-12-24T08:22:57Z",
       "motivo": "i sottotitoli. Il video ha 502 secondi di fila senza un segno di punteggiatura e questi 30 secondi sono «parlato in 1 frasi»: a schermo esce un muro di testo senza respiro. E dentro c'e «menchia incredibile questa cosa» — un intercalare che Whisper ha pure trascritto male — che cotto nei sottotitoli sul tuo profilo non ci sta. Il contenuto e buono (nessuno guarda la tua altezza quanto te) e il banner pure: si rifa' quando la trascrizione ha la punteggiatura vera."
+    },
+    {
+      "clip_id": "lBolWOQFYTo-2",
+      "video_id": "lBolWOQFYTo",
+      "video_title": "Ecco perchè ti senti sempre stanco",
+      "hook": "Bevi caffè dopo le 12? Dormi male",
+      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-2.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-2.mp4",
+      "caption": "Il caffè delle 4 del pomeriggio è ancora dentro di te alle 11 di sera.\nMetà della caffeina resta in circolo per ore e ti distrugge il sonno profondo, quello che ti dovrebbe dare energia.\nRegola secca: niente caffeina dopo mezzogiorno.\n\n#caffeina #sonno #energia #abitudini #produttività #salute #benessere\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-25T13:47:32Z",
+      "sospesa_il": "2026-12-26T08:19:28Z",
+      "motivo": "il cold open e lungo DUE frasi intere — «Ecco perché dormi male. Perché questo interferisce con quel sonno profondo che è quello rigenerante, che ti dovrebbe dare più energia.», 6,1 secondi — e il cold open si risente sempre: e un pezzo della clip, e la clip poi va per intero. In un Reel da 32 secondi quelle due frasi tornano al secondo sei e sembra un errore di montaggio. Da oggi un cold open di due frasi viene scartato da se (la clip si monta lo stesso, solo senza gancio). Seconda cosa, piu piccola: il banner dice «dopo le 12» ma nella clip quell'ora non si sente mai — si parla delle 4 del pomeriggio e delle 11 di sera. Si rifa' col gancio corto e il banner sull'ora giusta."
+    },
+    {
+      "clip_id": "lBolWOQFYTo-4",
+      "video_id": "lBolWOQFYTo",
+      "video_title": "Ecco perchè ti senti sempre stanco",
+      "hook": "Ho dormito con lo scotch sulla bocca",
+      "r2_key": "reels/lBolWOQFYTo/lBolWOQFYTo-4.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/lBolWOQFYTo/lBolWOQFYTo-4.mp4",
+      "caption": "Respirare dalla bocca ti restringe il viso e ti toglie ossigeno.\nPer qualche settimana ho messo dello scotch sulla bocca per riabituarmi al naso.\nOggi la differenza di energia è enorme.\n\n#respirazione #sonno #energia #abitudini #benessere #salute #crescitapersonale\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-25T13:50:40Z",
+      "sospesa_il": "2026-12-26T08:19:28Z",
+      "motivo": "il banner promette una cosa che in questa clip non c'e. «Ho dormito con lo scotch sulla bocca» fa aspettare il racconto dell'esperimento; la clip invece spiega perche respirare dalla bocca fa male (il viso si restringe, meno ossigeno) e di scotch non parla mai. Il controllo sulle parole in comune l'ha lasciata passare col minimo, grazie a «bocca». Il contenuto e buono: va rifatta con un banner che dica quello che la clip dice davvero, tipo «Respiri dalla bocca? Ti cambia la faccia»."
     }
   ],
   "last_archive_at": "2026-12-25T13:54:01Z",

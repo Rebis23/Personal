@@ -202,7 +202,44 @@ check("e se non passa mette punch a None",
       "Cold open scartato" in principale and "punch = None" in principale)
 # Se il controllo fallisce, la clip deve uscire comunque: il contenuto e
 # buono, era la decorazione a essere rotta.
+print("\n— un gancio e una riga sola, non un paragrafo —")
+# IL CASO DEL 25/12, parole vere:
+#
+#   «Ecco perché dormi male. Perché questo interferisce con quel sonno
+#    profondo che è quello rigenerante, che ti dovrebbe dare più energia.»
+#
+# 6,1 secondi, DUE frasi intere, dentro un Reel da 32 secondi: tornano al
+# secondo sei, perche il cold open si risente SEMPRE — e un tratto della clip
+# e la clip poi va per intero. La regola 3 non puo vederlo: cerca una seconda
+# occorrenza nel parlato ed esclude proprio il tratto scelto, mentre il
+# doppione lo crea il montaggio.
+DUE_FRASI = parla("Ecco perché dormi male. Perché questo interferisce con "
+                  "quel sonno profondo che è quello rigenerante.")
+FINE_DUE = DUE_FRASI[-1]["end"]
+va, perche = T.cold_open_valido(DUE_FRASI, (0.0, FINE_DUE), 0.0, 32.0, 50.0)
+check(f"due frasi non passano ({perche[:46]})", not va)
+check("e il motivo dice dove si spezza",
+      "due frasi" in perche and "male. Perché" in perche)
+
+# UNA frase sola passa, anche lunga: il conto non e sui secondi.
+UNA_FRASE = parla("Se bevi un caffè alle quattro del pomeriggio alle undici "
+                  "di sera hai ancora metà caffeina in corpo.")
+FINE_UNA = UNA_FRASE[-1]["end"]
+va, perche = T.cold_open_valido(UNA_FRASE, (0.0, FINE_UNA), 0.0, 32.0, 90.0)
+check(f"una frase sola passa, anche lunga ({perche[:30]}...)", va)
+
+# E il punto di una sigla o di un numero non conta come fine frase: lo decide
+# _closes_sentence, che e lo stesso di tutto il resto del file.
+SIGLA = parla("Il dottor Rossi n. 3 dice che dormire poco fa male.")
+FINE_SIGLA = SIGLA[-1]["end"]
+va, _ = T.cold_open_valido(SIGLA, (0.0, FINE_SIGLA), 0.0, 32.0, 90.0)
+check("e il punto di «n. 3» non spezza niente", va)
+
 sorgente = inspect.getsource(T.cold_open_valido)
+check("non c'e un tetto ai secondi del cold open, e sta scritto perche",
+      "quattro punti non" in sorgente and "1,9s, 3,4s, 4,7s, 6,1s" in sorgente)
+check("ed e scritto che il cold open si risente sempre",
+      "IL COLD OPEN SI RISENTE SEMPRE" in sorgente)
 check("il controllo non butta la clip, torna solo un verdetto",
       "return False, " in sorgente and "continue" not in sorgente)
 check("il tetto che usa e quello di config, non un numero scritto a mano",
