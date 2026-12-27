@@ -617,9 +617,46 @@
         "AN1XunM_a8A-2",
         "AN1XunM_a8A-3"
       ]
+    },
+    {
+      "video_id": "MwlDW2uo1dg",
+      "title": "Dobbiamo parlare...",
+      "status": "done",
+      "processed_at": "2026-12-27T20:55:20Z",
+      "clips": [
+        "MwlDW2uo1dg-2",
+        "MwlDW2uo1dg-4"
+      ]
     }
   ],
-  "queue": [],
+  "queue": [
+    {
+      "clip_id": "MwlDW2uo1dg-2",
+      "video_id": "MwlDW2uo1dg",
+      "video_title": "Dobbiamo parlare...",
+      "hook": "Non voglio diventare uno YouTuber",
+      "r2_key": "reels/MwlDW2uo1dg/MwlDW2uo1dg-2.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/MwlDW2uo1dg/MwlDW2uo1dg-2.mp4",
+      "caption": "Il modo più veloce per crescere su YouTube è fare video generalisti. E io non lo voglio fare.\nRestare verticale costa numeri. Diventare YouTuber costa la missione.\nA volte il problema non è la strategia: è il mezzo.\n\n#youtube #crescitapersonale #scelte #ambizione #contenuti #missione\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-27T20:50:55Z",
+      "testo": "io non voglio diventare un YouTuber. Forse qui è una questione... di definizioni, però a me diventare uno YouTuber non interessa, e quindi questi video generalisti che dovrei fare, che magari toccano la crescita personale, c'è un video sui sogni lucidi che sto preparando da tanto tempo, si possono anche fare, ma io preferirei rimanere verticale sulla crescita personale, solo che se rimango verticale questo non soddisfa la mia ambizione, non rispetta la mia missione, la grandezza della mia missione, quindi forse non è il mezzo giusto.",
+      "inizio": 584.6,
+      "fine": 615.9
+    },
+    {
+      "clip_id": "MwlDW2uo1dg-4",
+      "video_id": "MwlDW2uo1dg",
+      "video_title": "Dobbiamo parlare...",
+      "hook": "350 euro a video, ne tornano 10",
+      "r2_key": "reels/MwlDW2uo1dg/MwlDW2uo1dg-4.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/MwlDW2uo1dg/MwlDW2uo1dg-4.mp4",
+      "caption": "350 euro di costi per video. Ne tornano indietro 10.\nI numeri veri di un canale YouTube di nicchia, detti senza filtri.\nLe visualizzazioni non pagano le bollette: lo dicono i conti, non le opinioni.\n\n#youtube #creatoridicontenuti #businessonline #numeri #nicchia #trasparenza #crescitapersonale\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-27T20:55:20Z",
+      "testo": "350 euro a video per... 2000 visualizzazioni per rifarci indietro 10 euro, non è un granché. Poi, per carità, sicuramente ci sono altre questioni, c'è la community, se tu volessi essere... La community è una delle cose, ad esempio, che io ho lanciato per, da una parte, rendere il progetto più sostenibile, dall'altra aiutare ancora più persone in modo più dettagliato. In un certo senso credo di starcela facendo, però, come dire, per quanto sia una community incredibile, nel senso che le persone che sono dentro sono di una qualità estrema, su questo non c'è dubbio, ne hanno poi conversazioni interessantissime, da cui prendo tanto anche io, rimane comunque un qualcosa di nicchia.",
+      "inizio": 736.5,
+      "fine": 775.3
+    }
+  ],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1936,7 +1973,8 @@
     "B5qaAvZuTe4",
     "V2cYNMbpBy0",
     "lBolWOQFYTo",
-    "AN1XunM_a8A"
+    "AN1XunM_a8A",
+    "MwlDW2uo1dg"
   ],
   "sospese": [
     {
@@ -2332,7 +2370,7 @@
       "motivo": "il banner promette una storia che la clip non racconta. «Conosci la storia dell'elefante e del palo?»: di elefanti e di pali, in quei 36 secondi, non si parla MAI — si parla di «ho bisogno di un viaggio per trovare me stesso», dei limiti mentali e del fatto che tutto e una scelta. Misurato: delle quattro parole piene del banner (conosci, storia, elefante, palo) zero si sentono nella clip. E non e colpa del modello che l'ha scritto di suo: il banner di partenza era «Se hai una vita di merda è colpa tua», bocciato perche non nominava l'argomento, e la RISCRITTURA e uscita scollegata — passava solo dalla prova a freddo («la riga regge da sola?»), che quella riga la promuove, e non dai controlli sul parlato. Da oggi la riscrittura ripassa anche quelli. La clip ha contenuto buono: si rifa' con un banner che dica quello che dice davvero."
     }
   ],
-  "last_archive_at": "2026-12-26T12:54:17Z",
+  "last_archive_at": "2026-12-27T20:55:20Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
