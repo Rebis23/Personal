@@ -239,6 +239,17 @@ for funzione in ("nomina_argomento", "radicato", "numeri_non_detti"):
           f"aggancio.{funzione}(" in entrata and f"aggancio.{funzione}(" in uscita)
 check("e sta scritto che mezza lezione non e una lezione",
       "Mezza lezione imparata non e una lezione" in entrata)
+# E LA TERZA PORTA, trovata il 26/12: la RISCRITTURA. Un banner bocciato va a
+# riscrittura, e la riga nuova passava solo dalla prova a freddo («regge da
+# sola?») e non dai controlli sul parlato — cosi e uscito «Conosci la storia
+# dell'elefante e del palo?» su una clip dove elefanti e pali non si nominano
+# mai (radicato: 0 parole piene su 4). Stessa porta dell'accorciatore, altro
+# cardine. Il caso sta in prove/respinti.py.
+check("anche la riscrittura passa dallo stesso controllo",
+      "_banner_scollegato(usable[i].hook" in entrata)
+check("e lo fa PRIMA della prova a freddo, che e una chiamata a pagamento",
+      entrata.index("_banner_scollegato(usable[i].hook")
+      < entrata.index("ricontrollo = prova_a_freddo("))
 
 print("\n— e anche sul banner scritto dal modello —")
 cervello = inspect.getsource(B.select_clips)

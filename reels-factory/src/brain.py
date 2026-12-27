@@ -731,6 +731,46 @@ def select_clips(
             print(f"   ✍️ riscritto → «{hook[:60]}»")
             usable[i].hook = hook
 
+        # E IL RIFACIMENTO RIPASSA ANCHE I CONTROLLI SUL PARLATO, non solo la
+        # prova a freddo. QUARTA VOLTA CHE INCONTRO LA STESSA FORMA.
+        #
+        # Il 26/12, corsa 457:
+        #
+        #   🎯 hook fuori tema «Se hai una vita di merda è colpa tua» — la
+        #      clip parla di «la responsabilità delle scelte»
+        #   ✍️ riscritto → «Conosci la storia dell'elefante e del palo?»
+        #
+        # Di elefanti e di pali, in quella clip, non si parla MAI: parla di
+        # viaggi per trovare se stessi e di scelte. Misurato dopo:
+        # radicato(«Conosci la storia dell'elefante e del palo?», parlato)
+        # torna (False, 0, 4) — zero parole piene su quattro. Il controllo
+        # l'avrebbe bocciato, ma era gia passato, cento righe prima, sulla
+        # frase che la riscrittura ha sostituito.
+        #
+        # La prova a freddo qui sotto non poteva vederlo: chiede se la riga
+        # regge da sola, e «Conosci la storia dell'elefante e del palo?»
+        # regge benissimo. Quello che non regge e il legame con QUESTA clip.
+        #
+        # Le altre tre volte: il cold open montato per ultimo (sei regole
+        # scavalcate), il banner da due parole uscito dall'accorciatore, il
+        # banner accorciato che perdeva l'argomento. Il 22/12 ho scritto che
+        # mezza lezione non e una lezione e ho chiuso la porta
+        # dell'accorciatore; questa era l'altra porta, e il prompt di
+        # riscrittura che dice «resta fedele a cio che viene detto davvero
+        # nella clip» non e un controllo, e un augurio.
+        #
+        # Va prima della prova a freddo anche per un motivo pratico: questo
+        # non costa niente, quella e una chiamata. Si scarta gratis, e si
+        # paga solo per quello che e rimasto in piedi.
+        for i in list(nuovi):
+            perche = _banner_scollegato(usable[i].hook, usable[i],
+                                        timed_transcript)
+            if perche:
+                print(f"   🔙 anche la riscrittura e scollegata: "
+                      f"«{usable[i].hook}» — {perche}")
+                usable[i].hook = prima[i]
+                nuovi.pop(i, None)
+
         # Il rifacimento va ricontrollato con lo stesso metro, altrimenti la
         # seconda stesura passa solo perche e la seconda.
         if nuovi:

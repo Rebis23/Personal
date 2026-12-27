@@ -243,6 +243,50 @@ fuori, log = gira(
 check("bocciata sul parlato e riscritta bene: esce col banner nuovo",
       [c.hook for c in fuori] == [BUONA, "Quale personalità lasciar morire"])
 
+print("\n— la riscrittura ripassa anche i controlli sul parlato —")
+# IL CASO DEL 26/12, corsa 457:
+#
+#   🎯 hook fuori tema «Se hai una vita di merda è colpa tua»
+#   ✍️ riscritto → «Conosci la storia dell'elefante e del palo?»
+#
+# Di elefanti e di pali, in quella clip, non si parla mai. La prova a freddo
+# non poteva vederlo: quella riga regge benissimo da sola — quello che non
+# regge e il legame con QUESTA clip. Quarta volta che un banner nasce dopo i
+# controlli e nessuno lo guarda piu (cold open, accorciatore due volte, e ora
+# la riscrittura).
+ELEFANTE = "Conosci la storia dell'elefante e del palo?"
+FUORI_TEMA = "Se hai una vita di merda è colpa tua"
+clips = [FintaClip(0, BUONA, "il lavoro"),
+         FintaClip(100, FUORI_TEMA, "la responsabilità delle scelte")]
+fuori, log = gira(
+    clips,
+    freddo={0: (True, "ok"), 1: (True, "ok")},
+    tema_ok={FUORI_TEMA: False},          # bocciata sul tema, va a riscrittura
+    riscritture={1: ELEFANTE},
+    ricontrollo={0: (True, "regge da sola")},   # a freddo la nuova riga regge
+    radicato_ok={ELEFANTE: False},        # ma nel parlato non si ritrova
+)
+check("la clip con la riscrittura scollegata non esce",
+      [c.hook for c in fuori] == [BUONA])
+check("e il log dice che e la RISCRITTURA a essere scollegata",
+      "anche la riscrittura e scollegata" in log and ELEFANTE in log)
+check("e la prova a freddo non c'entra: quella l'aveva promossa",
+      "regge da sola" not in log.split("anche la riscrittura")[0][-200:])
+
+# E quando la riscrittura e radicata, esce come prima: il controllo nuovo non
+# deve mangiarsi anche le riscritture buone.
+clips = [FintaClip(0, BUONA, "il lavoro"),
+         FintaClip(100, FUORI_TEMA, "la responsabilità delle scelte")]
+fuori, log = gira(
+    clips,
+    freddo={0: (True, "ok"), 1: (True, "ok")},
+    tema_ok={FUORI_TEMA: False},
+    riscritture={1: "Le scelte sono tutta responsabilità tua"},
+    ricontrollo={0: (True, "ok")},
+)
+check("una riscrittura radicata esce col banner nuovo",
+      [c.hook for c in fuori] == [BUONA, "Le scelte sono tutta responsabilità tua"])
+
 print("\n— una clip che nessuno boccia passa liscia —")
 # «Altra buona» erano due parole, e dal 20/12 un banner sotto le tre parole
 # viene bocciato da solo (aggancio.MIN_PAROLE, vedi prove/pavimento.py):

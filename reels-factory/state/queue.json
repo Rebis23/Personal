@@ -621,19 +621,6 @@
   ],
   "queue": [
     {
-      "clip_id": "AN1XunM_a8A-1",
-      "video_id": "AN1XunM_a8A",
-      "video_title": "How to figure out who you are and what you really want",
-      "hook": "Conosci la storia dell'elefante e del palo?",
-      "r2_key": "reels/AN1XunM_a8A/AN1XunM_a8A-1.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/AN1XunM_a8A/AN1XunM_a8A-1.mp4",
-      "caption": "Tutto è una scelta. Ed è pericoloso, perché la scelta ti scarica addosso tutta la responsabilità.\nMa è anche l'unica buona notizia: se vuoi una vita diversa, ti basta scegliere.\nL'elefante legato al palo potrebbe sradicarlo in un secondo. Non lo fa perché è convinto di non riuscirci.\n\n#responsabilita #scelte #crescitapersonale #mentalita #limiti #mindset\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-26T12:49:50Z",
-      "testo": "si sente spesso, ho bisogno di un viaggio per trovare me stesso, ah perché non so esattamente cosa voglio, e viviamo la vita imponendoci questi limiti mentali, secondo cui poi viviamo, che ci condizionano, cambiano le sorti della nostra vita, che in realtà non esistono e sono tutti nella nostra mente. Quando in realtà tutto quanto è una scelta, e questo da una parte è estremamente pericoloso, perché le scelte danno a noi la responsabilità, quindi se io sbaglio, se ho una vita di merda, è tutta responsabilità mia, ma la cosa interessante è che se io ho una vita bella, o se io voglio avere una vita bella, mi basta scegliere,",
-      "inizio": 38.9,
-      "fine": 75.2
-    },
-    {
       "clip_id": "AN1XunM_a8A-2",
       "video_id": "AN1XunM_a8A",
       "video_title": "How to figure out who you are and what you really want",
@@ -2338,6 +2325,18 @@
       "created_at": "2026-12-25T13:50:40Z",
       "sospesa_il": "2026-12-26T08:19:28Z",
       "motivo": "il banner promette una cosa che in questa clip non c'e. «Ho dormito con lo scotch sulla bocca» fa aspettare il racconto dell'esperimento; la clip invece spiega perche respirare dalla bocca fa male (il viso si restringe, meno ossigeno) e di scotch non parla mai. Il controllo sulle parole in comune l'ha lasciata passare col minimo, grazie a «bocca». Il contenuto e buono: va rifatta con un banner che dica quello che la clip dice davvero, tipo «Respiri dalla bocca? Ti cambia la faccia»."
+    },
+    {
+      "clip_id": "AN1XunM_a8A-1",
+      "video_id": "AN1XunM_a8A",
+      "video_title": "How to figure out who you are and what you really want",
+      "hook": "Conosci la storia dell'elefante e del palo?",
+      "r2_key": "reels/AN1XunM_a8A/AN1XunM_a8A-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/AN1XunM_a8A/AN1XunM_a8A-1.mp4",
+      "caption": "Tutto è una scelta. Ed è pericoloso, perché la scelta ti scarica addosso tutta la responsabilità.\nMa è anche l'unica buona notizia: se vuoi una vita diversa, ti basta scegliere.\nL'elefante legato al palo potrebbe sradicarlo in un secondo. Non lo fa perché è convinto di non riuscirci.\n\n#responsabilita #scelte #crescitapersonale #mentalita #limiti #mindset\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-26T12:49:50Z",
+      "sospesa_il": "2026-12-27T08:18:59Z",
+      "motivo": "il banner promette una storia che la clip non racconta. «Conosci la storia dell'elefante e del palo?»: di elefanti e di pali, in quei 36 secondi, non si parla MAI — si parla di «ho bisogno di un viaggio per trovare me stesso», dei limiti mentali e del fatto che tutto e una scelta. Misurato: delle quattro parole piene del banner (conosci, storia, elefante, palo) zero si sentono nella clip. E non e colpa del modello che l'ha scritto di suo: il banner di partenza era «Se hai una vita di merda è colpa tua», bocciato perche non nominava l'argomento, e la RISCRITTURA e uscita scollegata — passava solo dalla prova a freddo («la riga regge da sola?»), che quella riga la promuove, e non dai controlli sul parlato. Da oggi la riscrittura ripassa anche quelli. La clip ha contenuto buono: si rifa' con un banner che dica quello che dice davvero."
     }
   ],
   "last_archive_at": "2026-12-26T12:54:17Z",

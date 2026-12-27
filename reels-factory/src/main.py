@@ -1077,6 +1077,23 @@ def cmd_publish() -> int:
         "ig_media_id": result["ig_media_id"],
         "permalink": result["permalink"],
         "published_at": state_mod.now_iso(),
+        # DA DOVE A DOVE, dentro il video lungo. Due numeri, e servono a
+        # misurare una cosa che oggi non si puo misurare.
+        #
+        # Il 26/12 due clip in coda dallo stesso video si sovrapponevano per
+        # 14,2 secondi su 33,8 — la seconda era per il 42% la prima. Volevo
+        # sapere quanto spesso succede, e la risposta e stata: non si puo
+        # sapere, perche delle 156 clip pubblicate NESSUNA tiene la finestra
+        # (il controllo sulle gemelle guarda solo la coda, e la coda si
+        # svuota). Un caso solo non e una distribuzione, e su un caso solo
+        # non si scrive una regola: le ultime due volte che l'ho fatto —
+        # la frazione di frasi corte, RADICI_MINIME — il numero era sbagliato.
+        #
+        # Quindi oggi non si decide niente: si comincia a tenere il dato, e
+        # fra qualche settimana ci sara qualcosa su cui ragionare. Costa due
+        # numeri per Reel.
+        "inizio": clip.get("inizio"),
+        "fine": clip.get("fine"),
     }
 
     # La ricevuta viene scritta PRIMA dello stato. Il 28/08 il Reel e uscito
