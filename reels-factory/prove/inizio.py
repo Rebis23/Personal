@@ -254,8 +254,12 @@ PARLATO = dette("molte persone utilizzano questo approccio e tu non devi "
 msg = A.quasi_trovata(PARLATO,
                       "molte persone utilizzano l'approccio, e tu non vuoi "
                       "essere uno di questi", 100.0, 200.0)
+# Erano 12 fino al 28/12 e adesso sono 13: «l'approccio» conta due pezzi,
+# perche dal 28/12 chi cerca nel parlato spezza le elisioni come le spezza
+# Whisper (vedi spezza_elisioni, e la sezione in fondo a questo file). Le
+# parole del banner si contano ancora come prima: quello non si e toccato.
 check(f"dice quante parole combaciano ({msg[:38]})",
-      "le prime 3 parole su 12" in msg)
+      "le prime 3 parole su 13" in msg)
 check("e riporta il parlato vero, cosi si vede la differenza",
       "questo approccio" in msg)
 check("e il secondo in cui succede", "100s" in msg)
@@ -276,6 +280,45 @@ import builtins
 vero = builtins.open
 check("se inizio.md sparisce resta una regola, non il vuoto",
       len(A._regole_inizio()) > 50)
+
+print("\n— l'elisione staccata da Whisper non butta piu una clip —")
+# MISURATO IL 28/12 su sei lavorazioni: «la riga d'apertura non si e
+# ritrovata nell'audio» ha buttato quattro clip. Tre erano giuste (il modello
+# aveva inventato la riga), una no:
+#
+#   ⚠️ «Il tuo stato d'animo segue le azioni che fai» non si ritrova nell'audio
+#      ↳ combaciano le prime 3 parole su 9, a 300s, dove il parlato dice
+#        «il tuo stato d 'animo segue le azioni che»
+#
+# Quella frase c'era, identica. Whisper aveva staccato l'elisione in due
+# parole («d» e «'animo»), il modello l'aveva scritta attaccata, e il
+# confronto si fermava alla quarta parola per sempre.
+SPEZZATO = dette("e poi il tuo stato d 'animo segue le azioni che fai "
+                 "perche cosi funziona")
+check("la frase col d'animo attaccato adesso si ritrova",
+      A.trova_nel_parlato(SPEZZATO, "Il tuo stato d'animo segue le azioni "
+                                    "che fai", 100.0, 200.0) is not None)
+check("e la diagnostica conta le parole come le conta la ricerca",
+      "10 parole su 10" in A.quasi_trovata(
+          SPEZZATO, "Il tuo stato d'animo segue le azioni che fai",
+          100.0, 200.0))
+
+# E LE RIGHE DAVVERO INVENTATE RESTANO FUORI: sono le altre due cadute
+# misurate lo stesso giorno, dove non combaciava NESSUNA parola.
+for inventata in ("C'è una bellissima frase che disse in una trasmissione "
+                  "Fedez a suo figlio",
+                  "c'è un tipo di terapia che si chiama terapia d'urto"):
+    check(f"«{inventata[:34]}...» resta fuori",
+          A.trova_nel_parlato(SPEZZATO, inventata, 100.0, 200.0) is None)
+
+# E IL CONTEGGIO DELLE PAROLE DEL BANNER NON SI TOCCA. Se spezza_elisioni()
+# finisse dentro parole(), «Conosci la storia dell'elefante e del palo?»
+# passerebbe da 7 parole a 8 e tutte le soglie misurate — MAX_PAROLE,
+# MIN_PAROLE, la distribuzione dei 172 banner — si sposterebbero sotto i piedi.
+check("«dell'elefante» resta una parola sola per chi conta i banner",
+      A.quante("Conosci la storia dell'elefante e del palo?") == 7)
+check("ma due per chi cerca nel parlato",
+      A.spezza_elisioni(A.parole("dell'elefante")) == ["dell", "elefante"])
 
 print(f"\n{ok} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)

@@ -441,8 +441,13 @@ def quasi_trovata(words: list[dict], frase: str,
     confronto e troppo stretto, se non si somigliano il modello ha
     riscritto. Non decide niente, fa vedere.
     """
-    cercate = parole(frase)
-    dentro = [(w, parole(w["word"])) for w in words if da - 0.5 <= w["start"] <= a]
+    # Le elisioni si spezzano qui come in _cerca(): se il messaggio contasse
+    # le parole in un modo e la ricerca in un altro, direbbe «combaciano le
+    # prime 3 su 9» mentre il confronto vero ne guarda dieci. Un messaggio
+    # che misura una cosa diversa da quella che decide e un indizio falso.
+    cercate = spezza_elisioni(parole(frase))
+    dentro = [(w, spezza_elisioni(parole(w["word"])))
+              for w in words if da - 0.5 <= w["start"] <= a]
     piatte = [(p, w["start"]) for w, pp in dentro for p in pp]
     if not cercate or not piatte:
         return "(niente parlato in questo tratto)"
@@ -463,6 +468,45 @@ def quasi_trovata(words: list[dict], frase: str,
             f"{piatte[dove][1]:.0f}s, dove il parlato dice «{coda}»")
 
 
+def spezza_elisioni(pezzi: list[str]) -> list[str]:
+    """Le stesse parole, con le elisioni spezzate come le spezza Whisper.
+
+    SERVE SOLO A CERCARE UNA FRASE DENTRO IL PARLATO, e il 28/12 ho misurato
+    quanto costava non averlo. Il 25/12 una clip buona e stata buttata cosi:
+
+        ⚠️ «Il tuo stato d'animo segue le azioni che fai» non si ritrova
+           nell'audio
+           ↳ combaciano le prime 3 parole su 9, a 300s, dove il parlato dice
+             «il tuo stato d 'animo segue le azioni che»
+
+    Quella frase C'ERA, identica. Whisper aveva staccato l'elisione — «d» e
+    «'animo» come due parole — e il modello l'aveva scritta attaccata, quindi
+    il confronto si fermava alla quarta parola per sempre. E' lo stesso
+    difetto per cui a settembre ho scritto ricuci(), applicato ai banner e
+    mai alla ricerca nel parlato.
+
+    Spezzare tutt'e due le parti sull'apostrofo le rimette d'accordo: «d'animo»
+    diventa «d» + «animo» da una parte e dall'altra.
+
+    NON si tocca parole(): quella conta le parole del banner, e li il numero
+    conta davvero (MAX_PAROLE = 7, MIN_PAROLE = 3, e la distribuzione dei 172
+    banner che ho misurato il 20/12). Con l'apostrofo spezzato «Conosci la
+    storia dell'elefante e del palo?» passerebbe da 7 parole a 8, e tutte le
+    soglie misurate si sposterebbero sotto i piedi. Qui invece si cerca, e
+    cercare non conta niente.
+
+    Quello che il 28/12 NON cambia: le righe davvero inventate restano fuori.
+    Le altre due cadute misurate erano «C'è una bellissima frase che disse in
+    una trasmissione Fedez a suo figlio» (nessuna delle 13 parole combacia) e
+    «c'è un tipo di terapia che si chiama terapia d'urto» (nessuna delle 10):
+    li non c'e elisione che tenga, il modello non ha copiato dal parlato.
+    """
+    fuori: list[str] = []
+    for p in pezzi:
+        fuori.extend(x for x in p.split("'") if x)
+    return fuori
+
+
 def _cerca(words: list[dict], cercate: list[str],
            da: float, a: float) -> tuple[float, float] | None:
     """(quando comincia, quando finisce) la frase cercata, o None.
@@ -473,8 +517,12 @@ def _cerca(words: list[dict], cercate: list[str],
     attacca o stacca una parola, e pretendere il calco esatto farebbe
     fallire proprio sulle frasi lunghe, che sono quelle che ne hanno piu
     bisogno.
+
+    E le elisioni si spezzano da tutt'e due le parti: vedi spezza_elisioni(),
+    che e la riparazione del 28/12 e costava una clip a lavorazione.
     """
-    dentro = [(w, parole(w["word"])) for w in words if da - 0.5 <= w["start"] <= a]
+    dentro = [(w, spezza_elisioni(parole(w["word"])))
+              for w in words if da - 0.5 <= w["start"] <= a]
     piatte: list[tuple[str, float, float]] = []
     for w, pp in dentro:
         for p in pp:
@@ -482,6 +530,7 @@ def _cerca(words: list[dict], cercate: list[str],
     if not piatte:
         return None
 
+    cercate = spezza_elisioni(cercate)
     testo = [p for p, _, _ in piatte]
     minimo = max(3, int(len(cercate) * 0.75))
     # Si prova prima con la frase intera, poi accorciandola dalla coda.
