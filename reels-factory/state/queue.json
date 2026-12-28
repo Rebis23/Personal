@@ -631,19 +631,6 @@
   ],
   "queue": [
     {
-      "clip_id": "MwlDW2uo1dg-2",
-      "video_id": "MwlDW2uo1dg",
-      "video_title": "Dobbiamo parlare...",
-      "hook": "Non voglio diventare uno YouTuber",
-      "r2_key": "reels/MwlDW2uo1dg/MwlDW2uo1dg-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/MwlDW2uo1dg/MwlDW2uo1dg-2.mp4",
-      "caption": "Il modo più veloce per crescere su YouTube è fare video generalisti. E io non lo voglio fare.\nRestare verticale costa numeri. Diventare YouTuber costa la missione.\nA volte il problema non è la strategia: è il mezzo.\n\n#youtube #crescitapersonale #scelte #ambizione #contenuti #missione\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-27T20:50:55Z",
-      "testo": "io non voglio diventare un YouTuber. Forse qui è una questione... di definizioni, però a me diventare uno YouTuber non interessa, e quindi questi video generalisti che dovrei fare, che magari toccano la crescita personale, c'è un video sui sogni lucidi che sto preparando da tanto tempo, si possono anche fare, ma io preferirei rimanere verticale sulla crescita personale, solo che se rimango verticale questo non soddisfa la mia ambizione, non rispetta la mia missione, la grandezza della mia missione, quindi forse non è il mezzo giusto.",
-      "inizio": 584.6,
-      "fine": 615.9
-    },
-    {
       "clip_id": "MwlDW2uo1dg-4",
       "video_id": "MwlDW2uo1dg",
       "video_title": "Dobbiamo parlare...",
@@ -1926,6 +1913,16 @@
       "published_at": "2026-12-27T17:00:24Z",
       "inizio": 301.9,
       "fine": 335.7
+    },
+    {
+      "clip_id": "MwlDW2uo1dg-2",
+      "video_id": "MwlDW2uo1dg",
+      "hook": "Non voglio diventare uno YouTuber",
+      "ig_media_id": "18118979582181761",
+      "permalink": "https://www.instagram.com/reel/DhfuBEiO9q0/",
+      "published_at": "2026-12-28T14:29:51Z",
+      "inizio": 584.6,
+      "fine": 615.9
     }
   ],
   "archive_done": [
