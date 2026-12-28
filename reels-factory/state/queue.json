@@ -629,21 +629,7 @@
       ]
     }
   ],
-  "queue": [
-    {
-      "clip_id": "MwlDW2uo1dg-4",
-      "video_id": "MwlDW2uo1dg",
-      "video_title": "Dobbiamo parlare...",
-      "hook": "350 euro a video, ne tornano 10",
-      "r2_key": "reels/MwlDW2uo1dg/MwlDW2uo1dg-4.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/MwlDW2uo1dg/MwlDW2uo1dg-4.mp4",
-      "caption": "350 euro di costi per video. Ne tornano indietro 10.\nI numeri veri di un canale YouTube di nicchia, detti senza filtri.\nLe visualizzazioni non pagano le bollette: lo dicono i conti, non le opinioni.\n\n#youtube #creatoridicontenuti #businessonline #numeri #nicchia #trasparenza #crescitapersonale\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-27T20:55:20Z",
-      "testo": "350 euro a video per... 2000 visualizzazioni per rifarci indietro 10 euro, non è un granché. Poi, per carità, sicuramente ci sono altre questioni, c'è la community, se tu volessi essere... La community è una delle cose, ad esempio, che io ho lanciato per, da una parte, rendere il progetto più sostenibile, dall'altra aiutare ancora più persone in modo più dettagliato. In un certo senso credo di starcela facendo, però, come dire, per quanto sia una community incredibile, nel senso che le persone che sono dentro sono di una qualità estrema, su questo non c'è dubbio, ne hanno poi conversazioni interessantissime, da cui prendo tanto anche io, rimane comunque un qualcosa di nicchia.",
-      "inizio": 736.5,
-      "fine": 775.3
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1923,6 +1909,16 @@
       "published_at": "2026-12-28T14:29:51Z",
       "inizio": 584.6,
       "fine": 615.9
+    },
+    {
+      "clip_id": "MwlDW2uo1dg-4",
+      "video_id": "MwlDW2uo1dg",
+      "hook": "350 euro a video, ne tornano 10",
+      "ig_media_id": "18131399785913112",
+      "permalink": "https://www.instagram.com/reel/DhgNnvihvZ2/",
+      "published_at": "2026-12-28T19:06:31Z",
+      "inizio": 736.5,
+      "fine": 775.3
     }
   ],
   "archive_done": [
