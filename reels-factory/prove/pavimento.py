@@ -247,6 +247,16 @@ check("e sta scritto che mezza lezione non e una lezione",
 # cardine. Il caso sta in prove/respinti.py.
 check("anche la riscrittura passa dallo stesso controllo",
       "_banner_scollegato(usable[i].hook" in entrata)
+# MA SENZA IL CONFRONTO CON L'ETICHETTA, corretto il 29/12 dopo che alla prima
+# lavorazione piena aveva tolto tre clip con banner buoni: una riscrittura
+# nasce apposta per dire la stessa cosa con altre parole, quindi non puo avere
+# parole in comune con l'etichetta scritta prima. Resta il giudice vero, il
+# parlato. Il caso sta in prove/respinti.py.
+check("e senza il confronto con l'etichetta, che sulle riscritture non vale",
+      "timed_transcript, tema=False" in entrata)
+check("mentre sull'accorciato il confronto resta",
+      "tema=False" not in entrata.split("corti = aggancio.accorcia(")[1]
+      .split("# E IL RIFACIMENTO")[0])
 check("e lo fa PRIMA della prova a freddo, che e una chiamata a pagamento",
       entrata.index("_banner_scollegato(usable[i].hook")
       < entrata.index("ricontrollo = prova_a_freddo("))

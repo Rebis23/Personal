@@ -273,6 +273,31 @@ check("e il log dice che e la RISCRITTURA a essere scollegata",
 check("e la prova a freddo non c'entra: quella l'aveva promossa",
       "regge da sola" not in log.split("anche la riscrittura")[0][-200:])
 
+# E IL CONFRONTO CON L'ETICHETTA NON VALE PER LE RISCRITTURE, misurato il
+# 29/12 sulla corsa 465: il controllo messo il 27 ha tolto tre clip con banner
+# BUONI, perche la riga nuova non aveva parole in comune con l'etichetta
+# vecchia — «università/genitori» contro «studiare per le aspettative altrui»
+# dicono la stessa cosa con parole diverse. Una riscrittura nasce apposta per
+# dirlo altrimenti: confrontarla con l'etichetta misura solo quanto il
+# modello si e ripetuto.
+RIFATTO_BENE = "Fai l'università per i tuoi genitori?"
+clips = [FintaClip(0, BUONA, "il lavoro"),
+         FintaClip(100, "Fai l'università per far contenti i tuoi genitori",
+                   "studiare per le aspettative altrui")]
+fuori, log = gira(
+    clips,
+    freddo={0: (True, "ok"), 1: (True, "ok")},
+    tema_ok={"Fai l'università per far contenti i tuoi genitori": False,
+             RIFATTO_BENE: False},     # nemmeno la riga nuova «nomina» l'etichetta
+    riscritture={1: RIFATTO_BENE},
+    ricontrollo={0: (True, "ok")},
+    # ...ma nel parlato si ritrova, ed e quello che conta.
+)
+check("una riscrittura radicata esce anche se non combacia con l'etichetta",
+      [c.hook for c in fuori] == [BUONA, RIFATTO_BENE])
+check("e il log non la segnala come scollegata",
+      "anche la riscrittura e scollegata" not in log)
+
 # E quando la riscrittura e radicata, esce come prima: il controllo nuovo non
 # deve mangiarsi anche le riscritture buone.
 clips = [FintaClip(0, BUONA, "il lavoro"),

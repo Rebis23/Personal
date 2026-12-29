@@ -534,7 +534,8 @@ def _perche_si_e_fermata(client, model: str, system: str, user: str) -> str:
         return f"(non si e potuto leggere stop_reason: {type(e).__name__})"
 
 
-def _banner_scollegato(banner: str, clip, timed_transcript: str) -> str | None:
+def _banner_scollegato(banner: str, clip, timed_transcript: str, *,
+                       tema: bool = True) -> str | None:
     """Perche questo banner non si regge su questa clip, o None se si regge.
 
     Sono gli stessi tre controlli che il giro dentro select_clips fa sul
@@ -546,8 +547,43 @@ def _banner_scollegato(banner: str, clip, timed_transcript: str) -> str | None:
     se domani se ne aggiunge un quarto la' dentro, va aggiunto anche qui, e
     prove/pavimento.py lo verifica contando che le due liste nominino le stesse
     funzioni.
+
+    `tema=False` TOGLIE IL CONFRONTO CON L'ETICHETTA, e il 29/12 ho misurato
+    perche serve. Il 27/12 ho messo questo controllo anche sulle riscritture;
+    alla prima lavorazione piena, corsa 465, ha tolto TRE clip:
+
+        🔙 «Fai l'università per i tuoi genitori?» — non nomina piu
+           l'argomento («studiare per le aspettative altrui»)
+        🔙 «Perché dopo la laurea non sei felice?» — non nomina piu
+           l'argomento («il traguardo che non arriva mai»)
+        🔙 «Se niente conta, perché fare qualcosa?» — non nomina piu
+           l'argomento («il nichilismo e il senso»)
+
+    Tutt'e tre quei banner sono BUONI: dicono esattamente di cosa parla la
+    clip. A bocciarli e stato il confronto con l'etichetta, che chiede una
+    parola piena in comune — «università/genitori» contro «studiare/
+    aspettative/altrui» non ne hanno nessuna, pur dicendo la stessa cosa.
+
+    E si capisce perche solo sulle riscritture: l'etichetta e il banner di
+    PRIMA li scrive il modello nello stesso respiro, quindi qualche parola in
+    comune ce l'hanno quasi sempre. Una riscrittura invece nasce apposta per
+    dirlo con altre parole — il prompt le chiede di nominare l'argomento in
+    modo concreto — e il vocabolario cambia. Confrontare la riga nuova con
+    l'etichetta vecchia misura solo quanto il modello si e ripetuto.
+
+    Sul banner accorciato il confronto invece serve e resta: li il testo e un
+    RITAGLIO di una frase gia approvata, e perdere la parola che nomina
+    l'argomento e proprio il difetto («Su YouTube non vince chi è più
+    intelligente» tagliato a «Non vince chi è più intelligente», «Fai ciò che
+    ami: la bugia più grande» tagliato a «La bugia più grande»).
+
+    Quello che tiene in piedi il controllo sulle riscritture resta: il
+    parlato. «Conosci la storia dell'elefante e del palo?» — il caso che il
+    27/12 mi ha fatto scrivere tutto questo — cade lo stesso, con 0 parole
+    piene su 4 ritrovate nella clip.
     """
-    if not aggancio.nomina_argomento(banner, getattr(clip, "argomento", "")):
+    if tema and not aggancio.nomina_argomento(banner,
+                                              getattr(clip, "argomento", "")):
         return (f"non nomina piu l'argomento della clip "
                 f"(«{getattr(clip, 'argomento', '')}»)")
     finestra = transcript.finestra(timed_transcript, clip.start_seconds,
@@ -762,9 +798,16 @@ def select_clips(
         # Va prima della prova a freddo anche per un motivo pratico: questo
         # non costa niente, quella e una chiamata. Si scarta gratis, e si
         # paga solo per quello che e rimasto in piedi.
+        #
+        # CORRETTO IL 29/12, UN GIORNO DOPO AVERLO MESSO: `tema=False`. Alla
+        # prima lavorazione piena questo controllo ha tolto tre clip con
+        # banner buoni, perche confrontava la riga NUOVA con l'etichetta
+        # VECCHIA e chiedeva una parola in comune. Il perche sta per esteso
+        # in _banner_scollegato(). Qui resta il giudice che conta, il
+        # parlato: e quello che boccia l'elefante.
         for i in list(nuovi):
             perche = _banner_scollegato(usable[i].hook, usable[i],
-                                        timed_transcript)
+                                        timed_transcript, tema=False)
             if perche:
                 print(f"   🔙 anche la riscrittura e scollegata: "
                       f"«{usable[i].hook}» — {perche}")
