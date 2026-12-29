@@ -627,9 +627,60 @@
         "MwlDW2uo1dg-2",
         "MwlDW2uo1dg-4"
       ]
+    },
+    {
+      "video_id": "SrSjLh-k6xU",
+      "title": "Come NON Vivere La Vita da SPETTATORE",
+      "status": "done",
+      "processed_at": "2026-12-29T03:16:16Z",
+      "clips": [
+        "SrSjLh-k6xU-1",
+        "SrSjLh-k6xU-2",
+        "SrSjLh-k6xU-3"
+      ]
     }
   ],
-  "queue": [],
+  "queue": [
+    {
+      "clip_id": "SrSjLh-k6xU-1",
+      "video_id": "SrSjLh-k6xU",
+      "video_title": "Come NON Vivere La Vita da SPETTATORE",
+      "hook": "I tuoi valori sono quelli dei genitori?",
+      "r2_key": "reels/SrSjLh-k6xU/SrSjLh-k6xU-1.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/SrSjLh-k6xU/SrSjLh-k6xU-1.mp4",
+      "caption": "I valori con cui prendi le decisioni non sono tuoi: te li hanno passati.\nGenitori, amici, società. Tu li hai solo accettati senza accorgertene.\nFinché il filtro è in affitto, la vita che costruisci è di qualcun altro.\n\n#consapevolezza #crescitapersonale #credenze #mentalita #psicologia #decisioni #autenticita\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-29T03:11:17Z",
+      "testo": "Il mondo ci lancia degli input, che possono essere conversazioni, persone, avvenimenti, cose fortunate o sfortunate, che però in quel momento non sono ancora positive o negative, sono semplicemente eventi. Quello che accade però è che noi andiamo a filtrare questi eventi, a percepire questi eventi, secondo quello che è il nostro filtro. Il problema è che spesso, se tu sei una persona non consapevole, se manchi di consapevolezza, quel filtro lì è in affitto. Perché prima parlavamo di credenze, di paradigmi, di valori, e sono tutte cose che tu hai preso in affitto. Da chi? Dalla società, dai tuoi genitori, dai tuoi amici.",
+      "inizio": 84.8,
+      "fine": 121.3
+    },
+    {
+      "clip_id": "SrSjLh-k6xU-2",
+      "video_id": "SrSjLh-k6xU",
+      "video_title": "Come NON Vivere La Vita da SPETTATORE",
+      "hook": "Compri vestiti di marca per avere approvazione?",
+      "r2_key": "reels/SrSjLh-k6xU/SrSjLh-k6xU-2.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/SrSjLh-k6xU/SrSjLh-k6xU-2.mp4",
+      "caption": "Volo comodo in business class, ma vestito come uno straccione.\nHo amici che spendono migliaia di euro in vestiti eleganti: va benissimo.\nLa differenza non è cosa compri, è se lo scegli tu o ti serve approvazione.\n\n#consapevolezza #identita #autenticita #crescitapersonale #approvazione #stile #scelte\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-29T03:13:22Z",
+      "testo": "Io sono il tipo di persona che vuole volare il business class, ma lo fa con il vestito tipico indonesiano che sembra una gonna e le ciabatte. Ho amici che si vestono con i sandali dappertutto e amici che spendono migliaia di euro in vestiti eleganti per ogni occasione. Perché lo fanno? Perché hanno capito che quello gli piace. Quella è l'espressione di chi sono loro realmente. Non è più un discorso di compro i vestiti di marca perché lo fanno tutti, perché ho bisogno di approvazione. Lo faccio perché mi piacciono.",
+      "inizio": 845.9,
+      "fine": 875.4
+    },
+    {
+      "clip_id": "SrSjLh-k6xU-3",
+      "video_id": "SrSjLh-k6xU",
+      "video_title": "Come NON Vivere La Vita da SPETTATORE",
+      "hook": "Hai la testa come un garage pieno",
+      "r2_key": "reels/SrSjLh-k6xU/SrSjLh-k6xU-3.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/SrSjLh-k6xU/SrSjLh-k6xU-3.mp4",
+      "caption": "Non puoi aggiungere niente a un garage già pieno di roba degli altri.\nE anche se lo lasci pieno, lì dentro non trovi più quello che cerchi.\nIl silenzio non è tempo perso: è fare pulizia.\n\n#silenzio #consapevolezza #abitudini #crescitapersonale #focus #mentalita #intuizione\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-29T03:16:16Z",
+      "testo": "Non puoi sviluppare consapevolezza, aggiungere cose se il garage è già pieno di merda, di inquinamento, di cose che hanno messo le persone dall'esterno. Quindi va svuotato il garage e comunque se anche tu decidessi di lasciarlo pieno sarà più difficile trovare l'oggetto che stai cercando in un garage che è pieno. Quindi è molto meglio fare pulizia. Buttare fuori tutto, riordinare e lasciare le cose indispensabili, tutto il resto fuori. Questo ti permetterà non solo di avere più spazio ma tramite il silenzio di lavorare sulle intuizioni che sono quelle importanti, sono quelle che ti permettono davvero di sviluppare delle idee nuove, un'identità nuova, di ragionare nel modo corretto. Questa è la potenza del silenzio. Fai pulizia.",
+      "inizio": 934.6,
+      "fine": 975.6
+    }
+  ],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -1967,7 +2018,8 @@
     "V2cYNMbpBy0",
     "lBolWOQFYTo",
     "AN1XunM_a8A",
-    "MwlDW2uo1dg"
+    "MwlDW2uo1dg",
+    "SrSjLh-k6xU"
   ],
   "sospese": [
     {
@@ -2363,7 +2415,7 @@
       "motivo": "il banner promette una storia che la clip non racconta. «Conosci la storia dell'elefante e del palo?»: di elefanti e di pali, in quei 36 secondi, non si parla MAI — si parla di «ho bisogno di un viaggio per trovare me stesso», dei limiti mentali e del fatto che tutto e una scelta. Misurato: delle quattro parole piene del banner (conosci, storia, elefante, palo) zero si sentono nella clip. E non e colpa del modello che l'ha scritto di suo: il banner di partenza era «Se hai una vita di merda è colpa tua», bocciato perche non nominava l'argomento, e la RISCRITTURA e uscita scollegata — passava solo dalla prova a freddo («la riga regge da sola?»), che quella riga la promuove, e non dai controlli sul parlato. Da oggi la riscrittura ripassa anche quelli. La clip ha contenuto buono: si rifa' con un banner che dica quello che dice davvero."
     }
   ],
-  "last_archive_at": "2026-12-27T20:55:20Z",
+  "last_archive_at": "2026-12-29T03:16:16Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
