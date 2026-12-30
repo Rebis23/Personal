@@ -100,6 +100,7 @@ def cmd_ingest() -> int:
         archive_pick = v["video_id"]
 
     processed_count = 0
+    non_scaricati: list[str] = []
     for v in candidates:
         if processed_count >= MAX_VIDEOS_PER_RUN:
             print("⏭️ Limite video per esecuzione raggiunto, il resto alla prossima")
@@ -112,7 +113,37 @@ def cmd_ingest() -> int:
             if archive_pick == v["video_id"]:
                 st.setdefault("archive_done", []).append(archive_pick)
                 st["last_archive_at"] = state_mod.now_iso()
+        else:
+            non_scaricati.append(v["video_id"])
         state_mod.save_state(st)
+
+    # UNA CORSA CHE NON HA POTUTO SCARICARE NIENTE NON E' UNA CORSA RIUSCITA.
+    #
+    # Il 30/12 alle 01:13 tutte e tre le vie di scarico erano chiuse insieme:
+    # yt-dlp coi cookie («The provided YouTube account cookies are no longer
+    # valid»), Apify con 401 su tutti e quattro gli actor, Drive non
+    # configurato. Il video c'era, la fabbrica non ha potuto prenderlo, e la
+    # corsa e finita VERDE — perche qui si tornava 0 comunque.
+    #
+    # Una corsa verde che non ha fatto il suo lavoro e lo stesso difetto del
+    # messaggio che mente: nell'elenco delle Azioni non si distingue dalla
+    # notte in cui non c'era niente da fare, e me ne sono accorto solo perche
+    # leggo i log uno per uno ogni mattina. Rossa, invece, GitHub la manda a
+    # Lorenzo da sola.
+    #
+    # Si distingue con cura, perche le tre cose sono diverse:
+    #   nessun video da processare        → 0, non c'era niente da fare
+    #   video processato (anche 0 clip)   → 0, il lavoro e stato fatto
+    #   nessun video scaricabile          → 1, la fabbrica e ferma
+    # _process_video() torna False SOLO quando il download fallisce: quando
+    # la trascrizione e scarna o nessuna clip passa i controlli torna True,
+    # perche li il lavoro e stato fatto e il risultato e zero clip.
+    if non_scaricati and processed_count == 0:
+        print(f"⛔ Nessuno dei {len(non_scaricati)} video candidati si e "
+              f"potuto scaricare: la fabbrica e ferma finche non si sblocca "
+              f"una delle vie (cookie YouTube, APIFY_TOKEN, YT_PROXY o la "
+              f"cartella Drive)")
+        return 1
     return 0
 
 

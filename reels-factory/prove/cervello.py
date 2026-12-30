@@ -146,5 +146,44 @@ check(f"col credito finito si esce al primo colpo ({f.chiamate})",
 check("e il messaggio dice cosa fare, non cosa e successo",
       "ricarica" in guasto)
 
+print("\n— una corsa che non ha potuto scaricare niente finisce ROSSA —")
+# Il 30/12 alle 01:13 tutte e tre le vie di scarico erano chiuse insieme —
+# cookie YouTube scaduti («no longer valid»), Apify 401 su quattro actor su
+# quattro, Drive non configurato — il video c'era, e la corsa e finita VERDE.
+# Nell'elenco delle Azioni non si distingueva dalla notte in cui non c'era
+# niente da fare, e me ne sono accorto solo perche leggo i log a mano.
+#
+# Le tre cose devono restare distinte, e questa prova le tiene distinte
+# leggendo il codice invece che indovinando.
+import inspect                                                # noqa: E402
+from src import main as M                                     # noqa: E402
+
+ingest = inspect.getsource(M.cmd_ingest)
+check("nessun video da processare: si torna 0",
+      "Nessun nuovo video da processare" in ingest
+      and ingest.split("Nessun nuovo video da processare")[1]
+      .split("return")[1].strip().startswith("0"))
+check("nessun video scaricabile: si torna 1",
+      "if non_scaricati and processed_count == 0:" in ingest
+      and ingest.split("if non_scaricati and processed_count == 0:")[1]
+      .split("return")[1].strip().startswith("1"))
+check("e il messaggio dice cosa sbloccare, non solo che e fallito",
+      "APIFY_TOKEN" in ingest and "YT_PROXY" in ingest
+      and "cartella Drive" in ingest)
+# E il confine va difeso dall'altra parte: una trascrizione scarna o zero clip
+# NON sono un fallimento di scarico, e infatti _process_video torna True.
+processo = inspect.getsource(M._process_video)
+check("trascrizione scarna: il lavoro e stato fatto, torna True",
+      'print("   ⏭️ Trascrizione troppo scarna, salto")' in processo
+      and processo.split("Trascrizione troppo scarna")[1]
+      .split("return")[1].strip().startswith("True"))
+check("nessuna clip valida: idem, torna True",
+      "Claude non ha trovato clip valide" in processo
+      and processo.split("Claude non ha trovato clip valide")[1]
+      .split("return")[1].strip().startswith("True"))
+check("e il download fallito e l'UNICO False",
+      processo.count("return False") == 1
+      and "Download impossibile" in processo)
+
 print(f"\n{ok} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)
