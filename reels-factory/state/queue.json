@@ -638,9 +638,32 @@
         "SrSjLh-k6xU-2",
         "SrSjLh-k6xU-3"
       ]
+    },
+    {
+      "video_id": "IK7O7YJIYyY",
+      "title": "Come essere Produttivo anche quando NON hai Voglia",
+      "status": "done",
+      "processed_at": "2026-12-30T22:09:11Z",
+      "clips": [
+        "IK7O7YJIYyY-3"
+      ]
     }
   ],
-  "queue": [],
+  "queue": [
+    {
+      "clip_id": "IK7O7YJIYyY-3",
+      "video_id": "IK7O7YJIYyY",
+      "video_title": "Come essere Produttivo anche quando NON hai Voglia",
+      "hook": "Apri Instagram e perdi 15 minuti",
+      "r2_key": "reels/IK7O7YJIYyY/IK7O7YJIYyY-3.mp4",
+      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/IK7O7YJIYyY/IK7O7YJIYyY-3.mp4",
+      "caption": "Prendi il telefono per un motivo e ti ritrovi su Instagram. Quindici minuti e la concentrazione è andata.\nIl trucco è aggiungere uno step tra l'impulso e l'azione: il pensiero.\n\"No, perché dovrei guardarlo?\" E lo riporti nell'altra stanza.\n\n#concentrazione #produttività #abitudini #autocontrollo #crescitapersonale #socialdetox\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
+      "created_at": "2026-12-30T22:09:06Z",
+      "testo": "adesso ho appena preso il telefono in mano, e mi è venuto subito lo stimolo di andare su Instagram. E questi sono i momenti peggiori, ma sono anche migliori in un certo senso. Sono i peggiori perché quando ti viene lo stimolo rischi di perderti per 15 minuti e perdere la concentrazione che avevi acquisito. Io poi ho la scusa di dover vloggare, quindi dico, adesso prendo il telefono e faccio il video. Poi magari vedo un messaggio piuttosto che... La verità però è che sono anche i momenti migliori perché se tu impari a controllare la tua mente, ad aggiungere uno step tra il pensiero e l'azione,",
+      "inizio": 425.5,
+      "fine": 453.9
+    }
+  ],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -2009,7 +2032,8 @@
     "lBolWOQFYTo",
     "AN1XunM_a8A",
     "MwlDW2uo1dg",
-    "SrSjLh-k6xU"
+    "SrSjLh-k6xU",
+    "IK7O7YJIYyY"
   ],
   "sospese": [
     {
@@ -2405,7 +2429,7 @@
       "motivo": "il banner promette una storia che la clip non racconta. «Conosci la storia dell'elefante e del palo?»: di elefanti e di pali, in quei 36 secondi, non si parla MAI — si parla di «ho bisogno di un viaggio per trovare me stesso», dei limiti mentali e del fatto che tutto e una scelta. Misurato: delle quattro parole piene del banner (conosci, storia, elefante, palo) zero si sentono nella clip. E non e colpa del modello che l'ha scritto di suo: il banner di partenza era «Se hai una vita di merda è colpa tua», bocciato perche non nominava l'argomento, e la RISCRITTURA e uscita scollegata — passava solo dalla prova a freddo («la riga regge da sola?»), che quella riga la promuove, e non dai controlli sul parlato. Da oggi la riscrittura ripassa anche quelli. La clip ha contenuto buono: si rifa' con un banner che dica quello che dice davvero."
     }
   ],
-  "last_archive_at": "2026-12-29T03:16:16Z",
+  "last_archive_at": "2026-12-30T22:09:11Z",
   "shorts_done": [
     {
       "clip_id": "tCyZ18Ubms4-1",
