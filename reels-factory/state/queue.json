@@ -661,21 +661,7 @@
       ]
     }
   ],
-  "queue": [
-    {
-      "clip_id": "RBbo_Ght5uI-4",
-      "video_id": "RBbo_Ght5uI",
-      "video_title": "Ecco come smettere di cercare la Perfezione",
-      "hook": "MrBeast: cento tentativi, un miglioramento ogni volta",
-      "r2_key": "reels/RBbo_Ght5uI/RBbo_Ght5uI-4.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/RBbo_Ght5uI/RBbo_Ght5uI-4.mp4",
-      "caption": "La regola che usa il più grande youtuber del mondo: fai la stessa cosa cento volte e ogni volta migliora un solo aspetto.\nUn video, un disegno, un piatto, un esercizio di matematica.\nNon serve farlo perfetto: serve farlo cento volte.\n\n#crescitapersonale #disciplina #abitudini #miglioramentocontinuo #produttivita #mentalita\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-31T01:28:25Z",
-      "testo": "c'è una regola che arriva molto in nostro aiuto, che è una regola che arriva dal più grande youtuber oggi esistente che è MrBeast e lui ha questa regola dell'eccento, cioè per ogni cosa che tu vuoi andare a fare, che sia un video, un disegno, un piatto se sei uno chef, un esame. Lui consiglia di fare centinaia di video. E ogni volta che vai a replicare quell'azione migliori un solo aspetto.",
-      "inizio": 456.3,
-      "fine": 480.3
-    }
-  ],
+  "queue": [],
   "published": [
     {
       "clip_id": "tCyZ18Ubms4-1",
@@ -2005,6 +1991,16 @@
       "published_at": "2026-12-31T13:14:48Z",
       "inizio": 181.8,
       "fine": 207.0
+    },
+    {
+      "clip_id": "RBbo_Ght5uI-4",
+      "video_id": "RBbo_Ght5uI",
+      "hook": "MrBeast: cento tentativi, un miglioramento ogni volta",
+      "ig_media_id": "18204594883395834",
+      "permalink": "https://www.instagram.com/reel/Dhnv4aITHy4/",
+      "published_at": "2026-12-31T17:20:04Z",
+      "inizio": 456.3,
+      "fine": 480.3
     }
   ],
   "archive_done": [
