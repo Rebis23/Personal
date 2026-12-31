@@ -663,19 +663,6 @@
   ],
   "queue": [
     {
-      "clip_id": "RBbo_Ght5uI-2",
-      "video_id": "RBbo_Ght5uI",
-      "video_title": "Ecco come smettere di cercare la Perfezione",
-      "hook": "Mio padre pretendeva il massimo, me l'ero inventato",
-      "r2_key": "reels/RBbo_Ght5uI/RBbo_Ght5uI-2.mp4",
-      "media_url": "https://pub-7b9bf9d4e2184eed8cb793a1c160320c.r2.dev/reels/RBbo_Ght5uI/RBbo_Ght5uI-2.mp4",
-      "caption": "Ero perfezionista per rispettare le aspettative di mio padre. Il problema è che lui quelle aspettative non le aveva più.\nMe l'ero inventato io, e quella figura muoveva i fili del mio cervello.\nDietro al perfezionismo c'è quasi sempre un'insicurezza, non un pregio.\n\n#perfezionismo #crescitapersonale #famiglia #insicurezza #psicologia #consapevolezza\n\n🎵 Kevin MacLeod – incompetech.com · CC BY 4.0",
-      "created_at": "2026-12-31T01:23:17Z",
-      "testo": "io ero perfezionista perché avevo nella mia testa questa presenza, che era la presenza di mio padre, che per tanto tempo si aspettava che io andassi benissimo, che facessi sempre il meglio, e nella mia testa, anche se mio padre non era più così, non aveva più queste aspettative, c'era questa figura che io mi ero inventato, che io pensavo mi dicesse, ma tu devi essere sempre al top, devi ottenere la perfezione. La perfezione non esiste. Quindi io ero perfezionista.",
-      "inizio": 181.8,
-      "fine": 207.0
-    },
-    {
       "clip_id": "RBbo_Ght5uI-4",
       "video_id": "RBbo_Ght5uI",
       "video_title": "Ecco come smettere di cercare la Perfezione",
@@ -2008,6 +1995,16 @@
       "published_at": "2026-12-30T12:57:10Z",
       "inizio": 934.6,
       "fine": 975.6
+    },
+    {
+      "clip_id": "RBbo_Ght5uI-2",
+      "video_id": "RBbo_Ght5uI",
+      "hook": "Mio padre pretendeva il massimo, me l'ero inventato",
+      "ig_media_id": "18150477055607191",
+      "permalink": "https://www.instagram.com/reel/DhnT0Hzo-fL/",
+      "published_at": "2026-12-31T13:14:48Z",
+      "inizio": 181.8,
+      "fine": 207.0
     }
   ],
   "archive_done": [
