@@ -274,5 +274,28 @@ check("e chiude col suo continue, cosi non si prende il motivo del "
       "controllo dopo",
       "troppo corto\")\n            continue" in cervello)
 
+print("\n— la spia del minimo: avvisa, non boccia —")
+# Il 31/12 due banner sono passati con UNA parola piena su quattro e su
+# cinque, e in tutt'e due la parola che reggeva il confronto era quella
+# generica mentre la specifica — tutto il contenuto della promessa — mancava:
+#
+#   «Ero perfezionista per colpa di mio padre»  → 1/4, «padre» e «colpa» non
+#      si sentono (il padre sta nella clip dopo). Reggeva «ero».
+#   «5 video a settimana battono la perfezione» → 1/5, non c'e ne «5», ne
+#      «video», ne «settimana», ne «battono». Reggeva «perfezione».
+#
+# Alzare RADICI_MINIME non e la risposta: il 5/12 e stato misurato che a 2
+# cadrebbe «Il sonno polifasico funziona davvero? Zero studi», che e buono.
+# Quindi una spia, come per la «e» isolata: nomina, non boccia.
+check("la spia c'e, e guarda il minimo",
+      "dentro <= aggancio.RADICI_MINIME and piene >= 3" in cervello)
+spia = cervello.split("if dentro <= aggancio.RADICI_MINIME")[1] \
+               .split("inventati = aggancio.numeri_non_detti")[0]
+check("e NON boccia: nel suo blocco non c'e ne fuori_tema ne continue",
+      "fuori_tema" not in spia and "continue" not in spia)
+check("e sta scritto perche non si alza la soglia",
+      "boccia i buoni di domani" in cervello
+      and "Zero studi" in cervello)
+
 print(f"\n{ok} verdi, {rotti} rotti")
 sys.exit(1 if rotti else 0)

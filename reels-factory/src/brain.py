@@ -714,6 +714,35 @@ def select_clips(
             print(f"   🎯 hook non radicato «{c.hook[:46]}» — {dentro}/{piene} "
                   f"parole piene si sentono nella clip")
             continue
+        # LA SPIA DEL MINIMO, e il 31/12 ha una misura dietro. Due banner
+        # sono passati con UNA parola su quattro e UNA su cinque:
+        #
+        #   «Ero perfezionista per colpa di mio padre»  → 1/4, e nella clip
+        #      «padre» e «colpa» non si sentono mai (il padre sta nella clip
+        #      DOPO). A reggere il confronto era «ero».
+        #   «5 video a settimana battono la perfezione» → 1/5, e nella clip
+        #      non c'e ne «5», ne «video», ne «settimana», ne «battono»: il
+        #      numero e inventato di sana pianta. A reggere era «perfezione».
+        #
+        # In tutt'e due la parola che ha salvato il banner e quella generica,
+        # e quella specifica — che e tutto il contenuto della promessa —
+        # mancava. ALZARE RADICI_MINIME PERO' NON E' LA RISPOSTA: il 5/12 ho
+        # misurato che a 2 cadrebbe «Il sonno polifasico funziona davvero?
+        # Zero studi», che e un banner buono e ne prende 2 su 6 perche
+        # parafrasa. Stessa storia di sempre: una soglia tarata sui casi di
+        # oggi boccia i buoni di domani.
+        #
+        # Quindi si accende una spia e basta. Finora un banner al minimo non
+        # lasciava NESSUNA traccia nel log — il messaggio si stampa solo
+        # quando il controllo boccia — e questi due li ho trovati solo perche
+        # ogni mattina leggo il parlato di ogni clip a mano. Una spia non
+        # boccia niente e costa una riga: domani mattina si leggono per primi
+        # questi, e fra qualche settimana ci sara una distribuzione su cui
+        # decidere davvero.
+        if dentro <= aggancio.RADICI_MINIME and piene >= 3:
+            print(f"   🪵 hook radicato al minimo «{c.hook[:46]}» — "
+                  f"{dentro}/{piene} parole piene: da leggere a mano, puo "
+                  f"essere che a combaciare sia solo la parola generica")
         # E I NUMERI NON SI INVENTANO. Il 5/12: «Sonno polifasico recuperi
         # 20 anni di vita» su una clip che parla di 20 MINUTI ogni 4 ore e
         # non dice «anni» una volta sola. Il numero era vero, l'unita no —
