@@ -524,15 +524,44 @@ jobs:
           # Il `|| true` sul $( ) non e un ornamento: sotto `bash -e` un
           # x=$(comando-che-fallisce) uccide il passo (misurato l'11/12, e
           # prove/workflow.py lo verifica su tutti i workflow).
+          # CORRETTO L'1/01: SI CHIEDE A YOUTUBE, NON A IPIFY.
+          #
+          # La misura dei nove giri diceva che con l'IP d'uscita vuoto il FEED
+          # e morto, e su quello aveva ragione. Ma da quella misura ho dedotto
+          # troppo: che il tunnel fosse un buco nero per TUTTO, e l'ho
+          # abbassato. Solo che il tunnel serve a una cosa sola — far uscire
+          # yt-dlp da un IP che YouTube non rifiuta — e «ipify non risponde»
+          # non e la stessa cosa di «YouTube non risponde». Possono essere
+          # due host irraggiungibili per motivi diversi, e abbassando il
+          # tunnel si butta via l'unica ragione per cui esiste.
+          #
+          # Quello che le misure dicono davvero, per ora: il 30/12 il tunnel
+          # era su con l'IP vuoto e lo scarico e fallito; l'1/01 il tunnel era
+          # stato abbassato da questa guardia e lo scarico e fallito uguale.
+          # Uno a uno: nessuna prova che abbassarlo aiuti, nessuna che
+          # peggiori. Quindi si smette di dedurre e si chiede direttamente
+          # alla cosa che conta.
+          #
+          # Da adesso: se YouTube risponde attraverso il tunnel, il tunnel
+          # resta su anche senza IP d'uscita. Si abbassa solo se non risponde
+          # nemmeno YouTube — li il tunnel e davvero un buco nero e tenerlo su
+          # ferma anche il feed.
+          #
+          # E tutt'e due le risposte finiscono nel log, cosi domani mattina si
+          # legge quale delle due era vera invece di dedurlo un'altra volta.
+          #
+          # Il `|| true` sul $( ) non e un ornamento: sotto `bash -e` un
+          # x=$(comando-che-fallisce) uccide il passo (misurato l'11/12, e
+          # prove/workflow.py lo verifica su tutti i workflow).
           if [ "${WARP_PRONTO:-0}" = "1" ]; then
             if sudo timeout 60 wg-quick up warp; then
               uscita=$(curl -s --max-time 15 https://api.ipify.org || true)
-              if [ -z "${uscita}" ]; then
-                echo "::warning::Tunnel su ma senza uscita: lo abbasso e vado avanti senza"
+              yt=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://www.youtube.com/generate_204 || true)
+              echo "Tunnel su, esco da ${uscita:-(ipify non risponde)} · YouTube risponde ${yt:-(niente)}"
+              if [ -z "${uscita}" ] && { [ -z "${yt}" ] || [ "${yt}" = "000" ]; }; then
+                echo "::warning::Tunnel su ma non passa niente, nemmeno YouTube: lo abbasso e vado avanti senza"
                 sudo timeout 60 wg-quick down warp >/dev/null 2>&1 || true
-                echo "🔓 Tunnel abbassato: era un buco nero (nessun IP d'uscita)"
-              else
-                echo "Tunnel su, esco da ${uscita}"
+                echo "🔓 Tunnel abbassato: era un buco nero (ne ipify ne YouTube)"
               fi
             else
               echo "::warning::Tunnel non alzato: yt-dlp provera senza"

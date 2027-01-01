@@ -175,10 +175,20 @@ prova("l'IP d'uscita finisce in una variabile, non solo in un echo",
       'uscita=$(curl -s --max-time 15 https://api.ipify.org || true)'
       in testo_ingest,
       "se l'IP non si cattura non lo si puo controllare")
-prova("e se e vuoto il tunnel si abbassa",
-      'if [ -z "${uscita}" ]; then' in testo_ingest
-      and "wg-quick down warp" in testo_ingest,
-      "un tunnel senza uscita va tolto di mezzo, non tenuto su")
+# CORRETTO L'1/01: la domanda non e piu «ipify risponde?» ma «YouTube
+# risponde?». Il tunnel serve a una cosa sola — far uscire yt-dlp da un IP che
+# YouTube non rifiuta — e «ipify muto» non e «YouTube muto»: da quella misura
+# avevo dedotto troppo. Si abbassa solo quando non passa NIENTE.
+prova("si chiede anche a YouTube, non solo a ipify",
+      "https://www.youtube.com/generate_204" in testo_ingest,
+      "e YouTube la cosa che il tunnel deve raggiungere, non ipify")
+prova("e si abbassa solo se non passa nessuno dei due",
+      'if [ -z "${uscita}" ] && { [ -z "${yt}" ] || [ "${yt}" = "000" ]; }; then'
+      in testo_ingest and "wg-quick down warp" in testo_ingest,
+      "un tunnel che porta a YouTube va tenuto su anche senza ipify")
+prova("e tutt'e due le risposte finiscono nel log",
+      "YouTube risponde ${yt:-(niente)}" in testo_ingest,
+      "se no domani mattina si torna a dedurre quale dei due era vero")
 prova("e si tira dritto invece di fallire",
       "lo abbasso e vado avanti senza" in testo_ingest,
       "senza tunnel yt-dlp prova dalla rete del runner, e dietro ci sono "
