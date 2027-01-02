@@ -218,7 +218,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /tmp/wgcf-account.toml
-          key: wgcf-dispositivo-v1
+          # v2 dal 2/01: il dispositivo salvato sotto v1 e bruciato — il
+          # tunnel sale e non passa niente, «YouTube risponde 000», e la
+          # cache lo ripropone ogni notte. Cambiare chiave lo butta via una
+          # volta sola; a tenerla pulita da qui in avanti ci pensa il
+          # `rm -f /tmp/wgcf-account.toml` dentro il giro di riprova, che
+          # rende vera la frase «riprovo con un altro dispositivo».
+          key: wgcf-dispositivo-v2
 
       - name: Prepara il tunnel WARP
         id: warp
@@ -362,6 +368,19 @@ jobs:
             fi
             echo "::warning::Giro ${giro}: tunnel a meta (uscita=${uscita:-NIENTE} github=${gh} raw=${raw}), riprovo con un altro dispositivo"
             sudo timeout 60 wg-quick down warp || true
+            # E ADESSO UN ALTRO DISPOSITIVO DAVVERO. Questo messaggio diceva
+            # «riprovo con un altro dispositivo» da mesi e non lo faceva: il
+            # dispositivo nuovo si registra solo quando wgcf-account.toml e
+            # vuoto, e quel file arriva dalla cache e non lo cancellava
+            # nessuno. Tutt'e tre i giri riusavano lo STESSO dispositivo
+            # morto, e il log lo raccontava come se fossero tre.
+            #
+            # E' la stessa cosa che continuo a trovare: un messaggio che
+            # descrive un codice che non c'e. Qui costa caro, perche quando il
+            # dispositivo in cache e bruciato la cache lo ripropone per sempre
+            # — il 2/01 il tunnel saliva e non passava niente («YouTube
+            # risponde 000»), e la fabbrica e ferma da due giorni.
+            rm -f /tmp/wgcf-account.toml
           done
           # IL TUNNEL RESTA SU, E NON E' UN RIPENSAMENTO. Il primo disegno
           # lo smontava qui e lo faceva rialzare a src/tunnel.py solo
@@ -553,16 +572,42 @@ jobs:
           # Il `|| true` sul $( ) non e un ornamento: sotto `bash -e` un
           # x=$(comando-che-fallisce) uccide il passo (misurato l'11/12, e
           # prove/workflow.py lo verifica su tutti i workflow).
+          # E SE LA SECONDA SALITA NASCE MORTA, SI RIPROVA UNA VOLTA.
+          #
+          # Il passo di preparazione alza il tunnel, lo verifica («Tunnel buono
+          # al giro 1: uscita 104.28.x.x») e poi lo ABBASSA, perche la domanda
+          # ad Anthropic deve passare dalla rete normale — tenerlo su ha fatto
+          # perdere tre corse il 6/12. Qui lo si rialza, ed e questa SECONDA
+          # salita che ogni tanto nasce morta: stessa macchina, stesso
+          # dispositivo, verificato funzionante due minuti prima, e non passa
+          # piu niente («YouTube risponde 000», 20 e 23/12, 24/12, 1 e 2/01).
+          #
+          # Non so perche la sessione WARP non regga il giu-e-su, e non lo
+          # invento. Quello che si puo fare senza saperlo e riprovare: giu,
+          # due secondi, su. Costa qualche secondo e il log dira se basta —
+          # se la seconda salita recupera, domani mattina si legge
+          # «recuperato al secondo tentativo» e quella sara la misura.
           if [ "${WARP_PRONTO:-0}" = "1" ]; then
             if sudo timeout 60 wg-quick up warp; then
-              uscita=$(curl -s --max-time 15 https://api.ipify.org || true)
-              yt=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://www.youtube.com/generate_204 || true)
-              echo "Tunnel su, esco da ${uscita:-(ipify non risponde)} · YouTube risponde ${yt:-(niente)}"
-              if [ -z "${uscita}" ] && { [ -z "${yt}" ] || [ "${yt}" = "000" ]; }; then
-                echo "::warning::Tunnel su ma non passa niente, nemmeno YouTube: lo abbasso e vado avanti senza"
-                sudo timeout 60 wg-quick down warp >/dev/null 2>&1 || true
-                echo "🔓 Tunnel abbassato: era un buco nero (ne ipify ne YouTube)"
-              fi
+              for salita in 1 2; do
+                uscita=$(curl -s --max-time 15 https://api.ipify.org || true)
+                yt=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://www.youtube.com/generate_204 || true)
+                echo "Tunnel su (salita ${salita}), esco da ${uscita:-(ipify non risponde)} · YouTube risponde ${yt:-(niente)}"
+                if [ -n "${uscita}" ] || { [ -n "${yt}" ] && [ "${yt}" != "000" ]; }; then
+                  [ "${salita}" = "2" ] && echo "✅ Tunnel recuperato al secondo tentativo"
+                  break
+                fi
+                if [ "${salita}" = "1" ]; then
+                  echo "::warning::Tunnel su ma non passa niente: lo riprovo una volta"
+                  sudo timeout 60 wg-quick down warp >/dev/null 2>&1 || true
+                  sleep 2
+                  sudo timeout 60 wg-quick up warp >/dev/null 2>&1 || true
+                else
+                  echo "::warning::Tunnel su ma non passa niente, nemmeno YouTube: lo abbasso e vado avanti senza"
+                  sudo timeout 60 wg-quick down warp >/dev/null 2>&1 || true
+                  echo "🔓 Tunnel abbassato: era un buco nero (ne ipify ne YouTube), due volte"
+                fi
+              done
             else
               echo "::warning::Tunnel non alzato: yt-dlp provera senza"
             fi

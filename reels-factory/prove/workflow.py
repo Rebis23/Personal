@@ -182,13 +182,32 @@ prova("l'IP d'uscita finisce in una variabile, non solo in un echo",
 prova("si chiede anche a YouTube, non solo a ipify",
       "https://www.youtube.com/generate_204" in testo_ingest,
       "e YouTube la cosa che il tunnel deve raggiungere, non ipify")
-prova("e si abbassa solo se non passa nessuno dei due",
-      'if [ -z "${uscita}" ] && { [ -z "${yt}" ] || [ "${yt}" = "000" ]; }; then'
+prova("e il tunnel resta su se passa almeno uno dei due",
+      'if [ -n "${uscita}" ] || { [ -n "${yt}" ] && [ "${yt}" != "000" ]; }; then'
       in testo_ingest and "wg-quick down warp" in testo_ingest,
       "un tunnel che porta a YouTube va tenuto su anche senza ipify")
 prova("e tutt'e due le risposte finiscono nel log",
       "YouTube risponde ${yt:-(niente)}" in testo_ingest,
       "se no domani mattina si torna a dedurre quale dei due era vero")
+# IL 2/01: la seconda salita del tunnel nasce morta. La prima, nel passo di
+# preparazione, era stata verificata buona due minuti prima; qui il tunnel
+# sale e non passa niente («YouTube risponde 000»). Non so perche la sessione
+# non regga il giu-e-su, quindi non lo invento: si riprova una volta e si
+# misura.
+prova("la salita del tunnel si riprova una volta",
+      "for salita in 1 2; do" in testo_ingest
+      and "lo riprovo una volta" in testo_ingest,
+      "una sola salita andata male ferma tutta la lavorazione")
+prova("e il log dice se il secondo tentativo ha recuperato",
+      "Tunnel recuperato al secondo tentativo" in testo_ingest,
+      "senza quella riga domani si torna a dedurre se la ripetizione serve")
+# E IL DISPOSITIVO NUOVO, DAVVERO. Il messaggio «riprovo con un altro
+# dispositivo» era li da mesi e non lo faceva: il dispositivo si registra solo
+# se wgcf-account.toml e vuoto, e quel file arriva dalla cache. Tutt'e tre i
+# giri riusavano lo stesso dispositivo morto.
+prova("il dispositivo in cache si butta prima di riprovare",
+      "rm -f /tmp/wgcf-account.toml" in testo_ingest,
+      "se no «riprovo con un altro dispositivo» e una frase e basta")
 prova("e si tira dritto invece di fallire",
       "lo abbasso e vado avanti senza" in testo_ingest,
       "senza tunnel yt-dlp prova dalla rete del runner, e dietro ci sono "
